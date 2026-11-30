@@ -129,6 +129,7 @@ export async function sendLeadNotificationEmail(lead: {
   serious?: number;
   violations?: number;
   source?: string;
+  contact_ok?: boolean;
 }): Promise<void> {
   try {
     const r = resend();
@@ -156,6 +157,9 @@ export async function sendLeadNotificationEmail(lead: {
       lead.url ? `Site:   ${lead.url}` : "",
       sev ? `Found:  ${sev}` : "",
       lead.source ? `Source: ${lead.source}` : "",
+      lead.contact_ok
+        ? "May contact: YES (ticked the box, offers included)"
+        : "May contact: no (gave the address for the report only)",
       "",
       `Full dashboard: ${site}/admin`,
     ].filter(Boolean);

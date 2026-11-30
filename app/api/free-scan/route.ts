@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { kv } from "@/lib/billing/kv";
 import { isInternalEmail } from "@/lib/internal";
+import { emailDomainAcceptsMail } from "@/lib/email-domain";
+import { consentFor, storedConsent } from "@/lib/leads";
 import {
   sendLeadNotificationEmail,
   sendScanReportEmail,
@@ -28,7 +30,13 @@ const SUSPICIOUS_TLD = /\.(local|test|invalid|example)$/i;
  * per-email rate limit of 5 scans/day.
  */
 export async function POST(req: Request) {
-  let body: { email?: string; url?: string; source?: string; locale?: string };
+  let body: {
+    email?: string;
+    url?: string;
+    source?: string;
+    locale?: string;
+    contactOk?: boolean;
+  };
   try {
     body = await req.json();
   } catch {
@@ -80,6 +88,20 @@ export async function POST(req: Request) {
     );
   }
 
+  // A report sent to a domain that cannot receive mail only bounces, which costs
+  // sender reputation — and the "lead" is not one.
+  if (!(await emailDomainAcceptsMail(email))) {
+    return NextResponse.json(
+      {
+        error: t(
+          "That email domain can't receive mail. Check the address.",
+          "הדומיין של האימייל לא יכול לקבל דואר. כדאי לבדוק את הכתובת.",
+        ),
+      },
+      { status: 400 },
+    );
+  }
+
   const redis = kv();
 
   // Per-email per-day rate limit (best-effort; never blocks on infra failure).
@@ -111,9 +133,13 @@ export async function POST(req: Request) {
 
   // Capture the lead + counters (best-effort). Done before the scan so a lead is
   // never lost even if the scan then fails.
-  const isNew = redis
-    ? !(await redis.get(`axle:lead:${email}`).catch(() => "x"))
-    : true;
+  const previous = redis
+    ? await redis.get(`axle:lead:${email}`).catch(() => "x")
+    : null;
+  const isNew = !previous;
+  const ticked = body.contactOk === true;
+  const newlyConsented = ticked && !storedConsent(previous).contact_ok;
+  const consent = consentFor(previous, ticked, new Date());
   if (redis) {
     try {
       const now = Date.now();
@@ -126,6 +152,7 @@ export async function POST(req: Request) {
           source: `free-scan:${source}`,
           created_at: now,
           created_at_iso: new Date(now).toISOString(),
+          ...consent,
         }),
       );
       await redis.lpush("axle:leads:list", email);
@@ -140,12 +167,14 @@ export async function POST(req: Request) {
     }
   }
 
-  // Notify the founder of a genuinely new external lead (best-effort).
-  if (isNew && !isInternalEmail(email)) {
+  // Notify the founder of a genuinely new external lead, or of an existing one
+  // who has just allowed us to write to them (best-effort).
+  if ((isNew || newlyConsented) && !isInternalEmail(email)) {
     await sendLeadNotificationEmail({
       email,
       url: parsed.toString(),
       source: `free-scan:${source}`,
+      contact_ok: consent.contact_ok,
     });
   }
 

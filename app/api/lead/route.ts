@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { kv } from "@/lib/billing/kv";
 import { isInternalEmail } from "@/lib/internal";
+import { emailDomainAcceptsMail } from "@/lib/email-domain";
+import { storedConsent } from "@/lib/leads";
 import { sendLeadNotificationEmail } from "@/lib/billing/email";
 
 export const runtime = "nodejs";
@@ -26,6 +28,12 @@ export async function POST(req: Request) {
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
+  if (!(await emailDomainAcceptsMail(email))) {
+    return NextResponse.json(
+      { error: "That email domain can't receive mail. Check the address." },
+      { status: 400 },
+    );
+  }
 
   const redis = kv();
   if (!redis) {
@@ -49,11 +57,14 @@ export async function POST(req: Request) {
   // Is this a brand-new email (vs an idempotent re-subscribe)? Checked before
   // the set so we only ping the founder once per lead. Fail-closed: if the
   // lookup errors, treat as not-new and skip the notification.
-  const isNew = !(await redis.get(`axle:lead:${email}`).catch(() => "x"));
+  const previous = await redis.get(`axle:lead:${email}`).catch(() => "x");
+  const isNew = !previous;
+  // This form has no consent box, so keep whatever was granted elsewhere.
+  const lead = { ...record, ...storedConsent(previous) };
 
   try {
     // Store as the latest record keyed by email (idempotent — re-subscribe updates).
-    await redis.set(`axle:lead:${email}`, JSON.stringify(record));
+    await redis.set(`axle:lead:${email}`, JSON.stringify(lead));
     // Append email to a list for easy retrieval in admin.
     await redis.lpush("axle:leads:list", email);
     // Counters for /admin insight.
@@ -68,7 +79,7 @@ export async function POST(req: Request) {
   // Brand-new *external* lead → notify the founder so it isn't discovered days
   // late on a manual /admin refresh. Internal self-tests are skipped.
   if (isNew && !isInternalEmail(email)) {
-    await sendLeadNotificationEmail(record);
+    await sendLeadNotificationEmail(lead);
   }
 
   return NextResponse.json({ ok: true, stored: true });

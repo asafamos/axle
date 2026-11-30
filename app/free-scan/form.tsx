@@ -54,6 +54,8 @@ const COPY = {
     emailLabel: "Where to send a copy of the report",
     emailHint:
       "Results show here instantly; we email a copy too. We don't sell or share your email.",
+    contactOk:
+      "I'd like axle to email me about these results, including offers for its paid service. I can opt out at any time. (Optional)",
     submit: "Scan for WCAG 2.2 AA issues",
     submitting: "Scanning… (10–20s)",
     genericError: "Something went wrong. Try again or email info@axlescan.com.",
@@ -92,6 +94,8 @@ const COPY = {
     emailLabel: "לאן לשלוח עותק של הדוח",
     emailHint:
       "התוצאות מופיעות כאן מיד, ונשלח גם עותק למייל. לא מוכרים ולא משתפים את האימייל שלך.",
+    contactOk:
+      "אשמח לקבל מ-axle מיילים על תוצאות הבדיקה, כולל הצעות לשירות בתשלום. אפשר לבטל בכל עת. (לא חובה)",
     submit: "בדיקת נגישות (WCAG 2.2 AA)",
     submitting: "בודקים… (10–20 שניות)",
     genericError: "משהו השתבש. נסו שוב או כתבו ל-info@axlescan.com.",
@@ -136,6 +140,7 @@ export default function FreeScanForm({
   const isHe = locale === "he";
   const [url, setUrl] = useState("");
   const [email, setEmail] = useState("");
+  const [contactOk, setContactOk] = useState(false);
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function onSubmit(e: React.FormEvent) {
@@ -146,7 +151,7 @@ export default function FreeScanForm({
       const res = await fetch("/api/free-scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, email, source, locale }),
+        body: JSON.stringify({ url, email, source, locale, contactOk }),
       });
       const data = (await res.json().catch(() => null)) as ScanResp | { error?: string } | null;
       if (!res.ok || !data || !("ok" in data)) {
@@ -168,6 +173,7 @@ export default function FreeScanForm({
   function reset() {
     setState({ kind: "idle" });
     setUrl("");
+    setContactOk(false);
   }
 
   // Wrapper carries direction + language for the Hebrew page; the English page
@@ -354,6 +360,17 @@ export default function FreeScanForm({
         />
         <p className="mt-1 text-xs text-slate-600">{c.emailHint}</p>
       </div>
+
+      <label className="flex items-start gap-2 text-sm text-slate-700">
+        <input
+          type="checkbox"
+          checked={contactOk}
+          onChange={(e) => setContactOk(e.target.checked)}
+          disabled={state.kind === "submitting"}
+          className="mt-0.5 h-4 w-4 flex-none accent-emerald-700"
+        />
+        <span>{c.contactOk}</span>
+      </label>
 
       <button
         type="submit"
