@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Angular accessibility — WCAG 2.1 AA for Angular 17/18/19 (2026)",
+  title: "Angular accessibility tutorial: WCAG 2.1 AA, CDK a11y",
   description:
-    "Practical accessibility for Angular: CDK a11y primitives (FocusTrap, LiveAnnouncer, FocusMonitor), Angular Material patterns, reactive forms, router focus management, cypress-axe, and CI. Written for teams targeting EAA 2025 / ADA / תקנה 35.",
+    "Make Angular apps accessible: CDK a11y (FocusTrap, LiveAnnouncer), Angular Material, reactive forms, router focus management and cypress-axe tests in CI.",
   keywords: [
     "Angular accessibility",
     "Angular a11y",

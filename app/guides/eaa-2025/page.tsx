@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:
-    "EAA 2025 compliance for developers — what's required, who's affected, how to audit",
+  title: "EAA 2025 compliance guide: requirements and audit",
   description:
-    "The European Accessibility Act has been enforceable since 28 June 2025. Penalties reach 4% of global revenue in some member states. Practical guide for engineering teams: scope, technical requirements, CI pipeline, and accessibility statement.",
+    "The European Accessibility Act has been enforceable since 28 June 2025. What it requires, who it affects, and how to audit and test your site in CI.",
   keywords: [
     "EAA 2025",
     "European Accessibility Act",

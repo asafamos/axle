@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "WordPress accessibility — WCAG 2.1 AA for themes, plugins, content (2026)",
+  title: "WordPress accessibility guide: themes, plugins, WCAG",
   description:
-    "Practical accessibility for WordPress sites: theme a11y, Gutenberg blocks, alt text at scale, forms via Gravity/WPForms, and the plugin that scans every page for WCAG violations locally.",
+    "Make a WordPress site accessible: choosing an accessibility-ready theme, Gutenberg blocks, alt text at scale, forms, and scanning every page for WCAG issues.",
   keywords: [
     "WordPress accessibility",
     "WordPress a11y",

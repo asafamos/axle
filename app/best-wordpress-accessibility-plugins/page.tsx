@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Best WordPress accessibility plugins (2026) — an honest comparison",
+  title: "Best WordPress accessibility plugins (2026), compared",
   description:
-    "A fair comparison of WordPress accessibility plugins: scanners that find and fix real WCAG / ADA issues (Equalize Digital, WP Accessibility, axle) vs. overlay widgets (UserWay, accessiBe, One Click) that don't. Which to pick, and why overlays are a legal risk.",
+    "Compare WordPress accessibility and ADA/WCAG plugins: scanners that find real issues (Equalize Digital, WP Accessibility, axle) vs. overlays that don't.",
   keywords: [
     "best wordpress accessibility plugin",
     "best wordpress accessibility plugins",
