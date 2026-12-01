@@ -3,7 +3,7 @@
  * Plugin Name: AsafAmos Accessibility Scanner
  * Plugin URI:  https://github.com/asafamos/axle/tree/main/packages/axle-wordpress
  * Description: Scan this WordPress site for WCAG 2.1 / 2.2 AA accessibility violations. axe-core 4.11 runs in your admin browser via a hidden iframe — nothing is transmitted unless you click "Generate AI fix". Built for EAA 2025 / ADA / תקנה 35.
- * Version:     1.3.0
+ * Version:     1.3.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author:      AsafAmos
@@ -24,7 +24,7 @@
 
 if (!defined('ABSPATH')) { exit; }
 
-define('AXLE_VERSION', '1.3.0');
+define('AXLE_VERSION', '1.3.1');
 define('AXLE_API_BASE', 'https://axlescan.com');
 define('AXLE_OPTION_SETTINGS', 'axle_settings');
 define('AXLE_OPTION_LAST_SCAN', 'axle_last_scan');
@@ -355,7 +355,9 @@ add_action('wp_ajax_axle_generate_fix', function () {
 });
 
 /**
- * Enqueue axe-core + the scanner glue script, only on our admin page.
+ * Enqueue the scanner and AI-fix scripts, only on our admin page. axe-core is
+ * not enqueued here: axle-scan.js loads the bundled copy inside the frame that
+ * holds the page being scanned, which is the only place it can read that page.
  */
 add_action('admin_enqueue_scripts', function ($hook) {
     // WordPress derives the admin-page hook name as
@@ -368,16 +370,9 @@ add_action('admin_enqueue_scripts', function ($hook) {
 
     $plugin_url = plugins_url('', __FILE__);
     wp_enqueue_script(
-        'axle-axe-core',
-        $plugin_url . '/axe.min.js',
-        [],
-        AXLE_VERSION,
-        true
-    );
-    wp_enqueue_script(
         'axle-scan',
         $plugin_url . '/axle-scan.js',
-        ['axle-axe-core'],
+        [],
         AXLE_VERSION,
         true
     );
@@ -387,6 +382,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'ajaxUrl'      => admin_url('admin-ajax.php'),
         'nonce'        => wp_create_nonce('axle_save_scan'),
         'targetUrl'    => $target,
+        'axeUrl'       => add_query_arg('ver', AXLE_VERSION, $plugin_url . '/axe.min.js'),
     ]);
 
     // AI-fix button handler. Only does anything when the user clicks a row's

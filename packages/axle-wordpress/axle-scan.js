@@ -1,11 +1,11 @@
 /**
  * axle WordPress plugin — client-side scanner.
  *
- * Runs axe-core inside a hidden iframe that loads the target URL. Because
- * WordPress admin and the site frontend share an origin, axe can read the
- * iframe's DOM. When the scan finishes the results are POSTed back to WP
- * via admin-ajax.php and stored in the axle_last_scan option so PHP can
- * render the summary on the next page load.
+ * Loads the target URL in a hidden iframe, then loads the bundled axe-core
+ * inside that frame and runs it on the frame's document (possible because
+ * WordPress admin and the site frontend share an origin). When the scan
+ * finishes the results are POSTed back to WP via admin-ajax.php and stored in
+ * the axle_last_scan option so PHP can render the summary on the next load.
  *
  * No external network call at all — scanning and result storage happen
  * entirely within your own WordPress (axe-core in the iframe + admin-ajax.php).
@@ -37,28 +37,23 @@
             await waitForIframeLoad(iframe);
             setStatus('Running axe-core…');
 
-            const results = await window.axe.run(iframe, {
-                runOnly: {
-                    type: 'tag',
-                    values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
-                },
-                resultTypes: ['violations', 'passes'],
-            });
+            const results = await runAxeInside(iframe);
+            const payload = {
+                url: targetUrl,
+                violations: stripForStorage(results.violations),
+                summary: countBySeverity(results.violations),
+                scanned_at: Date.now(),
+            };
 
             frameWrap.innerHTML = '';
 
-            const summary = countBySeverity(results.violations);
             setStatus('Saving results…');
-            await saveResult({
-                url: targetUrl,
-                violations: stripForStorage(results.violations),
-                summary: summary,
-                scanned_at: Date.now(),
-            });
+            await saveResult(payload);
 
             setStatus('Scan complete — reloading…');
             window.location.reload();
         } catch (err) {
+            frameWrap.innerHTML = '';
             const msg = err && err.message ? err.message : String(err);
             if (msg.indexOf('cross-origin') !== -1 || msg.indexOf('SecurityError') !== -1) {
                 setStatus(
@@ -101,6 +96,50 @@
                 clearTimeout(timer);
                 reject(new Error('Failed to load target URL'));
             });
+        });
+    }
+
+    /**
+     * axe-core has to be running inside the frame. Calling a copy loaded in the
+     * admin page on the <iframe> element tests only that element: it cannot read
+     * the document inside and reports no violations, which is what every release
+     * up to 1.3.0 did. So a scan that saw nothing at all is an error, never a
+     * clean result.
+     */
+    async function runAxeInside(iframe) {
+        const doc = iframe.contentDocument;
+        if (!doc || !doc.documentElement) {
+            throw new Error('cross-origin: the target page cannot be read');
+        }
+        await loadScript(doc, cfg.axeUrl);
+        const axe = iframe.contentWindow.axe;
+        if (!axe) {
+            throw new Error('the scanner could not start inside the target page');
+        }
+        const results = await axe.run(doc, {
+            runOnly: {
+                type: 'tag',
+                values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+            },
+            resultTypes: ['violations', 'passes'],
+        });
+        if (!results.violations.length && !results.passes.length) {
+            throw new Error('the page content could not be read, so no result was saved');
+        }
+        return results;
+    }
+
+    function loadScript(doc, src) {
+        return new Promise(function (resolve, reject) {
+            const blocked = new Error(
+                'the scanner file could not be loaded inside the target page (a Content-Security-Policy may be blocking it)'
+            );
+            const timer = setTimeout(function () { reject(blocked); }, 30000);
+            const script = doc.createElement('script');
+            script.src = src;
+            script.addEventListener('load', function () { clearTimeout(timer); resolve(); });
+            script.addEventListener('error', function () { clearTimeout(timer); reject(blocked); });
+            (doc.head || doc.documentElement).appendChild(script);
         });
     }
 

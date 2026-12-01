@@ -2,9 +2,9 @@
 Contributors: asafamos1
 Tags: accessibility, accessibility checker, wcag, ada, a11y
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -88,7 +88,7 @@ You may disable all external communication by deactivating the plugin, by turnin
 
 = Does this plugin inject any JavaScript into my public site? =
 
-No. The bundled axe-core engine is loaded only inside your WordPress admin pages, never on your public-facing site. Your visitors see nothing.
+No. When you scan, the bundled axe-core engine is loaded in your own admin browser, into the hidden frame that shows the page being scanned. Nothing is added to your public site and your visitors see nothing.
 
 = What data leaves my site by default? =
 
@@ -126,6 +126,11 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 
 == Changelog ==
 
+= 1.3.1 =
+* **Important fix:** the in-browser **Scan now** button reported &ldquo;No violations&rdquo; even on pages with accessibility problems, because the page loaded in the preview frame was never actually tested. This affected every earlier version since 1.1.0. Please run your scans again; do not rely on a clean result from an earlier version.
+* If a page cannot be read or the scanner cannot start inside it, the scan now shows an error instead of saving a clean result.
+* Tested up to WordPress 7.2.
+
 = 1.3.0 =
 * New: **Generate AI fix** button on every violation in the results table. On click, the plugin asks the hosted axle service (axlescan.com, powered by Claude) for a suggested before / after code change for that one element, and shows it in an accessible panel under the row. Nothing is sent until an administrator clicks; the request contents are documented in &ldquo;Optional features&rdquo;. Suggestions are plain text and are never applied automatically.
 * A few AI fixes per day are free without an account; the Site plan API key from Settings is forwarded to lift that limit.
@@ -161,6 +166,9 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 * Settings for target URL, severity threshold, optional API key.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Important: earlier versions reported no violations on every in-browser scan. Update, then run your scans again.
 
 = 1.3.0 =
 Adds an optional &ldquo;Generate AI fix&rdquo; button per violation. It contacts axlescan.com only when you click it; scanning is unchanged and still transmits nothing. Update recommended.
