@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { scanUrl } from "@/lib/scanner";
 import { kv } from "@/lib/billing/kv";
+import { lookupKey } from "@/lib/billing/keys";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -70,16 +71,22 @@ function clientIp(req: Request): string {
  * Web-form rate limit for the free tier. Only applies when source === "web":
  * CLI / Action / plugin traffic already pays the scan cost on their own
  * infra (they run axe-core locally) and don't hit this endpoint in the
- * common case. Authenticated requests (Authorization: Bearer <axle key>)
- * bypass the limit — the key itself represents a paid subscription.
+ * common case. Requests carrying a Bearer token that is a real, active axle
+ * key bypass the limit — the key represents a paid subscription. Any other
+ * Bearer value is ignored, so a made-up header cannot skip the limit.
  */
 async function checkWebRateLimit(
   req: Request,
   source: string
 ): Promise<{ allowed: true } | { allowed: false; used: number; limit: number }> {
   if (source !== "web") return { allowed: true };
-  if (req.headers.get("authorization")?.startsWith("Bearer "))
-    return { allowed: true };
+  const auth = req.headers.get("authorization") ?? "";
+  if (auth.startsWith("Bearer ")) {
+    const record = await lookupKey(auth.slice(7).trim()).catch(() => null);
+    if (record && (record.status === "active" || record.status === "trialing")) {
+      return { allowed: true };
+    }
+  }
   const redis = kv();
   if (!redis) return { allowed: true };
   const ip = clientIp(req);
@@ -173,7 +180,7 @@ export async function POST(req: Request) {
     if (!limit.allowed) {
       return NextResponse.json(
         {
-          error: `Free tier: ${limit.limit} scans per day. Upgrade to Team for unlimited scans, trend history, and hosted AI fixes.`,
+          error: `Free tier: ${limit.limit} scans per day. Upgrade for unlimited scans and hosted AI fixes.`,
           code: "rate_limited",
           used: limit.used,
           limit: limit.limit,

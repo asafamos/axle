@@ -164,7 +164,7 @@ export default function McpPage() {
           Removing the rate limit
         </h2>
         <p className="mt-2 text-slate-700">
-          Free tier is 5 scans / day per IP. To remove the limit, get an API key
+          Anonymous use of the hosted scanner can be rate limited (the web form allows 3 scans a day). To remove the limit, get an API key
           from <Link className="underline hover:text-slate-900" href="/pricing">/pricing</Link>{" "}
           and add it to the MCP config:
         </p>

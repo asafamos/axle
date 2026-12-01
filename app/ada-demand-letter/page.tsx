@@ -336,8 +336,8 @@ export default function ADADemandLetterPage() {
             <li>Scans the cited pages and returns a rule-by-rule inventory matched to the letter&apos;s allegations.</li>
             <li>Proposes Claude-generated source-code fixes as PR suggestions — your team reviews and merges.</li>
             <li>Installs as a GitHub Action that gates every future PR against regressions (the CI evidence counsel will cite).</li>
-            <li>Generates a compliant accessibility statement with named contact and jurisdictional escalation.</li>
-            <li>Publishes a tamper-evident verified statement URL on the Team plan for settlement / consent-decree reference.</li>
+            <li>Generates a Hebrew accessibility statement (Israeli regulation 35) with a named contact and escalation path; an English one is not built yet.</li>
+            <li>Publishes your statement at a permanent public URL (paid plans) that you can reference in a settlement. It is an ordinary web page, not a signed or third-party-timestamped record.</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-3">
             <a

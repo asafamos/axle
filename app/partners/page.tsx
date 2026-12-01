@@ -36,7 +36,7 @@ export default function PartnersPage() {
         <p className="mt-4 text-lg text-slate-700">
           Earn <strong>30% recurring</strong> on every Team ($49/mo) and Business
           ($299/mo) plan you refer, for the lifetime of the subscription. No cap,
-          no clawback after 90 days, monthly payouts via Stripe Connect or Wise.
+          no clawback after 90 days, monthly payouts (we agree the payout method with you).
           Built for accessibility auditors, agencies serving multiple clients,
           DevRel professionals, and content creators in the WCAG / EAA / ADA
           space.
@@ -117,9 +117,9 @@ export default function PartnersPage() {
               to refer (blog, podcast, conference, agency newsletter, etc.).
             </li>
             <li>
-              <strong>Get your link.</strong> Personalised <code>?ref=...</code>{" "}
-              code that tracks signups for 90 days after the click. No cookie
-              tricks — clean attribution.
+              <strong>Get tracked.</strong> We agree with you how referrals are
+              attributed (a link or code) and keep the count ourselves. There is
+              no automated tracking system yet; we match signups to you by hand.
             </li>
             <li>
               <strong>Refer.</strong> Mention axle where it&apos;s genuinely
@@ -127,9 +127,9 @@ export default function PartnersPage() {
               for blog posts / newsletter blurbs / talk slides.
             </li>
             <li>
-              <strong>Get paid.</strong> Monthly via Stripe Connect or Wise. We
-              show you a live dashboard of referrals, conversion rate, and lifetime
-              earnings. No per-referral cap.
+              <strong>Get paid.</strong> Monthly, by a method we agree with you.
+              We send you your referral count and earnings each month. No
+              per-referral cap.
             </li>
           </ol>
         </section>

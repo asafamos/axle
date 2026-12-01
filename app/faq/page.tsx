@@ -38,8 +38,8 @@ const sections: { title: string; items: QA[] }[] = [
               axle is a continuous accessibility compliance pipeline. It scans every
               pull request against WCAG 2.1 / 2.2 AA using axe-core 4.11, comments on
               the PR with the failing rules, proposes source-code fix diffs via Claude
-              Sonnet, and publishes a tamper-evident accessibility statement URL when
-              you&apos;re ready to disclose compliance to regulators or customers.
+              Sonnet, and can publish your accessibility statement at a permanent
+              public URL.
             </p>
             <p className="mt-3">
               It ships as a GitHub Action, an npm CLI (<code>axle-cli</code>), plugins
@@ -147,10 +147,10 @@ const sections: { title: string; items: QA[] }[] = [
               browser; nothing is uploaded.
             </p>
             <p className="mt-3">
-              For compliance officers: the Team plan adds a published verified URL
-              (<code>/s/&lt;id&gt;</code>) that is tamper-evident and timestamped, so
-              the statement can be referenced in disclosure documents and regulator
-              filings without worrying about post-hoc edits.
+              Any paid plan can publish the statement at a permanent public URL
+              (<code>/s/&lt;id&gt;</code>) that shows its publication date, so it can be
+              linked from your site and from disclosure documents. It is an ordinary
+              web page: it is not signed and no third party timestamps it.
             </p>
           </>
         ),
@@ -186,14 +186,15 @@ const sections: { title: string; items: QA[] }[] = [
                 Anthropic API key for AI-generated fixes.
               </li>
               <li>
-                <strong>Team — $49/month</strong>: hosted AI fixes (no BYO key
-                needed), up to 10 repos, multi-language statement pack, published
-                verified statement URL, trend history across scans.
+                <strong>Team — $49/month</strong>: hosted AI fixes in the web scan,
+                WordPress plugin and VS Code (no BYO key needed there; the GitHub
+                Action uses your own Anthropic key), up to 10 repos, a published
+                statement URL, email support.
               </li>
               <li>
-                <strong>Business — $299/month</strong>: unlimited repos, full EU-
-                language statement pack (DE/FR/IT/ES/NL/PT/DA/SV/FI/PL/CS/HU + EN/HE),
-                SLA support, private Slack channel for escalations.
+                <strong>Business — $299/month</strong>: unlimited repos and priority
+                email support. SSO, audit logs, a dashboard and more statement
+                languages are on the roadmap and not built yet.
               </li>
             </ul>
             <p className="mt-3">
@@ -336,7 +337,7 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <p>
             axe-core 4.11 (open source, Deque Systems). It&apos;s the same engine
-            used by plaintiff-firm scanners, Google Lighthouse accessibility audits,
+            used by Google Lighthouse accessibility audits,
             Microsoft Accessibility Insights, and Deque&apos;s own commercial
             offering. Using the same engine as the scanners that detect violations
             is a deliberate choice — your CI sees what they see.
@@ -429,16 +430,15 @@ const sections: { title: string; items: QA[] }[] = [
       },
       {
         id: "verified-url",
-        q: "What's a &ldquo;verified statement URL&rdquo;?",
+        q: "What's a published statement URL?",
         a: (
           <p>
             On paid plans, the statement can be published at{" "}
-            <code>axlescan.com/s/&lt;id&gt;</code> with a cryptographic hash of
-            the content and a timestamp. When regulators ask for a statement URL in
-            disclosure documents, that verified URL is tamper-evident — if the
-            statement is modified later, the hash stops matching. This is meaningful
-            because regulators increasingly treat the statement itself as a legal
-            document with a specific version-in-force at a specific date.
+            <code>axlescan.com/s/&lt;id&gt;</code>. The page shows the date it was
+            published and stays online until you ask us to remove it. It is an
+            ordinary web page: it carries no signature or hash and no third party
+            timestamps it, so it does not prove the text was never edited. To
+            keep a dated record, save your own copy or archive the page.
           </p>
         ),
       },
@@ -484,24 +484,24 @@ const sections: { title: string; items: QA[] }[] = [
             Only on paid plans that use hosted AI fixes: when you opt in, the
             offending HTML snippet and the source file section containing the
             offending markup are sent to Anthropic&apos;s API (Claude Sonnet) to
-            generate the diff. Anthropic&apos;s API does not train on this data per
-            their enterprise API terms. On the free tier with BYO-key, the same
-            flow runs but through your own Anthropic account. Zero-retention mode
-            (Business plan) adds an explicit pass-through flag to ensure prompts
-            aren&apos;t logged.
+            generate the diff. Anthropic&apos;s API does not train on API data by default. In the
+            GitHub Action and CLI the same flow runs through your own Anthropic
+            account instead.
           </p>
         ),
       },
       {
         id: "gdpr",
-        q: "Is axle GDPR compliant?",
+        q: "Where is data processed, and is there a DPA?",
         a: (
           <p>
-            Yes. Data processing happens in the EU (Upstash Frankfurt, Vercel
-            Frankfurt / Dublin). A DPA (Data Processing Agreement) is available on
-            request for paid plans. Personal data is limited to the email address
-            on the account and any emails captured through the lead form on scan
-            results (which users opt into explicitly).
+            Our application runs on Vercel in the United States (Washington,
+            D.C.) and keeps its data in Upstash Redis. We do not promise EU-only
+            processing. We collect little personal data: the email address on a
+            paid account and the emails you give us on the scan forms, listed
+            with their retention in the{" "}
+            <a className="underline" href="/privacy">privacy policy</a>. For a
+            data-processing agreement, email info@axlescan.com.
           </p>
         ),
       },

@@ -99,9 +99,9 @@ export default function AccessibeAlternativePage() {
                   ours="Zero runtime impact on your users — the fixes live in your code"
                 />
                 <Row
-                  dim="Audit trail for lawyers"
+                  dim="Reports you can archive"
                   theirs="Proprietary dashboard, no exportable audit log"
-                  ours="Every scan, fix approval, and statement is timestamped and exportable"
+                  ours="JSON and Markdown reports from every CI run, yours to keep"
                 />
                 <Row
                   dim="Pricing (small site)"

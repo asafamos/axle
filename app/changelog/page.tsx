@@ -17,6 +17,17 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
+    date: "2026-12-01",
+    version: "corrections",
+    tag: "fix",
+    title: "Corrected claims across the site",
+    body: [
+      "Earlier entries and pages described several things as shipped that are not: trend history, nightly monitoring with Slack alerts, hosted-fix monthly budgets, the multi-language statement pack (only Hebrew exists), tamper-evident / timestamped statement URLs, auto-fix pull requests, SSO, an audit log and a dashboard. Pricing, the home page, FAQ, /lawyers, /certified and /partners now describe only what exists, and the rest is on /roadmap.",
+      "The privacy policy now matches what is stored: shared scan results for 30 days, and the emails, URLs and consent recorded by the scan forms.",
+      "The WordPress plugin's in-browser scan reported no violations on every page in versions 1.1.0 to 1.3.0; 1.3.1 fixes it.",
+    ],
+  },
+  {
     date: "2026-05-15",
     version: "0.5.0",
     tag: "feature",

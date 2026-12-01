@@ -185,7 +185,7 @@ async function main() {
   if (result.violations.length > 0 && fixes.size === 0) {
     console.log("");
     console.log(
-      `[axle] 💡 Get AI-generated code fixes for these ${result.violations.length} issue(s), plus unlimited scans + trend history:`
+      `[axle] 💡 Get AI-generated code fixes for these ${result.violations.length} issue(s) with an axle plan:`
     );
     console.log(
       `[axle]    https://axlescan.com/pricing?utm_source=axle-cli`

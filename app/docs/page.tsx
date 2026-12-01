@@ -345,13 +345,12 @@ package = "axle-netlify-plugin"
             edits) the suggestion.
           </p>
           <p className="mt-3 text-slate-700">
-            Anthropic&apos;s API does not train on this data per their
-            enterprise API terms. On the Business plan we add a
-            zero-retention pass-through flag so prompts aren&apos;t logged.
+            Anthropic&apos;s API does not train on API data by default.
           </p>
           <p className="mt-3 text-slate-700">
             The cap is <code>max-ai-fixes</code> (default 10) per run. Hosted
-            AI on Team / Business plans pulls from a monthly budget — see{" "}
+            AI fixes on paid plans work in the web scan, the WordPress plugin and
+            VS Code; in the Action they use your own Anthropic key. See{" "}
             <Link href="/pricing" className="underline">
               pricing
             </Link>

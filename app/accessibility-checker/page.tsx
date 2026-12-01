@@ -39,8 +39,8 @@ export default function AccessibilityCheckerPage() {
         <p className="mt-4 text-lg text-slate-700">
           Test any URL against WCAG 2.2 Level AA — the conformance level that EAA
           2025, ADA Title III, and Section 508 reference. We use axe-core 4.11,
-          the same engine plaintiff-firm scanners use to flag accessibility
-          lawsuits. The full report — every violation, severity, the offending
+          the same engine Microsoft Accessibility Insights and Google Lighthouse
+          use. The full report — every violation, severity, the offending
           HTML, and a remediation checklist — lands in your inbox in 2-5 minutes.
         </p>
 

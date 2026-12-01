@@ -105,7 +105,7 @@ export default function UserWayAlternativePage() {
                     Cited as bad-faith evidence in ADA lawsuits; FTC case law stands
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
-                    Audit trail of scan reports + published verified statement URL
+                    Scan reports you can archive + a published statement URL
                   </td>
                 </tr>
                 <tr>

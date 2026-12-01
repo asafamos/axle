@@ -81,7 +81,7 @@ export default function FreeScanPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
               <strong>Is</strong>: an automated scan with axe-core 4.11, the same
-              engine plaintiff-firm scanners and Microsoft Accessibility Insights use.
+              engine Microsoft Accessibility Insights and Google Lighthouse use.
             </li>
             <li>
               <strong>Isn&apos;t</strong>: a human audit. Automated tools catch ~57%
@@ -118,8 +118,7 @@ export default function FreeScanPage() {
             </li>
             <li>
               <strong>Upgrade to Team ($49/mo)</strong> if you want hosted AI fixes,
-              up to 10 repos, multi-language statements, and a verified statement
-              URL for regulator filings.
+              up to 10 repos and a published statement URL.
             </li>
           </ol>
 

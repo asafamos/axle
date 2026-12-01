@@ -107,7 +107,7 @@ export default async function StatementPage({
 
         <footer className="mt-6 flex flex-wrap justify-between gap-2 text-xs text-slate-500">
           <span>
-            Tamper-evident record. Verify authenticity at{" "}
+            Published {new Date(published.createdAt).toISOString().slice(0, 10)} at{" "}
             <a className="underline" href={`${siteUrl}/s/${published.id}`}>
               {siteUrl}/s/{published.id}
             </a>

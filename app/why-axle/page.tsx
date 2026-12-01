@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title:
     "Why axle — when Pa11y is free and axe-core works, what does axle actually do for me?",
   description:
-    "The honest case for axle over the free open-source alternatives. Three differentiators: Claude-generated source-code fix PRs, EU multilingual statement pack, MCP server for Claude / Cursor / Cline. ROI math at the bottom.",
+    "The honest case for axle over the free open-source alternatives. Differentiators: Claude-generated fix suggestions in your PR, a Hebrew statement generator (EU languages on the roadmap), an MCP server for Claude / Cursor / Cline. An illustrative cost estimate at the bottom.",
   keywords: [
     "why axle",
     "axle pricing",
@@ -56,23 +56,23 @@ export default function WhyAxlePage() {
           <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">label not associated with input</code>. Great. Now someone has to fix all of that.
         </p>
         <p className="mt-3 text-slate-700">
-          Average dev time per fix in our internal benchmark: <strong>22 minutes</strong>. At 47 violations and $100/hr loaded engineering rate, that&apos;s <strong>$1,720 of engineering work</strong> per scan. The first scan on most apps surfaces 30-120 violations. The math gets ugly fast.
+          As an illustration, assume <strong>22 minutes</strong> of developer time per fix (our estimate, not a measured benchmark). At 47 violations and $100/hr loaded engineering rate, that&apos;s <strong>$1,720 of engineering work</strong> per scan. The first scan on most apps surfaces 30-120 violations. The math gets ugly fast.
         </p>
         <p className="mt-3 text-slate-700">
-          axle Team ($49/mo) ships hosted Claude fix suggestions on every PR
-          comment, plus the <Link className="underline hover:text-slate-900" href="https://github.com/asafamos/axle/blob/main/packages/axle-action/action.yml" target="_blank"><code>create-issues</code> mode</Link>{" "}
+          axle paid plans give you hosted Claude fix suggestions in the web scan,
+          the WordPress plugin and VS Code (in the GitHub Action, AI fixes use your own Anthropic key), plus the <Link className="underline hover:text-slate-900" href="https://github.com/asafamos/axle/blob/main/packages/axle-action/action.yml" target="_blank"><code>create-issues</code> mode</Link>{" "}
           that opens / updates / closes a GitHub Issue per violation with the
           AI-suggested diff in the body. Teams triage in their existing board
           (Linear / Jira sync via GitHub mirroring) instead of in ephemeral
           PR threads.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          <strong>ROI calc:</strong> Average remediation time per violation is
-          ~22 minutes. A 47-violation scan is ~17 hours of engineering at
+          <strong>Illustration, not a measurement:</strong> assuming remediation takes
+          ~22 minutes per violation, A 47-violation scan is ~17 hours of engineering at
           $100/hr = $1,700. Even if Claude&apos;s suggestion saves 30% of
           that, it&apos;s ~$500 in eng cost recovered per scan — and the
           team triages in their actual issue board instead of from a
-          one-off PR comment. The Team plan pays back in month one.
+          one-off PR comment. Your own numbers will differ.
         </p>
         <p className="mt-3 text-sm text-slate-600">
           <em>Honest scope:</em> auto-opening real fix <em>PRs</em> (not just
@@ -109,12 +109,8 @@ export default function WhyAxlePage() {
           .
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          <strong>ROI calc:</strong> One legal-team hour to draft a single
-          jurisdiction&apos;s statement = $400+. A Business-tier customer
-          ships into 6+ EU markets typically. axle Business covers an entire
-          year of regenerated multi-jurisdiction statements for $3,588 —
-          typically less than what one accessibility lawyer charges to
-          review a single statement.
+          <strong>Status:</strong> only the Hebrew statement exists today. The EU
+          languages are on the roadmap, so do not buy axle for this yet.
         </p>
 
         <h3 className="mt-10 text-xl font-bold text-slate-900">
@@ -139,10 +135,9 @@ export default function WhyAxlePage() {
           Renovate but for WCAG.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          <strong>ROI calc:</strong> One agency we talked to was paying a
-          contractor 4 hr/month to copy violations from PR comments into
-          their Linear board. axle Team ($49/mo) replaces that workflow
-          entirely — about $400 of manual ops eliminated per month per repo.
+          <strong>Illustration, not a measurement:</strong> if someone on your team
+          spends a few hours a month copying violations from PR comments into
+          a tracker, <code>create-issues</code> removes that work.
         </p>
 
         <h3 className="mt-10 text-xl font-bold text-slate-900">
@@ -165,7 +160,8 @@ export default function WhyAxlePage() {
           Now Claude can scan a URL during code review, explain a violation with WCAG mapping, and propose remediation patterns — all in chat, no context-switching to a CLI. For teams using Cursor / Claude Desktop as their primary surface, this is the only way to get accessibility into the loop without breaking flow.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          <strong>ROI calc:</strong> Hard to put a number on agent ergonomics. But every team we&apos;ve shown this to has installed it within 30 seconds of seeing the demo. Try the free tier (5 scans/day, no API key) before paying.
+          Setup takes one line in your MCP config. The free tier works without an
+          API key (the hosted web scanner allows 3 scans a day); an API key removes the limit.
         </p>
 
         <hr className="my-12 border-slate-300" />

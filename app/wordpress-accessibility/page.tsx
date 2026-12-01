@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Is there a free WordPress accessibility plugin?",
-    a: "Yes. The AsafAmos Accessibility Scanner plugin is free on WordPress.org — unlimited scans, full per-rule report, no signup. It uses axe-core 4.11, the same engine plaintiff-firm scanners use. The optional $19/mo Site plan adds hosted AI fixes on top of the free scanning.",
+    a: "Yes. The AsafAmos Accessibility Scanner plugin is free on WordPress.org — unlimited scans, full per-rule report, no signup. It uses axe-core 4.11, the same engine Microsoft Accessibility Insights and Google Lighthouse use. The optional $19/mo Site plan adds hosted AI fixes on top of the free scanning.",
   },
   {
     q: "Do accessibility overlay widgets make WordPress ADA compliant?",

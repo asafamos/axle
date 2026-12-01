@@ -5,7 +5,7 @@ import PricingClient from "./client";
 export const metadata: Metadata = {
   title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
   description:
-    "Open: free forever, 1 repo, bring your own Anthropic key. Site: $19/mo — hosted AI fixes for one website, no code or key needed (ideal for WordPress). Team: $49/mo, up to 10 repos. Business: $299/mo, unlimited repos + EAA-language statement pack + SLA. Annual saves ~17%.",
+    "Open: free forever, 1 repo, bring your own Anthropic key. Site: $19/mo — hosted AI fixes for one website, no code or key needed (ideal for WordPress). Team: $49/mo, up to 10 repos. Business: $299/mo, unlimited repos + priority email support. Annual saves ~17%.",
   keywords: [
     "axle pricing",
     "accessibility CI pricing",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
     description:
-      "Four plans. Open is free forever for 1 repo. Site is $19/mo — hosted AI fixes for one website, no code needed. Team adds multi-repo. Business adds unlimited repos + EU pack + SLA.",
+      "Four plans. Open is free forever for 1 repo. Site is $19/mo — hosted AI fixes for one website, no code needed. Team adds multi-repo. Business adds unlimited repos + priority email support.",
     type: "website",
     locale: "en_US",
   },
@@ -45,7 +45,7 @@ export default function PricingPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-bold text-slate-900">What&apos;s included in every plan</h2>
           <ul className="mt-4 list-disc space-y-2 ps-6 text-slate-700">
-            <li>WCAG 2.1 / 2.2 AA scanning via axe-core 4.11 (the same engine plaintiff-firm scanners use).</li>
+            <li>WCAG 2.1 / 2.2 AA scanning via axe-core 4.11 (the same engine Microsoft Accessibility Insights and Google Lighthouse use).</li>
             <li>GitHub Action, npm CLI, Netlify / Cloudflare Pages / Vercel / WordPress plugins. Same engine on every surface.</li>
             <li>Sticky PR comment with violations grouped by severity, downloadable JSON + markdown report artifact.</li>
             <li>Public compliance badge for your README (passing / issues / failing / pending).</li>
@@ -61,7 +61,7 @@ export default function PricingPage() {
             body={
               <ul className="list-disc space-y-1 ps-5">
                 <li><strong>1 repo</strong> on Open is per GitHub user / org.</li>
-                <li><strong>Up to 10 repos</strong> on Team is the hard cap.</li>
+                <li><strong>Up to 10 repos</strong> on Team.</li>
                 <li><strong>Unlimited repos</strong> on Business covers all your orgs.</li>
                 <li>Each plan includes unlimited PR scans, no per-scan fee.</li>
               </ul>
@@ -72,22 +72,16 @@ export default function PricingPage() {
             body={
               <>
                 <p>Open uses your own Anthropic key — Claude calls billed to you directly. Team and Business include hosted AI fixes (we manage the key + the prompt cache).</p>
-                <p className="mt-2">Hosted-fix budget per plan:</p>
-                <ul className="mt-2 list-disc space-y-1 ps-5">
-                  <li>Team: ~500 fixes / month (covers ~50 active PRs).</li>
-                  <li>Business: ~5,000 fixes / month.</li>
-                </ul>
+                <p className="mt-2">There is no fixed monthly cap on hosted fixes today. If usage is far outside what a plan is meant for, we will contact you before limiting anything.</p>
               </>
             }
           />
           <Detail
-            title="Statement pack languages"
+            title="Statement languages"
             body={
               <>
-                <p>Open: English + Hebrew.</p>
-                <p className="mt-2">Team: + German, French, Italian, Spanish.</p>
-                <p className="mt-2">Business: full EU pack — DE / FR / IT / ES / NL / PT / DA / SV / FI / PL / CS / HU + EN / HE.</p>
-                <p className="mt-2">Each language uses native regulator references (DINUM, AgID, OAW, ACM, etc.).</p>
+                <p>The statement generator is Hebrew today (free, in your browser), and any paid plan can publish the result at a permanent public URL.</p>
+                <p className="mt-2">German, French, Italian and Spanish statements, with each country&apos;s regulator references, are on the <Link href="/roadmap" className="underline">roadmap</Link> and are not built yet.</p>
               </>
             }
           />
@@ -148,11 +142,11 @@ export default function PricingPage() {
             />
             <Faq
               q="GDPR / data processing?"
-              a="Hosted on Vercel + Upstash Redis (Frankfurt / Dublin regions). DPA available on request. Source code submitted for AI fixes is sent to Anthropic's API with zero-retention pass-through; no other third parties."
+              a="Hosted on Vercel and Upstash Redis. The code snippet you submit for an AI fix is sent to Anthropic's API (no-training by default). See the privacy policy for the full list of what we store; for a data-processing agreement, email info@axlescan.com."
             />
             <Faq
-              q="What happens if I exceed the AI-fix budget?"
-              a="Scans continue normally. AI fix generation pauses for the rest of the billing month with a clear PR-comment notice. You can buy a top-up or upgrade. Scans never stop — only the AI fix-suggestion flow does."
+              q="Is there a limit on hosted AI fixes?"
+              a="There is no fixed monthly cap today. If usage is far outside what a plan is meant for, we will contact you before limiting anything. Scans are never metered."
             />
             <Faq
               q="Money-back guarantee?"

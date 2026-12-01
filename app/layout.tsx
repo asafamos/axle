@@ -100,14 +100,14 @@ const structuredData = {
           name: "Team",
           price: "49",
           priceCurrency: "USD",
-          description: "Hosted AI fixes, up to 10 repos, trend history, multi-language statements.",
+          description: "Hosted AI fixes, up to 10 repos, a published statement URL, email support.",
         },
         {
           "@type": "Offer",
           name: "Business",
           price: "299",
           priceCurrency: "USD",
-          description: "Unlimited repos, full EAA language pack, SLA support.",
+          description: "Unlimited repos and priority email support.",
         },
       ],
       featureList: [
@@ -142,7 +142,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle is a tool for teams seeking compliance with those regulations. It uses axe-core 4.11 which evaluates EN 301 549 / WCAG 2.1 AA — the technical standard all three regulations reference. axle produces the artifacts regulators look for (scan reports as audit trail, a published accessibility statement URL, a named accessibility contact). axle is not a compliance certificate; automated checks catch roughly 57% of WCAG issues and a human audit is still recommended for full conformance.",
+              "axle is a tool for teams seeking compliance with those regulations. It uses axe-core 4.11 which evaluates EN 301 549 / WCAG 2.1 AA — the technical standard all three regulations reference. axle produces the artifacts regulators look for (scan reports you can archive, a published accessibility statement URL, a named accessibility contact). axle is not a compliance certificate; automated checks catch roughly 57% of WCAG issues and a human audit is still recommended for full conformance.",
           },
         },
         {
@@ -151,7 +151,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Open plan is free forever: unlimited scans on one repository, PR comments, public badge, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Team plan is $49/month: hosted AI fixes, up to 10 repos, multi-language statements, published verified statement URL. Business plan is $299/month: unlimited repos, full EU-language statement pack, SLA support. No seat counts on any plan.",
+              "Open plan is free forever: unlimited scans on one repository, PR comments, public badge, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Team plan is $49/month: hosted AI fixes, up to 10 repos, a published statement URL, email support. Business plan is $299/month: unlimited repos and priority email support. No seat counts on any plan.",
           },
         },
         {
@@ -169,7 +169,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Yes. The Hebrew statement generator at axlescan.com/statement runs locally in your browser and produces a statement aligned with Israeli regulation 35(ד). No signup, no upload — the form stays on your device. For compliance officers, the Team plan adds a published verified URL (axlescan.com/s/<id>) that is tamper-evident and timestamped for use in disclosure documents.",
+              "Yes. The Hebrew statement generator at axlescan.com/statement runs locally in your browser and produces a statement aligned with Israeli regulation 35(ד). No signup, no upload — the form stays on your device. With a paid plan you can also publish the statement at a permanent public URL (axlescan.com/s/<id>) to reference in disclosure documents.",
           },
         },
         {

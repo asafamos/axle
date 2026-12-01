@@ -151,8 +151,9 @@ export default function PrivacyPage() {
         <p>We rely on the following infrastructure vendors:</p>
         <ul>
           <li>
-            <strong>Vercel</strong> — application hosting (US, EU). Serves the
-            Next.js app and runs the scan workers.
+            <strong>Vercel</strong> — application hosting. Serves the Next.js app and
+            runs the scan workers; the functions run in the US East region
+            (Washington, D.C.).
           </li>
           <li>
             <strong>Upstash (Redis)</strong> — keeps aggregated counters, hashed

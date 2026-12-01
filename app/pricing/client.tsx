@@ -75,7 +75,7 @@ export default function PricingClient({
             "axe-core 4.11 engine",
             "Sticky PR comments",
             "Public compliance badge",
-            "Hebrew + EN statement generator",
+            "Hebrew statement generator",
             "Bring-your-own Anthropic key (AI fixes billed to you)",
           ]}
           cta={{
@@ -96,7 +96,7 @@ export default function PricingClient({
               "1 website",
               "Hosted AI fixes — no Anthropic key needed",
               "AI Fix button on every scan result — on the web and inside the WordPress plugin",
-              "Accessibility statement (EN / HE)",
+              "Hebrew accessibility statement, publishable at a permanent URL",
               "Public compliance badge",
               "Unlimited scans",
             ]}
@@ -120,10 +120,9 @@ export default function PricingClient({
           saving={cycle === "annual" ? `Save $${teamSaving} / year` : undefined}
           features={[
             "Up to 10 repositories",
-            "Hosted AI fixes (~500/month)",
-            "Multi-language statement pack (EN/HE/DE/FR/IT/ES)",
-            "Verified statement URL (tamper-evident, timestamped)",
-            "Trend history across scans",
+            "Hosted AI fixes in the web scan, WordPress plugin and VS Code (the GitHub Action uses your own Anthropic key)",
+            "Publish your statement at a permanent public URL",
+            "Auto-managed GitHub Issues (via the Action)",
             "Email support",
             "All Open features",
           ]}
@@ -141,16 +140,13 @@ export default function PricingClient({
           price={businessPrice}
           cycle={cycle}
           highlight={false}
-          tagline="Agencies, multi-product, EU enterprise"
+          tagline="Agencies and multi-product teams"
           saving={cycle === "annual" ? `Save $${businessSaving} / year` : undefined}
           features={[
             "Unlimited repositories",
-            "Hosted AI fixes (~5,000/month)",
-            "Full EU statement pack (12 languages)",
-            "Per-org access control",
-            "Priority email + Slack support",
-            "SLA: 24h response, 99.5% uptime",
+            "Priority email support",
             "All Team features",
+            "On the roadmap, not built yet: SSO, audit log, dashboard, more statement languages",
           ]}
           cta={{
             label: cycle === "annual" ? "Subscribe annually →" : "Subscribe monthly →",

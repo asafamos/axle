@@ -29,7 +29,7 @@ export function GET() {
 ## Core product pages
 
 - [Homepage](https://axlescan.com/): what axle is, live scan form, pricing tiers (Open / Team / Business)
-- [Pricing](https://axlescan.com/pricing): Open (free, 1 repo, BYO key), Site ($19/mo, hosted AI fixes for one website — ideal for WordPress owners), Team ($49/mo, up to 10 repos), Business ($299/mo, unlimited + EU statement pack + SLA)
+- [Pricing](https://axlescan.com/pricing): Open (free, 1 repo, BYO key), Site ($19/mo, hosted AI fixes for one website — ideal for WordPress owners), Team ($49/mo, up to 10 repos), Business ($299/mo, unlimited repos + priority email support)
 - [Hebrew statement generator](https://axlescan.com/statement): free, runs locally in the browser, aligned with Israeli תקנה 35
 - [FAQ](https://axlescan.com/faq): compliance scope, pricing, deployment, privacy, AI fixes
 - [Guides hub](https://axlescan.com/guides): all regional + stack guides in one index

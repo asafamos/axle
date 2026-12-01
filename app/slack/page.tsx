@@ -207,9 +207,8 @@ export default function SlackPage({
           Pricing
         </h2>
         <p className="mt-2 text-slate-700">
-          5 scans per day per workspace on the free tier — same as the rest of
-          axle. Team ($49/mo) and Business ($299/mo) plans remove the limit
-          and unlock multi-repo features. See{" "}
+          The Slack command uses the same hosted scanner as the web form, which
+          limits anonymous use (3 scans a day). A paid plan removes the limit. See{" "}
           <Link className="underline" href="/pricing">
             /pricing
           </Link>

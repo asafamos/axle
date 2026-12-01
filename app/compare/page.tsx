@@ -46,7 +46,7 @@ const tools: Tool[] = [
     ci: "GitHub Action + npm CLI + Netlify / Cloudflare / Vercel / WordPress / VSCode / Storybook · MCP server for Claude / Cursor / Cline",
     ai: "Claude Sonnet code-fix diffs in PR comments + axle-mcp explain_violation",
     reports: "Sticky PR comment + JSON + Markdown + public /r/<id> shareable URL + Claude-generated remediation patterns",
-    artifacts: "Per-PR scan history, EU multilingual statement pack (10 languages), Hebrew תקנה 35, VPAT-grade evidence",
+    artifacts: "Per-PR JSON + Markdown reports, Hebrew statement generator (תקנה 35), VPAT template guide",
     price: "Free 1 repo · $49/mo Team · $299/mo Business",
     bestFor: "Continuous compliance for teams that ship to EAA / ADA / Section 508 markets — see /why-axle for the honest ROI math",
   },
@@ -207,8 +207,8 @@ export default function ComparePage() {
 
           <Pick
             tool="axle"
-            scenario="You want CI scans on every PR + AI fix diffs + the regulator-graded artifacts (statement, audit trail) for under $300/mo"
-            note="The use case axle was designed for. Free for one repo, $49/mo for hosted AI fixes + multi-repo, $299/mo for unlimited repos + EAA language pack. Same axe-core engine as Pa11y / Lighthouse / Deque axe DevTools, just packaged for the compliance workflow rather than as a developer-experience tool."
+            scenario="You want CI scans on every PR + AI fix diffs + reports you can archive and a Hebrew statement generator for under $300/mo"
+            note="The use case axle was designed for. Free for one repo, $49/mo for hosted AI fixes + multi-repo, $299/mo for unlimited repos + priority support. Same axe-core engine as Pa11y / Lighthouse / Deque axe DevTools, just packaged for the compliance workflow rather than as a developer-experience tool."
           />
         </section>
 
@@ -249,8 +249,8 @@ export default function ComparePage() {
             <p className="mt-3 text-sm text-slate-700">
               Roughly accurate but missing the regulator-artifacts piece. axle
               ships the things a compliance officer asks for after the scan —
-              accessibility statement generator (EAA, ADA, Israeli תקנה 35),
-              VPAT-grade evidence chain, public shareable scan results. Pa11y
+              a Hebrew accessibility statement generator (Israeli תקנה 35), a
+              VPAT template guide, public shareable scan results. Pa11y
               is positioned as a developer tool; axle is positioned as a
               compliance workflow that happens to also be a developer tool.
             </p>

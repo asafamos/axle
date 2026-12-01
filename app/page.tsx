@@ -345,8 +345,8 @@ function Hero({
             </h1>
             <p className="mt-5 text-lg text-slate-600">
               axle is the compliance CI for modern websites. GitHub Action scans every PR for
-              WCAG 2.1 / 2.2 AA, Claude opens auto-fix PRs, deduped issues land in your tracker,
-              and EU multilingual statements regenerate from your scan history.
+              WCAG 2.1 / 2.2 AA, Claude suggests code fixes right in the PR, deduped issues land
+              in your tracker, and a free Hebrew accessibility-statement generator covers Israeli regulation 35.
               Also wired into Claude / Cursor / Cline via{" "}
               <a href="/mcp" className="underline hover:text-slate-900">MCP</a>{" "}
               and Slack via{" "}
@@ -458,13 +458,13 @@ function PressureSection() {
       flag: "🇪🇺",
       law: "European Accessibility Act",
       date: "In force June 2025",
-      text: "Every company selling into the EU must meet WCAG 2.1 AA. Fines up to €1M per violation.",
+      text: "Online services selling to EU consumers must meet EN 301 549 (WCAG 2.1 AA). Penalties are set by each member state.",
     },
     {
       flag: "🇺🇸",
       law: "ADA Title III",
       date: "Enforced",
-      text: "4,000+ web-accessibility lawsuits per year. Average cost of settlement: $50K.",
+      text: "Thousands of web-accessibility lawsuits are filed in US courts every year.",
     },
     {
       flag: "🇮🇱",
@@ -513,18 +513,18 @@ function FeatureGrid() {
       icon: "🧠",
     },
     {
-      title: "Audit trail for lawyers",
-      desc: "Every scan, every fix, every approval — timestamped and exportable. The artifact you need when a demand letter arrives.",
+      title: "Reports you can archive",
+      desc: "Every CI scan produces a JSON and a Markdown report you can keep with your own records. Shared scan links last 30 days. Not a certificate or legal advice.",
       icon: "📜",
     },
     {
-      title: "Hebrew + EU-wide statements",
-      desc: "Generates accessibility statements aligned with תקנה 35 and the EAA. Hebrew today; French, German, Spanish soon.",
+      title: "Hebrew accessibility statement",
+      desc: "A free statement aligned with תקנה 35, generated in your browser. Other EU languages are on the roadmap, not built yet.",
       icon: "🌍",
     },
     {
-      title: "Continuous monitoring",
-      desc: "Nightly scans of production URLs. Alert on regressions. Track compliance score across a portfolio of sites.",
+      title: "Scheduled scans",
+      desc: "Add the ready-made scheduled workflow to scan your production URLs every night and open an Issue when something regresses.",
       icon: "📈",
     },
     {
@@ -735,11 +735,11 @@ function PricingPreview() {
       price: "$49",
       sub: "per month",
       bullets: [
-        "Hosted Claude fix suggestions per violation",
+        "Hosted Claude fix suggestions in the web scan, WordPress plugin and VS Code",
         "Auto-managed GitHub Issues (Renovate-style)",
-        "MCP server unlimited rate-limit",
+        "MCP server for Claude / Cursor / Cline",
         "Up to 10 repos / domains",
-        "Nightly production monitoring + Slack alerts",
+        "Scheduled nightly scans (ready-made workflow)",
       ],
       cta: "Subscribe",
       highlight: true,
@@ -751,10 +751,9 @@ function PricingPreview() {
       sub: "per month",
       bullets: [
         "Unlimited repos / domains",
-        "Multi-language statements (EAA)",
-        "Priority fix queue",
-        "SSO + private audit log",
-        "Compliance officer dashboard",
+        "Everything in Team",
+        "Priority email support",
+        "Roadmap, not built yet: SSO, audit log, dashboard, more statement languages",
       ],
       cta: "Contact sales",
       highlight: false,
@@ -771,12 +770,12 @@ function PricingPreview() {
             Pricing
           </p>
           <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-            $49 buys you back ~12 hours of remediation work per scan
+            Pricing that does not scale with seats
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-            See the{" "}
+            See{" "}
             <a href="/why-axle" className="underline hover:text-slate-900">
-              ROI math
+              why axle
             </a>
             . Self-serve, no seat counts, no procurement call.{" "}
             <a href="/demo" className="underline hover:text-slate-900">

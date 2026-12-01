@@ -151,7 +151,7 @@ async function main() {
     // --with-ai-fixes not passed), point to the paid plan at the moment of need.
     if (result.violations.length > 0 && fixes.size === 0) {
         console.log("");
-        console.log(`[axle] 💡 Get AI-generated code fixes for these ${result.violations.length} issue(s), plus unlimited scans + trend history:`);
+        console.log(`[axle] 💡 Get AI-generated code fixes for these ${result.violations.length} issue(s) with an axle plan:`);
         console.log(`[axle]    https://axlescan.com/pricing?utm_source=axle-cli`);
     }
     await pingTelemetry("scan_complete");

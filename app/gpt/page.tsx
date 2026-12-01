@@ -148,9 +148,9 @@ async function runAxleScan(url: string) {
             Anti-abuse + rate limits
           </h2>
           <p className="mt-3 text-slate-700">
-            The free-tier endpoint allows <strong>5 scans / day / IP</strong>.
-            For higher volume, sign up for a Team or Business plan and pass
-            the API key as <code>Authorization: Bearer &lt;key&gt;</code>{" "}
+            Anonymous use can be rate limited (the web form allows <strong>3 scans / day / IP</strong>).
+            For higher volume, get a paid plan and pass the API key as{" "}
+            <code>Authorization: Bearer &lt;key&gt;</code>{" "}
             with each request — the rate limit is removed.
           </p>
           <p className="mt-3 text-slate-700">

@@ -38,7 +38,7 @@ export default function WCAGCheckerPage() {
         </h1>
         <p className="mt-4 text-lg text-slate-700">
           Free WCAG checker for any public URL. We use axe-core 4.11 — the same
-          ruleset Microsoft Accessibility Insights, plaintiff-firm scanners, and
+          ruleset Microsoft Accessibility Insights and
           Google Lighthouse use. Coverage maps directly to WCAG 2.1 / 2.2 Level AA
           and EN 301 549 (the harmonised standard the EU EAA references).
         </p>

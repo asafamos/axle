@@ -284,21 +284,22 @@ export default function TakanaPage() {
               — אם אתם לא על GitHub, תבחרו את צינור הפריסה שלכם.
             </li>
             <li>
-              <strong>hebrew statement generator</strong> — עונה בדיוק על דרישות
+              <strong>hebrew statement generator</strong> — מותאם לדרישות
               תקנה 35(ד). רץ בדפדפן, שום signup.
             </li>
             <li>
-              <strong>URL מאומת להצהרה</strong> (Team plan) — במקום להטמיע את
-              ההצהרה כ-HTML בתוך האתר שלכם, מפרסמים ב-
+              <strong>פרסום ההצהרה בכתובת קבועה</strong> (בכל חבילה בתשלום) — במקום
+              להטמיע את ההצהרה כ-HTML בתוך האתר שלכם, מפרסמים ב-
               <code className="mx-1 rounded bg-slate-100 px-1 text-xs">
                 axlescan.com/s/&lt;id&gt;
               </code>{" "}
-              ומקשרים מה-footer. tamper-evident, עם חותמת זמן. עורך דין של תובע
-              יכול לוודא שההצהרה לא שונתה.
+              ומקשרים מה-footer. זה דף אינטרנט רגיל עם תאריך פרסום: ההצהרה אינה
+              חתומה, ואין לה חותמת זמן של צד שלישי.
             </li>
             <li>
-              <strong>תיעוד אוטומטי</strong> — כל סריקה נשמרת ב-dashboard, טריל
-              היסטורי להגנה משפטית.
+              <strong>דוחות סריקה</strong> — כל הרצה ב-CI מפיקה דוח JSON ו-Markdown
+              שאפשר לשמור בארכיון שלכם. אין כרגע dashboard או היסטוריית סריקות
+              שאנחנו מנהלים עבורכם.
             </li>
           </ul>
 
