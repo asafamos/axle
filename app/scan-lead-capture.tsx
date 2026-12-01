@@ -1,28 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type Props = {
   scanUrl: string;
+  /** Id of the stored report; without it there is nothing to email. */
+  resultId: string | null;
   totalViolations: number;
   critical: number;
   serious: number;
 };
 
 /**
- * Email-capture card rendered directly under a scan result.
- *
- * Conversion thesis: the moment right after a visitor sees a list of their
- * own site's accessibility violations is peak buyer intent. They have
- * acknowledged a real compliance risk. That's the moment to offer an easy
- * "monitor this over time" hook — it asks for almost nothing, tees up a
- * future email nurture toward the paid plan.
- *
- * Not shown when totalViolations === 0 (nothing to monitor; the user is
- * already compliant and this prompt would feel unnecessary).
+ * Card directly under a scan result: leave an address and we email that report.
+ * It promises only what /api/lead actually does.
  */
 export function ScanLeadCapture({
   scanUrl,
+  resultId,
   totalViolations,
   critical,
   serious,
@@ -46,15 +42,12 @@ export function ScanLeadCapture({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: trimmed,
-          url: scanUrl,
-          violations: totalViolations,
-          critical,
-          serious,
+          resultId,
           source: "scan-result",
         }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) throw new Error(data.error || "Subscribe failed");
+      if (!res.ok) throw new Error(data.error || "Could not send the report");
       setState({ kind: "success" });
     } catch (err) {
       setState({
@@ -64,7 +57,7 @@ export function ScanLeadCapture({
     }
   }
 
-  if (totalViolations === 0) return null;
+  if (totalViolations === 0 || !resultId) return null;
 
   if (state.kind === "success") {
     return (
@@ -83,17 +76,17 @@ export function ScanLeadCapture({
             <path d="M20 6L9 17l-5-5" />
           </svg>
           <p className="font-semibold">
-            You&apos;re in. We&apos;ll email you if <code className="rounded bg-emerald-100 px-1 text-sm">{scanUrl}</code>&apos;s score changes.
+            Sent. The report for <code className="rounded bg-emerald-100 px-1 text-sm">{scanUrl}</code> is on its way (check spam too).
           </p>
         </div>
         <p className="mt-2 text-sm">
-          Want it as a signed PDF your lawyer can hand the regulator?{" "}
-          <a
+          Want a suggested code fix for each issue?{" "}
+          <Link
             href="/#pricing"
             className="font-semibold underline decoration-emerald-400 underline-offset-2 hover:text-emerald-700"
           >
-            See Team plan →
-          </a>
+            See plans →
+          </Link>
         </p>
       </div>
     );
@@ -121,16 +114,17 @@ export function ScanLeadCapture({
             {critical + serious > 0
               ? `${critical} critical and ${serious} serious violations found.`
               : `${totalViolations} violations found.`}{" "}
-            Want to know when this changes?
+            Want a copy of this report?
           </p>
           <p className="mt-1 text-sm text-amber-800">
-            We&apos;ll re-scan <code className="rounded bg-amber-100 px-1 text-xs">{scanUrl}</code> weekly and email you if the score drops
-            or if new critical issues appear. Free, no signup, unsubscribe in one click.
+            We&apos;ll email you this report for <code className="rounded bg-amber-100 px-1 text-xs">{scanUrl}</code> with a
+            link you can share. The link works for 30 days.
           </p>
           <form onSubmit={submit} className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input
               type="email"
               required
+              aria-label="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@company.com"
@@ -144,15 +138,15 @@ export function ScanLeadCapture({
               disabled={state.kind === "loading" || !email.trim()}
               className="rounded-md bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
             >
-              {state.kind === "loading" ? "Subscribing…" : "Watch this site →"}
+              {state.kind === "loading" ? "Sending…" : "Email me the report →"}
             </button>
           </form>
           {state.kind === "error" && (
             <p className="mt-2 text-xs text-red-700">{state.message}</p>
           )}
-          <p className="mt-2 text-xs text-amber-700">
-            Only your email + this URL. No tracking, no signup, no spam.
-            Paid plans add a signed PDF report + verified /s/&lt;id&gt; URL.
+          <p className="mt-2 text-xs text-amber-800">
+            We use your address to send this report.{" "}
+            <Link href="/privacy" className="underline">Privacy policy</Link>.
           </p>
         </div>
       </div>

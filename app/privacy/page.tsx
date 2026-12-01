@@ -17,15 +17,24 @@ export default function PrivacyPage() {
         </p>
         <h1>Privacy policy</h1>
         <p className="text-sm text-slate-500">
-          Last updated: 20 April 2026
+          Last updated: 1 December 2026
         </p>
 
         <h2>Plain-English summary</h2>
         <ul>
           <li>
             We scan URLs you ask us to scan and return the results. We do not
-            store the scanned pages, and we do not track your site&apos;s
-            visitors.
+            store the scanned pages or screenshots, and we do not track your
+            site&apos;s visitors. When a scan runs on our servers, its result
+            (the rules that failed and the HTML of the affected elements, not
+            the whole page) is kept for 30 days behind an unguessable link so
+            you can share it.
+          </li>
+          <li>
+            If you give us your email to receive a scan report, we store the
+            address, the URL you scanned and when you asked, and we use them to
+            send you that report. We write to you about anything else only if
+            you ticked the box that says we may.
           </li>
           <li>
             We count usage events (scans, page views, CLI pings) without any
@@ -49,12 +58,42 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <h3>Scan data</h3>
         <p>
-          When you submit a URL to <code>/api/scan</code> (via the web form,
-          CLI, Action, or any of the platform plugins), we fetch that URL with
-          a headless browser, run axe-core against it, and return the result.
-          We do not cache or store the scanned page&apos;s HTML, screenshots,
-          or the scan result on our server. The result lives in the HTTP
-          response only.
+          When a scan runs on our servers (for example from the web form, or
+          from an integration that uses the hosted scanner), we fetch the URL
+          with a headless browser, run axe-core against it, and return the
+          result. We do not store the page&apos;s full HTML or screenshots.
+        </p>
+        <p>
+          For scans of public addresses we do keep the result for 30 days so it
+          can be shared: the address, the time, the counts, and for each failed
+          rule its description plus the HTML snippet, selector and failure note
+          of each affected element. It can be opened only through a long random
+          link (<code>/r/&lt;id&gt;</code>) and is deleted automatically after
+          30 days. Addresses on private networks (such as <code>localhost</code>)
+          are never stored. Scans started from the email form on the free-scan
+          pages are not kept.
+        </p>
+
+        <h3>Email you give us for a report</h3>
+        <p>
+          When you enter your email on the free-scan pages (including the Hebrew
+          one) or in the box under a scan result, we store your email address,
+          the URL you scanned (or, for the box under a result, the counts found
+          in it), the date, which page you used and, for that box, your
+          browser&apos;s user-agent text. We use this to email you the report.
+        </p>
+        <p>
+          If you tick the box saying you would like to hear from us about the
+          results, including offers for our paid service, we record that and
+          when, and we may email you about it; if you do not tick it, we do not.
+          You can withdraw at any time by replying to any of our emails or
+          writing to{" "}
+          <a className="underline" href="mailto:info@axlescan.com">
+            info@axlescan.com
+          </a>
+          . We keep these records until you ask us to delete them. We also keep
+          short-lived counters (about a day) that limit how many reports one
+          address or network can request.
         </p>
 
         <h3>Anonymous usage metrics</h3>
@@ -103,8 +142,8 @@ export default function PrivacyPage() {
           <li>We do not sell data to third parties.</li>
           <li>We do not use your scan data to train models.</li>
           <li>
-            We do not store URLs you scan beyond the duration of the scan
-            itself (except for aggregated source counters).
+            We do not keep the pages you scan: no full page HTML and no
+            screenshots.
           </li>
         </ul>
 
@@ -116,16 +155,17 @@ export default function PrivacyPage() {
             Next.js app and runs the scan workers.
           </li>
           <li>
-            <strong>Upstash (Redis)</strong> — keeps aggregated counters and
-            hashed API keys.
+            <strong>Upstash (Redis)</strong> — keeps aggregated counters, hashed
+            API keys, shared scan results (30 days) and the email records
+            described above.
           </li>
           <li>
             <strong>Polar</strong> — checkout and subscription management for
             paid plans.
           </li>
           <li>
-            <strong>Resend</strong> — transactional email (the one that delivers
-            your API key after checkout).
+            <strong>Resend</strong> — transactional email: it delivers your API
+            key after checkout and the scan reports you ask for.
           </li>
           <li>
             <strong>Anthropic</strong> — when you enable hosted AI fixes, the
@@ -147,6 +187,11 @@ export default function PrivacyPage() {
         <ul>
           <li>Per-day scan and view counters: 48 hours.</li>
           <li>Per-source all-time counters: indefinite, no personal data.</li>
+          <li>Shared scan results (<code>/r/&lt;id&gt;</code>): 30 days.</li>
+          <li>
+            Email records from the scan forms: until you ask us to delete them.
+          </li>
+          <li>Report-limit counters: about a day.</li>
           <li>
             API key records: lifetime of subscription + 90 days after cancellation.
           </li>
@@ -168,8 +213,8 @@ export default function PrivacyPage() {
             info@axlescan.com
           </a>
           . We will respond within 30 days. Given the minimal data surface,
-          most requests can be handled by simply deleting your API key record
-          and any statements you&apos;ve published.
+          most requests can be handled by simply deleting your API key record,
+          your email record and any statements you&apos;ve published.
         </p>
 
         <h2>Contact</h2>

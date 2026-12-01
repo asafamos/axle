@@ -163,7 +163,9 @@ export default function Home() {
             onFix={handleFix}
           />
           <ScanLeadCapture
+            key={result.permalink ?? result.url}
             scanUrl={result.url}
+            resultId={result.permalink?.replace("/r/", "") ?? null}
             totalViolations={totalViolations}
             critical={result.summary.critical}
             serious={result.summary.serious}

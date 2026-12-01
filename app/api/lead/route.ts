@@ -3,11 +3,22 @@ import { kv } from "@/lib/billing/kv";
 import { isInternalEmail } from "@/lib/internal";
 import { emailDomainAcceptsMail } from "@/lib/email-domain";
 import { storedConsent } from "@/lib/leads";
-import { sendLeadNotificationEmail } from "@/lib/billing/email";
+import {
+  sendLeadNotificationEmail,
+  sendScanReportEmail,
+} from "@/lib/billing/email";
+import { RESULT_ID, reportFromStored } from "@/lib/stored-report";
 
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const REPORTS_PER_EMAIL_PER_DAY = 3;
+const REPORTS_PER_IP_PER_DAY = 10;
+
+/**
+ * /api/lead — the email box under a scan result. With a `resultId` it emails
+ * that stored report to the address, which is what the box promises.
+ */
 
 export async function POST(req: Request) {
   let body: {
@@ -17,6 +28,7 @@ export async function POST(req: Request) {
     critical?: number;
     serious?: number;
     source?: string;
+    resultId?: string;
   };
   try {
     body = await req.json();
@@ -35,19 +47,60 @@ export async function POST(req: Request) {
     );
   }
 
+  const resultId = typeof body.resultId === "string" ? body.resultId : "";
+  if (resultId && !RESULT_ID.test(resultId)) {
+    return NextResponse.json({ error: "Unknown report" }, { status: 400 });
+  }
+  const sendFailed = "We couldn't send the email. Try again in a few minutes.";
+
   const redis = kv();
+  if (!redis && resultId) {
+    return NextResponse.json({ error: sendFailed }, { status: 503 });
+  }
   if (!redis) {
     // If KV is down we still accept the submission so the user sees success;
     // we just lose the lead. Better than blocking a signup on infra issues.
     return NextResponse.json({ ok: true, stored: false });
   }
 
+  let report: ReturnType<typeof reportFromStored> = null;
+  if (resultId) {
+    const stored = await redis.get(`axle:result:${resultId}`).catch(() => null);
+    report = reportFromStored(
+      stored,
+      resultId,
+      process.env.NEXT_PUBLIC_SITE_URL || "https://axlescan.com",
+    );
+    if (!report) {
+      return NextResponse.json(
+        { error: "That report is no longer available. Run the scan again." },
+        { status: 404 },
+      );
+    }
+    const day = new Date().toISOString().slice(0, 10);
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const limits: Array<[string, number]> = [
+      [`axle:report:rate:${email}:${day}`, REPORTS_PER_EMAIL_PER_DAY],
+      [`axle:report:rate-ip:${ip}:${day}`, REPORTS_PER_IP_PER_DAY],
+    ];
+    for (const [key, limit] of limits) {
+      const used = await redis.incr(key).catch(() => 0);
+      await redis.expire(key, 60 * 60 * 26).catch(() => {});
+      if (used > limit) {
+        return NextResponse.json(
+          { error: "Daily report-email limit reached. Try again tomorrow." },
+          { status: 429 },
+        );
+      }
+    }
+  }
+
   const record = {
     email,
-    url: typeof body.url === "string" ? body.url.slice(0, 500) : "",
-    violations: Number.isFinite(body.violations) ? Number(body.violations) : 0,
-    critical: Number.isFinite(body.critical) ? Number(body.critical) : 0,
-    serious: Number.isFinite(body.serious) ? Number(body.serious) : 0,
+    url: report?.url.slice(0, 500) ?? (typeof body.url === "string" ? body.url.slice(0, 500) : ""),
+    violations: report?.violations.length ?? (Number.isFinite(body.violations) ? Number(body.violations) : 0),
+    critical: report?.summary.critical ?? (Number.isFinite(body.critical) ? Number(body.critical) : 0),
+    serious: report?.summary.serious ?? (Number.isFinite(body.serious) ? Number(body.serious) : 0),
     source: typeof body.source === "string" ? body.source.slice(0, 40) : "scan-result",
     created_at: Date.now(),
     created_at_iso: new Date().toISOString(),
@@ -82,5 +135,11 @@ export async function POST(req: Request) {
     await sendLeadNotificationEmail(lead);
   }
 
-  return NextResponse.json({ ok: true, stored: true });
+  if (!report) return NextResponse.json({ ok: true, stored: true });
+
+  const emailed = await sendScanReportEmail({ ...report, to: email });
+  if (!emailed) {
+    return NextResponse.json({ error: sendFailed }, { status: 502 });
+  }
+  return NextResponse.json({ ok: true, stored: true, emailed: true });
 }

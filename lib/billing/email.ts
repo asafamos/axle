@@ -372,9 +372,9 @@ export type ScanReportOpts = {
   locale?: "en" | "he";
 };
 
-export async function sendScanReportEmail(opts: ScanReportOpts): Promise<void> {
+export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean> {
   const r = resend();
-  if (!r) return;
+  if (!r) return false;
   if (opts.locale === "he") return sendScanReportEmailHe(r, opts);
 
   const esc = (str: string) =>
@@ -475,11 +475,14 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<void> {
       console.warn(
         `[email] scan report to ${opts.to} rejected: ${typeof error === "object" ? JSON.stringify(error) : String(error)}`,
       );
+      return false;
     }
+    return true;
   } catch (err) {
     console.warn(
       `[email] scan report to ${opts.to} threw: ${err instanceof Error ? err.message : String(err)}`,
     );
+    return false;
   }
 }
 
@@ -496,7 +499,7 @@ const IMPACT_HE: Record<string, string> = {
  * shown on the page. Rule ids and their one-line descriptions come from axe-core
  * and stay in English (the email says so) — they link to the full rule docs.
  */
-async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<void> {
+async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<boolean> {
   const esc = (str: string) =>
     str.replace(
       /[&<>"']/g,
@@ -600,10 +603,13 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<v
       console.warn(
         `[email] he scan report to ${opts.to} rejected: ${typeof error === "object" ? JSON.stringify(error) : String(error)}`,
       );
+      return false;
     }
+    return true;
   } catch (err) {
     console.warn(
       `[email] he scan report to ${opts.to} threw: ${err instanceof Error ? err.message : String(err)}`,
     );
+    return false;
   }
 }
