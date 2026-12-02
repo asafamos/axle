@@ -1,10 +1,10 @@
-=== AsafAmos Accessibility Scanner ===
+=== AsafAmos WCAG Accessibility Checker ===
 Contributors: asafamos1
 Tags: accessibility, accessibility checker, wcag, ada, a11y
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -12,7 +12,7 @@ Free WordPress accessibility checker: scan for WCAG 2.1/2.2 AA & ADA issues with
 
 == Description ==
 
-**AsafAmos Accessibility Scanner** is a free **WordPress accessibility checker** that finds WCAG 2.1 / 2.2 AA and ADA accessibility violations on your site — the standards behind the EAA 2025, ADA Title III, and Israeli תקנה 35. The scan engine — axe-core 4.11 — is bundled with the plugin and runs **entirely in your WP admin browser tab**. The target page is loaded in a hidden iframe inside the admin area and evaluated there. The default scan flow does not transmit your URL, your HTML, or any scan contents to any external service.
+**AsafAmos WCAG Accessibility Checker** is a free **WordPress accessibility checker** that finds WCAG 2.1 / 2.2 AA and ADA accessibility violations on your site — the standards behind the EAA 2025, ADA Title III, and Israeli תקנה 35. The scan engine — axe-core 4.11 — is bundled with the plugin and runs **entirely in your WP admin browser tab**. The target page is loaded in a hidden iframe inside the admin area and evaluated there. The default scan flow does not transmit your URL, your HTML, or any scan contents to any external service.
 
 **What it does**
 
@@ -47,7 +47,7 @@ Automated tools (including axe-core 4.11, the engine used here) catch roughly 57
 
 1. Upload the plugin zip via Plugins → Add New → Upload, or copy the plugin folder to `/wp-content/plugins/`.
 2. Activate through the Plugins menu.
-3. Go to **Tools → AsafAmos Accessibility Scanner** and click **Scan now**.
+3. Go to **Tools → Accessibility Checker** and click **Scan now**.
 
 == Optional features (and what they transmit) ==
 
@@ -62,7 +62,7 @@ This is the full and accurate transmission story for every feature. The default 
 
 **2. Auto scan = Daily (opt in only — Off by default)**
 
-* Only relevant if you explicitly enable this in Tools → AsafAmos Accessibility Scanner → Settings.
+* Only relevant if you explicitly enable this in Tools → Accessibility Checker → Settings.
 * WP-Cron runs without a browser, so the daily cron cannot use the in-browser iframe scanner. Instead it uses the hosted scanner at `POST https://axlescan.com/api/scan` with body `{ "url": "<your configured target URL>", "source": "axle-wordpress" }` (and `Authorization: Bearer <key>` if you've entered an axle API key).
 * **Requires your target URL to be publicly reachable** — the hosted scanner cannot reach LocalWP, staging behind basic auth, or VPN-only environments.
 * No visitor data, form data, or admin content is sent. Only the configured target URL.
@@ -114,7 +114,7 @@ The plugin does not track you or your visitors and includes no analytics. The de
 
 Yes — the default Scan now flow works on any environment because it runs entirely inside your admin browser. The optional Auto scan = Daily setting requires public reachability and won't work for these environments; leave it Off.
 
-= Why is the plugin called &ldquo;AsafAmos Accessibility Scanner&rdquo; and not &ldquo;axle&rdquo;? =
+= Why is the plugin called &ldquo;AsafAmos WCAG Accessibility Checker&rdquo; and not &ldquo;axle&rdquo;? =
 
 The author's WordPress.org username is `asafamos1`. The plugin is part of the `axle` accessibility-CI ecosystem (separate hosted service at https://axlescan.com) but maintained by AsafAmos individually for the WordPress.org directory.
 
@@ -125,6 +125,9 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 3. Settings page with daily auto-scan toggle.
 
 == Changelog ==
+
+= 1.3.2 =
+* Renamed the plugin to &ldquo;AsafAmos WCAG Accessibility Checker&rdquo; and its Tools menu entry to &ldquo;Accessibility Checker&rdquo;. No functional changes; settings and scan results are kept.
 
 = 1.3.1 =
 * **Important fix:** the in-browser **Scan now** button reported &ldquo;No violations&rdquo; even on pages with accessibility problems, because the page loaded in the preview frame was never actually tested. This affected every earlier version since 1.1.0. Please run your scans again; do not rely on a clean result from an earlier version.
@@ -166,6 +169,9 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 * Settings for target URL, severity threshold, optional API key.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+New name only; nothing else changes.
 
 = 1.3.1 =
 Important: earlier versions reported no violations on every in-browser scan. Update, then run your scans again.

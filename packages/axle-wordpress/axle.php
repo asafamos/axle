@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: AsafAmos Accessibility Scanner
+ * Plugin Name: AsafAmos WCAG Accessibility Checker
  * Plugin URI:  https://github.com/asafamos/axle/tree/main/packages/axle-wordpress
  * Description: Scan this WordPress site for WCAG 2.1 / 2.2 AA accessibility violations. axe-core 4.11 runs in your admin browser via a hidden iframe — nothing is transmitted unless you click "Generate AI fix". Built for EAA 2025 / ADA / תקנה 35.
- * Version:     1.3.1
+ * Version:     1.3.2
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author:      AsafAmos
@@ -24,7 +24,7 @@
 
 if (!defined('ABSPATH')) { exit; }
 
-define('AXLE_VERSION', '1.3.1');
+define('AXLE_VERSION', '1.3.2');
 define('AXLE_API_BASE', 'https://axlescan.com');
 define('AXLE_OPTION_SETTINGS', 'axle_settings');
 define('AXLE_OPTION_LAST_SCAN', 'axle_last_scan');
@@ -125,9 +125,9 @@ add_action(AXLE_CRON_HOOK, function () {
 add_action('admin_menu', function () {
     add_management_page(
         // page title — appears in <title> on the admin page
-        __('AsafAmos Accessibility Scanner', 'asafamos-accessibility-scanner'),
+        __('AsafAmos WCAG Accessibility Checker', 'asafamos-accessibility-scanner'),
         // menu title — appears in the Tools sub-menu
-        __('Accessibility Scanner', 'asafamos-accessibility-scanner'),
+        __('Accessibility Checker', 'asafamos-accessibility-scanner'),
         'manage_options',
         // menu slug — also matches the WP.org plugin slug
         'asafamos-accessibility-scanner',
@@ -431,7 +431,7 @@ function axle_render_admin_page() {
     $last_scan = get_option(AXLE_OPTION_LAST_SCAN, null);
     ?>
     <div class="wrap">
-        <h1><?php esc_html_e('AsafAmos Accessibility Scanner', 'asafamos-accessibility-scanner'); ?></h1>
+        <h1><?php esc_html_e('AsafAmos WCAG Accessibility Checker', 'asafamos-accessibility-scanner'); ?></h1>
         <p>
             <?php esc_html_e('WCAG 2.1 / 2.2 AA compliance checks for this WordPress site. Built for EAA 2025, ADA, and תקנה 35.', 'asafamos-accessibility-scanner'); ?>
             <a href="https://axlescan.com?utm_source=axle-wordpress" target="_blank" rel="noopener">
