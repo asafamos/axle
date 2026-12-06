@@ -118,13 +118,14 @@ export async function POST(req: Request) {
   try {
     // Store as the latest record keyed by email (idempotent — re-subscribe updates).
     await redis.set(`axle:lead:${email}`, JSON.stringify(lead));
-    // Append email to a list for easy retrieval in admin.
-    await redis.lpush("axle:leads:list", email);
-    // Counters for /admin insight.
-    const day = new Date().toISOString().slice(0, 10);
-    await redis.incr("axle:stats:leads:all");
-    await redis.incr(`axle:stats:leads:${day}`);
-    await redis.expire(`axle:stats:leads:${day}`, 60 * 60 * 48);
+    // List and count a lead once, however many times the same address submits.
+    if (isNew) {
+      await redis.lpush("axle:leads:list", email);
+      const day = new Date().toISOString().slice(0, 10);
+      await redis.incr("axle:stats:leads:all");
+      await redis.incr(`axle:stats:leads:${day}`);
+      await redis.expire(`axle:stats:leads:${day}`, 60 * 60 * 48);
+    }
   } catch {
     return NextResponse.json({ ok: true, stored: false });
   }

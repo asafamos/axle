@@ -154,6 +154,21 @@ export default function BdikatNegishutPage() {
               .
             </li>
             <li>
+              <strong>עוד בעברית.</strong>{" "}
+              <Link href="/he/nagishut-wordpress" className="underline">
+                בדיקת נגישות לאתר וורדפרס
+              </Link>
+              ,{" "}
+              <Link href="/he/tosef-negishut" className="underline">
+                מה כפתור נגישות עושה ומה לא
+              </Link>{" "}
+              ו
+              <Link href="/he/bdikat-negishut-yadanit" className="underline">
+                בדיקה ידנית עם מקלדת וקורא מסך
+              </Link>
+              .
+            </li>
+            <li>
               <strong>מדריך תקנה 35.</strong> סקירה של מה שצריך לדעת:{" "}
               <Link href="/he/takana-35" className="underline">
                 מדריך תקנה 35 לנגישות אתרים

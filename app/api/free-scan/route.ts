@@ -155,13 +155,17 @@ export async function POST(req: Request) {
           ...consent,
         }),
       );
-      await redis.lpush("axle:leads:list", email);
       await redis.incr("axle:stats:free-scan:all");
       await redis.incr(`axle:stats:free-scan:${day}`);
       await redis.expire(`axle:stats:free-scan:${day}`, 60 * 60 * 48);
-      await redis.incr("axle:stats:leads:all");
-      await redis.incr(`axle:stats:leads:${day}`);
-      await redis.expire(`axle:stats:leads:${day}`, 60 * 60 * 48);
+      // A lead is counted (and listed) once, however many scans or submissions
+      // the same address makes afterwards.
+      if (isNew) {
+        await redis.lpush("axle:leads:list", email);
+        await redis.incr("axle:stats:leads:all");
+        await redis.incr(`axle:stats:leads:${day}`);
+        await redis.expire(`axle:stats:leads:${day}`, 60 * 60 * 48);
+      }
     } catch {
       /* lead capture failed — continue; the scan is the priority */
     }
