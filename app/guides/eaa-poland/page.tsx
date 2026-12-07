@@ -4,12 +4,12 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "EAA in Poland — Ustawa o dostępności for developers",
   description:
-    "Poland transposed the EAA via the Ustawa o zapewnianiu spełniania wymagań dostępności. Ministry of Digital Affairs + UOKiK enforce. A practical engineering guide for teams shipping to the Polish market.",
+    "Poland transposed the EAA via the Ustawa o zapewnianiu spełniania wymagań dostępności. PFRON and sector market surveillance authorities enforce. A practical engineering guide for teams shipping to the Polish market.",
   keywords: [
     "EAA Poland",
     "Ustawa dostępność",
     "dostępność cyfrowa",
-    "UOKiK dostępność",
+    "PFRON dostępność",
     "WCAG Polska",
     "deklaracja dostępności",
     "axle",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EAA in Poland — Ustawa o dostępności",
     description:
-      "What Polish law requires, who it applies to, Ministry of Digital Affairs + UOKiK enforcement, CI-first compliance.",
+      "What Polish law requires, who it applies to, PFRON and sector-authority supervision, CI-first compliance.",
     type: "article",
     locale: "pl_PL",
   },
@@ -37,17 +37,15 @@ export default function PolandPage() {
         <p className="mt-4 text-lg text-slate-700">
           Poland transposed the European Accessibility Act through the{" "}
           <strong>Ustawa z dnia 26 kwietnia 2024 r. o zapewnianiu spełniania
-          wymagań dostępności niektórych produktów i usług</strong>, effective{" "}
-          <strong>28 June 2025</strong>. The lead coordinating authority is the{" "}
-          <strong>Ministerstwo Cyfryzacji (Ministry of Digital Affairs)</strong>,
-          building on infrastructure from the earlier <em>Ustawa o dostępności
-          cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych</em>{" "}
-          (2019) for the public sector. Market surveillance of consumer services
-          falls to <strong>UOKiK (Urząd Ochrony Konkurencji i Konsumentów)</strong>,
-          with sector regulators KNF (banking / financial services) and UKE (telecoms)
-          covering their domains. Administrative fines reach up to{" "}
-          <strong>10% of annual turnover</strong> for severe or persistent breaches
-          under UOKiK&apos;s consumer-protection powers.
+          wymagań dostępności niektórych produktów i usług przez podmioty
+          gospodarcze</strong> (Dz.U. 2024 poz. 731), effective{" "}
+          <strong>28 June 2025</strong>. The President of the <strong>PFRON</strong>{" "}
+          Management Board monitors the market surveillance system. Sector authorities
+          include the minister for digital affairs (e-commerce), the{" "}
+          <strong>Rzecznik Finansowy</strong> (retail banking) and <strong>UKE</strong>{" "}
+          (telecoms and e-books). Fines reach up to{" "}
+          <strong>ten times the average monthly wage</strong>, capped at 10% of the
+          previous year&apos;s turnover.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -58,8 +56,8 @@ export default function PolandPage() {
             <li><a className="hover:underline" href="#what">Podstawa prawna</a></li>
             <li><a className="hover:underline" href="#who">Who it applies to</a></li>
             <li><a className="hover:underline" href="#technical">Technical requirements — EN 301 549</a></li>
-            <li><a className="hover:underline" href="#penalties">Penalties — UOKiK + sector regulators</a></li>
-            <li><a className="hover:underline" href="#statement">Deklaracja dostępności</a></li>
+            <li><a className="hover:underline" href="#penalties">Penalties and enforcement</a></li>
+            <li><a className="hover:underline" href="#statement">Service accessibility information</a></li>
             <li><a className="hover:underline" href="#how">How to comply — CI-first</a></li>
           </ol>
         </nav>
@@ -69,8 +67,7 @@ export default function PolandPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Ustawa o dostępności cyfrowej (2019)</strong> — transposition of Directive 2016/2102 for public-sector bodies. Ministerstwo Cyfryzacji maintains the monitoring system.</li>
             <li><strong>Ustawa o zapewnianiu spełniania wymagań dostępności (2024)</strong> — transposition of the EAA (Directive 2019/882) to private-sector operators. Effective 28 June 2025.</li>
-            <li><strong>EN 301 549 v3.2.1</strong> — harmonised standard, embeds WCAG 2.1 Level AA.</li>
-            <li><strong>Ustawa o ochronie konkurencji i konsumentów</strong> — UOKiK&apos;s general enforcement framework; gives turnover-based fining powers.</li>
+            <li><strong>EN 301 549 v3.2.1</strong> — European ICT accessibility standard built on WCAG 2.1; cited in the Official Journal for the public-sector directive (2016/2102), not for the EAA as of December 2026.</li>
           </ul>
         </section>
 
@@ -84,19 +81,14 @@ export default function PolandPage() {
             <li>Consumer-facing banking and financial services (mBank, PKO BP, Revolut PL).</li>
             <li>E-books, e-readers, and associated software (Legimi, Empik Go).</li>
             <li>Consumer-facing electronic communications (messaging, VoIP, 112 emergency calls).</li>
-            <li>PKP Intercity, Koleje Mazowieckie, ZTM Warszawa, etc. passenger-transport ticketing and real-time info.</li>
-            <li>Consumer hardware terminals (Euronet ATMs, Paczkomaty InPost, check-in machines) and their operating systems.</li>
+            <li>Rail, air, bus/coach and water passenger transport (e.g. PKP Intercity): websites, apps, e-tickets and travel information. Urban and regional transport is excluded apart from interactive information terminals.</li>
+            <li>Payment terminals, ATMs, ticket and check-in machines, interactive information terminals, consumer computers and operating systems, and e-readers.</li>
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>Microenterprise exemption</strong> per Article 4(5) EAA: fewer than
             10 employees <em>and</em> annual turnover / balance sheet under €2M,
             providing services. Product manufacturers are not exempt regardless of
             size.
-          </p>
-          <p className="mt-3 text-slate-700">
-            With 38M consumers and the EU&apos;s fastest-growing e-commerce market
-            (~14% YoY), Poland is a priority target for cross-border retailers. Any
-            non-Polish operator selling to Polish consumers falls within UOKiK reach.
           </p>
         </section>
 
@@ -105,8 +97,10 @@ export default function PolandPage() {
             Technical requirements — EN 301 549
           </h2>
           <p className="mt-3 text-slate-700">
-            EN 301 549 v3.2.1 is the referenced harmonised standard. For web content,
-            WCAG 2.1 Level AA is the conformance target. Key expectations:
+            No harmonised standard has been cited for the EAA yet (as of December 2026).
+            EN 301 549 v3.2.1 (WCAG 2.1 Level AA for web content) is the practical
+            benchmark; v4.1.1 (WCAG 2.2) was published in September 2026 and awaits
+            citation. Key expectations:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>Perceivable — alt text, captions for prerecorded video, 4.5:1 body contrast, 3:1 large text.</li>
@@ -118,49 +112,34 @@ export default function PolandPage() {
             Polish-specific UX patterns to get right: PESEL (11-digit national ID)
             validation with checksum, NIP (tax ID) with checksum, diacritics handling
             (ą, ć, ę, ł, ń, ó, ś, ź, ż) in names and addresses, and BLIK payment UX
-            (which requires screen-reader-friendly code announcement). The Polish
-            screen-reader market skews toward NVDA + Jaws; test both.
+            (check that the code step works with a screen reader). Test with NVDA
+            and JAWS.
           </p>
         </section>
 
         <section id="penalties" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Penalties — UOKiK + sector regulators
+            Penalties and enforcement
           </h2>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>UOKiK administrative fines up to <strong>10% of annual turnover</strong> for severe or persistent breaches under the Consumer Protection Act.</li>
-            <li>Per-day penalties (<em>kary okresowe</em>) for continued non-compliance after administrative order.</li>
-            <li>Public decision register via UOKiK — reputational cost significant for consumer brands and regulated sectors.</li>
-            <li><strong>KNF (financial services)</strong> — separate sanctioning framework, can reach tens of millions PLN for systemic breaches.</li>
-            <li><strong>UKE (telecoms)</strong> — separate framework with its own administrative fining.</li>
-            <li>Affected consumers and <em>organizacje pozarządowe</em> (Fundacja Widzialni, Integracja) have standing to lodge complaints.</li>
+            <li>Fines under Art. 73: up to ten times the average monthly wage in the national economy for the previous year, and no more than 10% of the previous year&apos;s turnover.</li>
+            <li>The authority can demand remedial action, ban a service for up to 180 days, and by decision order compliance or prohibit the service.</li>
+            <li>Consumers can complain to the business, which has 30 days to reply (60 in complex cases) or the complaint is treated as accepted. Anyone can also notify the President of PFRON.</li>
           </ul>
-          <p className="mt-3 text-slate-700">
-            UOKiK enforcement is typically graduated: informal contact →
-            postępowanie wyjaśniające → decyzja z nałożeniem kary. Fundacja Widzialni
-            publishes periodic reports on Polish digital accessibility; expect
-            complaint volume to concentrate where their published gap-analyses
-            highlight poor performance.
-          </p>
         </section>
 
         <section id="statement" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Deklaracja dostępności
+            Service accessibility information
           </h2>
           <p className="mt-3 text-slate-700">
-            The Polish accessibility statement follows the template established by
-            the 2019 public-sector law. Required elements:
+            The 2024 Act does not require a <em>deklaracja dostępności</em>. A service
+            provider must publish, in its terms of service or an equivalent document
+            and in an accessible way, information about the service, how to use it and
+            how it meets the accessibility requirements (Art. 32), plus the information
+            in Art. 33. Keep it while the service is offered, and notify the competent
+            authority without delay if the service does not comply.
           </p>
-          <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>Conformance status: <em>całkowicie zgodny / częściowo zgodny / niezgodny</em> with EN 301 549.</li>
-            <li>List of non-accessible content with justification (<em>nieproporcjonalne obciążenie</em>, exemption, pending remediation).</li>
-            <li>Named accessibility contact (<em>koordynator ds. dostępności</em> — email required; phone recommended).</li>
-            <li>Escalation procedure — UOKiK for consumer matters, KNF / UKE for sector-specific, Rzecznik Praw Obywatelskich (Ombudsman) for discrimination.</li>
-            <li>Assessment methodology (self-assessment, third-party audit, or combination) with date.</li>
-            <li>Preparation and last-review dates.</li>
-            <li>The deklaracja must itself be accessible; published in Polish.</li>
-          </ol>
         </section>
 
         <section id="how" className="mt-10">
@@ -172,25 +151,19 @@ export default function PolandPage() {
             <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs on serious-severity regressions.</li>
             <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor. Polish auditors (Fundacja Widzialni, Utilitia) are established references.</li>
-            <li><strong>Publish the deklaracja</strong> with UOKiK / sector-regulator escalation in Polish.</li>
-            <li><strong>Retain evidence</strong> — per-PR axe-core scan history is the most defensible ongoing-diligence record.</li>
+            <li><strong>Publish the Art. 32 service information</strong> in your terms of service and set up a complaint channel.</li>
+            <li><strong>Retain evidence</strong> — keep per-PR axe-core scan history alongside your accessibility assessment.</li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Install the GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Statement generator
-            </Link>
             <Link
               href="/guides/eaa-2025"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -205,10 +178,10 @@ export default function PolandPage() {
             <strong>Disclaimer:</strong> written for engineering teams. Not legal
             advice. For exposure specific to the Ustawa o zapewnianiu spełniania
             wymagań dostępności, consult a Polish radca prawny. Penalty figures
-            reflect statutory maxima under the Consumer Protection Act framework.
+            reflect Art. 73 of that Act.
           </p>
           <p className="mt-3">
-            Updated: 22 April 2026. Factual corrections:{" "}
+            Updated: 7 December 2026. Factual corrections:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>

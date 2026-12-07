@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "EAA en España — Ley 11/2023 y UNE-EN 301 549 para desarrolladores",
   description:
-    "España transpone la EAA mediante la Ley 11/2023 (28 junio 2025). Sanciones hasta 1.000.000 € para infracciones muy graves. Guía técnica para integrar la accesibilidad en tu pipeline CI.",
+    "España transpone la EAA mediante la Ley 11/2023 (aplicable desde el 28 de junio de 2025). Sanciones según la legislación sectorial y, supletoriamente, multas de hasta 1.000.000 €. Guía técnica para integrar la accesibilidad en tu pipeline CI.",
   keywords: [
     "EAA España",
     "Ley 11/2023",
@@ -39,10 +39,9 @@ export default function SpainPage() {
           España transpuso la Directiva (UE) 2019/882 mediante la{" "}
           <strong>Ley 11/2023, de 8 de mayo</strong>, de transposición de directivas de la
           Unión Europea en materia de accesibilidad. Entró plenamente en vigor el{" "}
-          <strong>28 de junio de 2025</strong>. El régimen sancionador es escalonado y
-          llega hasta <strong>1.000.000 €</strong> para infracciones muy graves que afecten
-          a un número elevado de usuarios. Si vendes a consumidores en España, este
-          artículo te aplica — sea cual sea tu jurisdicción.
+          <strong>28 de junio de 2025</strong>. Las sanciones se rigen por la legislación
+          sectorial y, en lo no previsto, por el Real Decreto Legislativo 1/2013, cuyas multas
+          llegan hasta <strong>1.000.000 €</strong>.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -54,8 +53,8 @@ export default function SpainPage() {
             <li><a className="hover:underline" href="#who">A quién se aplica</a></li>
             <li><a className="hover:underline" href="#technical">Requisitos técnicos — UNE-EN 301 549</a></li>
             <li><a className="hover:underline" href="#penalties">Régimen sancionador</a></li>
-            <li><a className="hover:underline" href="#monitoring">Observatorio y autoridades</a></li>
-            <li><a className="hover:underline" href="#declaration">Declaración de accesibilidad</a></li>
+            <li><a className="hover:underline" href="#monitoring">Autoridades y reclamaciones</a></li>
+            <li><a className="hover:underline" href="#declaration">Información de accesibilidad</a></li>
             <li><a className="hover:underline" href="#how">Cómo cumplir — enfoque CI-first</a></li>
           </ol>
         </nav>
@@ -75,7 +74,7 @@ export default function SpainPage() {
               extiende obligaciones al sector privado desde el 28 junio 2025.
             </li>
             <li>
-              <strong>UNE-EN 301 549</strong> — norma técnica armonizada, que incorpora WCAG
+              <strong>UNE-EN 301 549</strong> — norma técnica de referencia, que incorpora WCAG
               2.1 nivel AA para contenido web.
             </li>
           </ul>
@@ -108,8 +107,8 @@ export default function SpainPage() {
             Requisitos técnicos — UNE-EN 301 549
           </h2>
           <p className="mt-3 text-slate-700">
-            La norma UNE-EN 301 549 v3.2.1 es la base técnica. Exige WCAG 2.1 AA para
-            contenido web:
+            La referencia técnica habitual es UNE-EN 301 549 v3.2.1, que incluye WCAG 2.1 AA para
+            contenido web (a noviembre de 2026 aún no citada como norma armonizada para la EAA):
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Perceptible</strong> — alternativas de texto, subtítulos, contraste 4,5:1.</li>
@@ -126,58 +125,47 @@ export default function SpainPage() {
         <section id="penalties" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">Régimen sancionador</h2>
           <p className="mt-3 text-slate-700">
-            La Ley 11/2023 establece un régimen escalonado:
+            La Ley 11/2023 (art. 30) remite a la legislación sectorial. En lo no previsto se aplica el Real Decreto Legislativo 1/2013:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Infracciones leves</strong> — multa hasta 30.000 €.</li>
-            <li><strong>Infracciones graves</strong> — multa de 30.001 € a 300.000 €.</li>
-            <li><strong>Infracciones muy graves</strong> — multa de 300.001 € a 1.000.000 €, reservada para supuestos que afecten a un elevado número de usuarios o reincidentes.</li>
-            <li>Prohibición de prestación del servicio en caso de incumplimiento reiterado.</li>
+            <li><strong>Infracciones graves</strong> — multa de hasta 90.000 €.</li>
+            <li><strong>Infracciones muy graves</strong> — multa de hasta 1.000.000 €. El número de personas afectadas y la reincidencia sirven para graduar la sanción.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            El cómputo se realiza por cada servicio no conforme y puede acumular. Las
-            asociaciones de consumidores legitimadas pueden ejercer acción colectiva bajo la
-            Ley 7/2017 (transposición de la Directiva sobre acciones representativas).
+            Los consumidores, las asociaciones y las entidades del sector de la discapacidad con
+            interés legítimo pueden acudir a la vía administrativa y judicial para exigir el
+            cumplimiento (art. 29 de la Ley 11/2023).
           </p>
         </section>
 
         <section id="monitoring" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Observatorio y autoridades
+            Autoridades y reclamaciones
           </h2>
           <p className="mt-3 text-slate-700">
-            La vigilancia recae en el <strong>Observatorio de Accesibilidad Web</strong>,
-            coordinado por la Secretaría General de Administración Digital. Además:
+            La vigilancia corresponde a las autoridades que determine cada comunidad autónoma (y
+            Ceuta y Melilla), según el art. 27 de la Ley 11/2023. Además:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>La <strong>Agencia Española de Consumo (AESAN)</strong> colabora en materia de reclamaciones de consumidores.</li>
+            <li>La <strong>Unidad técnica de apoyo y coordinación</strong> (Real Decreto 143/2026) coordina a las autoridades y ejerce como tal donde no se haya designado ninguna.</li>
             <li>Las <strong>autoridades autonómicas</strong> (Generalitat, Junta, Govern, etc.) tienen competencias en su territorio.</li>
-            <li>Existe un <strong>canal centralizado</strong> para que usuarios presenten quejas si el proveedor no responde en plazo.</li>
+            <li>La Unidad técnica es punto de contacto para la ciudadanía y facilita medios para presentar denuncias y reclamaciones.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            El Observatorio realiza monitorizaciones periódicas muestrales — aparecer con
-            incumplimientos en esas revisiones dispara procedimiento sancionador de oficio.
+            El Observatorio de Accesibilidad Web se ocupa de los portales de la Administración.
           </p>
         </section>
 
         <section id="declaration" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Declaración de accesibilidad
+            Información de accesibilidad
           </h2>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>Estado de conformidad: &quot;plenamente conforme&quot;, &quot;parcialmente conforme&quot; o &quot;no conforme&quot; con UNE-EN 301 549.</li>
-            <li>Contenido no accesible, con motivo (carga desproporcionada, exclusión de ámbito, o trabajos en curso con fecha de remediación).</li>
-            <li>Mecanismo de comunicación de barreras (email y, preferiblemente, formulario accesible).</li>
-            <li>Procedimiento de reclamación ante el Observatorio / autoridad autonómica.</li>
-            <li>Metodología de evaluación (autoevaluación, auditoría de tercero, ambas), con fecha.</li>
-            <li>Fecha de preparación y última revisión.</li>
-            <li>La declaración debe ser en español y accesible per se — no un PDF escaneado.</li>
+            <li>La Ley 11/2023 (art. 13) exige incluir en las condiciones generales, o documento equivalente, cómo cumple el servicio los requisitos de accesibilidad.</li>
+            <li>La información debe estar a disposición del público en formato escrito y oral, de forma accesible para las personas con discapacidad.</li>
+            <li>La &quot;declaración de accesibilidad&quot; del Real Decreto 1112/2018 es una obligación del sector público.</li>
           </ol>
-          <p className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            El generador de axle produce una declaración estructurada conforme a EN 301 549. La{" "}
-            <strong>plantilla española específica</strong> (con enlaces al Observatorio y a las
-            autoridades autonómicas) forma parte del roadmap del plan Team.
-          </p>
         </section>
 
         <section id="how" className="mt-10">
@@ -186,28 +174,22 @@ export default function SpainPage() {
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li><strong>Escaneo de línea base</strong> — axe-core 4.11 sobre home + rutas críticas.</li>
-            <li><strong>Correcciones en el código fuente</strong> — plantillas, no widget de overlay. El Observatorio examina el HTML servido.</li>
+            <li><strong>Correcciones en el código fuente</strong> — plantillas, no widget de overlay.</li>
             <li><strong>Integración CI</strong> — bloquear PR con regresiones &quot;critical&quot; o &quot;serious&quot;.</li>
             <li><strong>Auditoría humana anual</strong> — axe-core detecta ~57% de los problemas WCAG; lo demás (carga cognitiva, flujo con lector de pantalla) requiere persona.</li>
-            <li><strong>Publicar la declaración</strong> — en español, con canal de reclamación.</li>
-            <li><strong>Trazabilidad</strong> — los informes CI son la prueba de diligencia ante una inspección del Observatorio.</li>
+            <li><strong>Publicar la información de accesibilidad</strong> — en las condiciones generales o documento equivalente.</li>
+            <li><strong>Trazabilidad</strong> — conserva los informes CI para documentar la conformidad ante la autoridad de vigilancia.</li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Instalar la GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Generador de declaración
-            </Link>
             <Link
               href="/guides/eaa-2025"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -225,7 +207,7 @@ export default function SpainPage() {
             efectiva depende del caso concreto.
           </p>
           <p className="mt-3">
-            Actualizado: 21 de abril de 2026. Revisado cuando las normas evolucionan.
+            Actualizado: 7 de diciembre de 2026. Revisado cuando las normas evolucionan.
             Correcciones fácticas bienvenidas:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com

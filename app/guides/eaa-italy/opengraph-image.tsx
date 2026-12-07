@@ -10,7 +10,7 @@ export default function OG() {
     badge: "Italia · Legge Stanca",
     title: "Legge Stanca + EAA 2025 per sviluppatori.",
     subtitle:
-      "D.lgs. 82/2022 · Sanzioni fino al 5% del fatturato · Monitoraggio AgID",
+      "D.lgs. 82/2022 · Sanzioni da 5.000 a 40.000 € · Vigilanza AgID",
     footer: "axlescan.com  ·  EN 301 549  ·  WCAG 2.1 AA  ·  AgID",
   });
 }

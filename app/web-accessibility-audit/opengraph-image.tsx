@@ -10,7 +10,7 @@ export default function OG() {
     badge: "Reference · Audit",
     title: "Web accessibility audit — the practical guide.",
     subtitle:
-      "Scope, cost ranges, deliverables, VPAT, how pre-scans cut audit hours by 40-60%.",
+      "Scope, cost drivers, deliverables, VPAT, and how automated pre-scans save audit time.",
     footer: "axlescan.com  ·  WCAG 2.1 / 2.2 AA  ·  EN 301 549",
   });
 }

@@ -5,7 +5,7 @@ import FreeScanForm from "../free-scan/form";
 export const metadata: Metadata = {
   title: "WordPress ADA compliance — make your site ADA / WCAG compliant",
   description:
-    "How to make a WordPress site ADA compliant: scan for the WCAG 2.1 AA issues US courts use as the ADA standard with a free plugin, fix the source (not an overlay), and document conformance. Got a demand letter? Here's the fast, defensible path.",
+    "How to make a WordPress site ADA compliant: scan for WCAG 2.1 AA issues, the usual benchmark for ADA website claims, with a free plugin, fix the source (not an overlay), and document conformance. Got a demand letter? Here's the fast, defensible path.",
   keywords: [
     "wordpress ada compliance",
     "make wordpress ada compliant",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WordPress ADA compliance — make your site ADA / WCAG compliant",
     description:
-      "Scan the WCAG 2.1 AA issues courts use as the ADA standard, fix the source, document conformance. Free plugin + $19/mo fixes.",
+      "Scan for WCAG 2.1 AA issues, the usual ADA benchmark, fix the source, document conformance. Free plugin + $19/mo fixes.",
     type: "website",
     locale: "en_US",
   },
@@ -29,19 +29,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Does my WordPress site have to be ADA compliant?",
-    a: "US courts apply ADA Title III to websites as 'places of public accommodation' and use WCAG 2.1 Level AA as the practical standard. There is no official government checklist, but WCAG 2.1 AA is what settlements, consent decrees, and expert witnesses reference. Businesses open to the public — retail, services, hospitality, healthcare — are the most frequent targets.",
+    a: "The DOJ's position is that the ADA applies to businesses' websites, but no regulation sets a detailed technical standard for private businesses, and federal courts are split on when Title III covers a website. WCAG 2.1 AA is the common benchmark. In UsableNet's 2025 count, e-commerce (70%) and food service (21%) drew most lawsuits.",
   },
   {
     q: "What is the standard for ADA website compliance?",
-    a: "WCAG 2.1 Level AA. It is the conformance level cited in the vast majority of ADA web settlements and the one the DOJ has pointed to. Meeting WCAG 2.1 AA (and ideally 2.2 AA) is the defensible target. An automated scan catches roughly 57% of issues; a human audit covers the rest.",
+    a: "WCAG 2.1 Level AA is the sensible target. The DOJ adopted it for state and local government websites (Title II); for private businesses under Title III no regulation names a standard. Meeting 2.2 AA as well is better. An automated scan catches roughly 57% of issues; a human audit covers the rest.",
   },
   {
     q: "I received an ADA demand letter for my WordPress site — what do I do?",
-    a: "Don't ignore it, and don't panic-buy an overlay widget (they don't resolve claims and can make you a repeat target). Scan your site to establish the actual issues, fix the serious violations, and document the remediation with dates. See the first-48-hours playbook for the full response, then keep a record of your conformance work.",
+    a: "Don't ignore it, and don't panic-buy an overlay widget (they don't fix the barriers a claim describes). Scan your site to establish the actual issues, fix the serious violations, and document the remediation with dates. See the first-48-hours playbook for the full response, then keep a record of your conformance work.",
   },
   {
     q: "Is an accessibility overlay or plugin enough for ADA compliance?",
-    a: "An overlay is not — the FTC fined the largest vendor $1M in 2025 and overlay sites are still sued. A scanning plugin that shows you real source-level fixes is the right tool: it finds the WCAG 2.1 AA violations courts care about so you can fix your theme and content, then document it.",
+    a: "An overlay is not — the FTC required accessiBe to pay $1M in 2025 over deceptive claims, and sites with widgets are still sued. A scanning plugin that shows you real source-level fixes is the right tool: it finds machine-detectable WCAG 2.1 AA violations so you can fix your theme and content, then document it.",
   },
 ];
 
@@ -73,9 +73,7 @@ export default function WordPressAdaCompliancePage() {
           Make your WordPress site ADA compliant
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          US courts use WCAG 2.1 Level AA as the de-facto ADA standard for
-          websites, and WordPress sites open to the public are among the most
-          sued. The path is straightforward: scan for the violations that matter,
+          WCAG 2.1 Level AA is the common benchmark for ADA website claims, and WordPress was the second most-sued named platform in EcomBack&apos;s 2025 count. The path is straightforward: scan for the violations that matter,
           fix the source, and document what you did — no overlay widget required.
         </p>
 
@@ -121,8 +119,7 @@ export default function WordPressAdaCompliancePage() {
                 free plugin
               </a>{" "}
               and run it on your key templates — home, a product/service page,
-              contact, and any form. It uses axe-core, the same engine plaintiff
-              experts use.
+              contact, and any form. It uses axe-core, the open-source engine from Deque.
             </li>
             <li>
               <strong>2. Fix the source.</strong> Resolve serious and critical
@@ -136,7 +133,7 @@ export default function WordPressAdaCompliancePage() {
               <Link href="/statement" className="underline">
                 accessibility statement
               </Link>
-              . A documented remediation history is what defends you.
+              . Keep that history; your lawyer will want it.
             </li>
           </ol>
         </section>

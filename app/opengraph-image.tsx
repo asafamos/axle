@@ -52,7 +52,7 @@ export default function OG() {
               fontWeight: 700,
             }}
           >
-            EAA 2025 ready
+            EAA 2025 checks
           </div>
         </div>
 

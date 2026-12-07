@@ -37,7 +37,7 @@ export default function WhyAxlePage() {
           If <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-2xl text-slate-900">axe-core</code> is free, why pay for axle?
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          Fair question. <Link className="underline hover:text-slate-900" href="/compare">The comparison page</Link> tells you Pa11y, Lighthouse CI, and the axe-core CLI all run the same engine for $0. The free tier of axle runs the same engine too. Here&apos;s when paying — for axle or any other paid tool — actually pays back.
+          Fair question. <Link className="underline hover:text-slate-900" href="/compare">The comparison page</Link> tells you Lighthouse CI, the axe-core CLI and Pa11y (with its axe runner) can all run axe-core for $0. The free tier of axle runs the same engine too. Here&apos;s when paying — for axle or any other paid tool — actually pays back.
         </p>
 
         <hr className="my-10 border-slate-300" />
@@ -63,7 +63,7 @@ export default function WhyAxlePage() {
           the WordPress plugin and VS Code (in the GitHub Action, AI fixes use your own Anthropic key), plus the <Link className="underline hover:text-slate-900" href="https://github.com/asafamos/axle/blob/main/packages/axle-action/action.yml" target="_blank"><code>create-issues</code> mode</Link>{" "}
           that opens / updates / closes a GitHub Issue per violation with the
           AI-suggested diff in the body. Teams triage in their existing board
-          (Linear / Jira sync via GitHub mirroring) instead of in ephemeral
+          (using your tracker&apos;s own GitHub integration, where it has one) instead of in ephemeral
           PR threads.
         </p>
         <p className="mt-3 text-sm text-slate-600">
@@ -91,11 +91,10 @@ export default function WhyAxlePage() {
           </span>
         </h3>
         <p className="mt-2 text-slate-700">
-          If you ship a consumer-facing service into the EU and you employ 10+ people, EAA 2025 has been enforceable since 28 June 2025. Penalties are state-by-state:
-          DE €100K, FR €25K, IT 5% of turnover, ES €600K, NL €900K, PL 10% of turnover.
+          If you provide a service the EAA covers (e-commerce, consumer banking, e-books and others) to EU consumers and are not a microenterprise (fewer than 10 staff, with turnover or balance sheet of €2M or less), EAA 2025 has been enforceable since 28 June 2025. Penalties are set by each member state. For example, Germany allows fines up to €100,000, France €7,500 per offence (cumulative), Italy €5,000 to €40,000, and Poland up to ten times the average monthly wage (never more than 10% of turnover).
         </p>
         <p className="mt-3 text-slate-700">
-          Each member state requires the accessibility statement <strong>in its own language</strong>, with the local conformance authority, escalation procedure, and named contact. One English statement doesn&apos;t satisfy the rules.
+          The EAA requires service providers to explain, in their terms and conditions or an equivalent document, how the service meets the accessibility requirements. National rules add to this: Germany, for example, requires naming the market surveillance authority.
         </p>
         <p className="mt-3 text-slate-700">
           axle Business ($299/mo) is being built out as a statement pack
@@ -117,8 +116,7 @@ export default function WhyAxlePage() {
           3. Auto-managed GitHub Issues per violation
         </h3>
         <p className="mt-2 text-slate-700">
-          Most scanners stop at a PR comment that disappears once the PR
-          merges. With{" "}
+          A PR comment is easy to lose once the PR merges. With{" "}
           <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
             create-issues: true
           </code>
@@ -130,8 +128,7 @@ export default function WhyAxlePage() {
         </p>
         <p className="mt-3 text-slate-700">
           Net effect: your team triages accessibility in the same board as
-          everything else (Linear / Jira / Notion sync via GitHub&apos;s native
-          mirroring) instead of in an ephemeral PR thread. Treat it like
+          everything else (using your tracker&apos;s own GitHub integration, where it has one) instead of in an ephemeral PR thread. Treat it like
           Renovate but for WCAG.
         </p>
         <p className="mt-3 text-sm text-slate-600">
@@ -144,7 +141,7 @@ export default function WhyAxlePage() {
           4. MCP server for Claude Desktop / Cursor / Cline
         </h3>
         <p className="mt-2 text-slate-700">
-          New surface, shipped May 2026. <Link className="underline hover:text-slate-900" href="/mcp">axle-mcp</Link> is the only Model Context Protocol server for WCAG scanning. Wire it into any MCP-compatible agent in two lines:
+          New surface, shipped May 2026. <Link className="underline hover:text-slate-900" href="/mcp">axle-mcp</Link> is a Model Context Protocol server for WCAG scanning (Deque and others publish MCP servers too). Wire it into any MCP-compatible agent in two lines:
         </p>
         <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
 {`{
@@ -157,7 +154,7 @@ export default function WhyAxlePage() {
 }`}
         </pre>
         <p className="mt-3 text-slate-700">
-          Now Claude can scan a URL during code review, explain a violation with WCAG mapping, and propose remediation patterns — all in chat, no context-switching to a CLI. For teams using Cursor / Claude Desktop as their primary surface, this is the only way to get accessibility into the loop without breaking flow.
+          Now Claude can scan a URL during code review, explain a violation with WCAG mapping, and propose remediation patterns — all in chat, no context-switching to a CLI. For teams using Cursor / Claude Desktop as their primary surface, this is one way to get accessibility into the loop without breaking flow.
         </p>
         <p className="mt-3 text-sm text-slate-600">
           Setup takes one line in your MCP config. The free tier works without an
@@ -180,7 +177,7 @@ export default function WhyAxlePage() {
           </li>
           <li>
             <strong>You want a managed dashboard with multi-user RBAC, SAML, audit logs.</strong>{" "}
-            That&apos;s not what we built. Look at Tenon.io or axe Watcher.
+            That&apos;s not what we built. Look at an enterprise accessibility platform.
           </li>
           <li>
             <strong>You believe an overlay widget fixes accessibility.</strong>{" "}
@@ -194,10 +191,10 @@ export default function WhyAxlePage() {
           The honest social-proof signal
         </h2>
         <p className="mt-3 text-slate-700">
-          axle is <strong>30 days old</strong>. As of writing: 12 distribution surfaces shipped (GitHub Action, npm CLI, 3 hosting plugins, WordPress plugin, VSCode extension, Storybook addon, MCP server, ChatGPT GPT, integrations recipes). <strong>0 paid customers yet</strong>. We&apos;re telling you that because if you&apos;re looking for &ldquo;1,000 teams trust us,&rdquo; we don&apos;t have that signal yet.
+          axle launched in <strong>April 2026</strong>. As of writing: 12 distribution surfaces shipped (GitHub Action, npm CLI, 3 hosting plugins, WordPress plugin, VSCode extension, Storybook addon, MCP server, ChatGPT GPT, integrations recipes). <strong>0 paid customers yet</strong>. We&apos;re telling you that because if you&apos;re looking for &ldquo;1,000 teams trust us,&rdquo; we don&apos;t have that signal yet.
         </p>
         <p className="mt-3 text-slate-700">
-          What we do have: the FTC settled against accessiBe for $1M in January 2025; EAA 2025 enforcement kicked in June 2025; ADA Title III lawsuits hit 4,000+ federal filings in 2024. The tooling that exists for handling these regulatory pressures is either expensive ($5-20K/year overlays that don&apos;t work; $40K+ audit firms) or free-and-DIY (Pa11y, axe-core CLI, no support, no statements, no AI). axle is the middle tier for teams that need to ship and not get sued.
+          What we do have: the FTC settled against accessiBe for $1M in January 2025; EAA 2025 enforcement kicked in June 2025; UsableNet counted more than 5,000 ADA digital accessibility lawsuits in 2025 (3,195 federal). The tooling that exists for handling these regulatory pressures is either overlay widgets that don&apos;t fix your source code, manual audits, or free-and-DIY (Pa11y, axe-core CLI, no support, no statements, no AI). axle is the middle tier for teams that need to ship and not get sued.
         </p>
 
         <hr className="my-12 border-slate-300" />

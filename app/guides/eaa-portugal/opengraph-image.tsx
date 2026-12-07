@@ -10,7 +10,7 @@ export default function OG() {
     badge: "EAA · Portugal",
     title: "Decreto-Lei 82/2022 — para developers.",
     subtitle:
-      "AMA / ASAE, contraordenações até €44.891, declaração de acessibilidade, CI pipeline.",
+      "ANACOM, Banco de Portugal, ASAE; coimas até €44.891,81, CI pipeline.",
     footer: "axlescan.com  ·  EN 301 549 · WCAG 2.1 AA  ·  28 junho 2025",
   });
 }

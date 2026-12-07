@@ -135,7 +135,7 @@ export default async function CheckoutSuccessPage({
                   target="_blank"
                   rel="noopener"
                 >
-                  AsafAmos Accessibility Scanner
+                  AsafAmos WCAG Accessibility Checker
                 </a>{" "}
                 plugin (version 1.3 or newer): open Tools → AsafAmos
                 Accessibility Scanner → Settings, paste the key, then click{" "}

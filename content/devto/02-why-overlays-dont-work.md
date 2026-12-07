@@ -7,6 +7,9 @@ canonical_url: https://axle-iota.vercel.app/why-not-overlay
 cover_image:
 ---
 
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
+
 > **Posting instructions for asaf**: paste this whole file (without this blockquote) into dev.to → New Post → Markdown editor. The frontmatter at the top auto-fills the form. This is the most controversial of the four — expect comments. Reply substantively.
 >
 > Best post day: Tuesday or Wednesday morning Pacific time. Avoid Friday.

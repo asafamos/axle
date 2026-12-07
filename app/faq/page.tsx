@@ -58,15 +58,12 @@ const sections: { title: string; items: QA[] }[] = [
             <p>
               The opposite approach. Overlays add JavaScript that tries to patch the
               page after it loads. A script cannot know what an image shows or what
-              a control is for, so many problems stay. The FTC fined accessiBe $1M
-              in January 2025 for deceptive compliance claims, and in a 2024 study
+              a control is for, so many problems stay. The FTC required accessiBe to pay $1M over deceptive compliance claims (announced January 2025), and in a 2024 study
               some blind and low-vision users reported that overlays clashed with
               their screen reader.
             </p>
             <p className="mt-3">
-              axle never ships JavaScript to your users. It scans in CI, proposes
-              source-code fixes that a human reviews and merges, and the deployed HTML
-              is genuinely accessible. Full background:{" "}
+              axle never ships JavaScript to your users. It scans in CI and proposes fixes that a person reviews and applies in the source. Full background:{" "}
               <Link href="/why-not-overlay" className="underline">
                 Why accessibility overlays don&apos;t work
               </Link>
@@ -99,17 +96,14 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             <p>
-              axle is a tool for teams <em>seeking</em> compliance. It produces the
-              artefacts regulators look for — automated scan reports as an audit
-              trail, a published accessibility statement with named contact and
-              escalation channel, and evidence of per-PR diligence.
+              No tool can. axle runs automated checks on each pull request, so you
+              have dated reports of what was found and fixed.
             </p>
             <p className="mt-3">
-              That said: automated checks catch roughly 57% of WCAG issues (per
-              Deque&apos;s published research on axe-core coverage). For the remaining
-              43% — semantic judgements, alt-text quality, heading hierarchy,
-              cognitive-load issues — a human audit is recommended before the first
-              regulator touchpoint. axle is not a certification.
+              Deque&apos;s study put automated testing at about 57% of accessibility
+              issues by volume. A person still needs to check the rest, such as
+              alt-text quality, reading order and error messages. axle is not a
+              certification.
             </p>
           </>
         ),
@@ -119,14 +113,9 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Does it help with US ADA Title III lawsuits?",
         a: (
           <p>
-            Yes, in the sense that axle gives you a defensible diligence record. The
-            dominant plaintiff-firm model scans landing pages with automated tools
-            (often axe-core itself) and threatens suit based on the output. A clean
-            axle CI history shows the violations they&apos;d cite never landed on main
-            in the first place. That reframes a suit from &ldquo;we have no
-            process&rdquo; to &ldquo;here&apos;s our continuous process and the week
-            this was introduced and caught&rdquo;. Still not a substitute for
-            consulting an ADA-admitted attorney once you receive a letter.
+            It helps you find and fix machine-detectable barriers and keep them from
+            coming back. It is not a legal defence. If you receive a demand letter,
+            talk to an attorney experienced in ADA Title III.
           </p>
         ),
       },
@@ -140,9 +129,8 @@ const sections: { title: string; items: QA[] }[] = [
               <Link href="/statement" className="underline">
                 axlescan.com/statement
               </Link>{" "}
-              produces a <em>הצהרת נגישות</em> aligned with regulation 35(ד) —
-              accessibility coordinator contact, escalation to נציב שוויון, methodology,
-              and date, in proper Hebrew RTL layout. The form runs entirely in your
+              produces a draft <em>הצהרת נגישות</em> for regulation 35 —
+              accessibility coordinator contact, how to report a problem, how the site was checked, and the date, in Hebrew RTL layout. The form runs entirely in your
               browser; nothing is uploaded.
             </p>
             <p className="mt-3">
@@ -159,12 +147,9 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Does axle replace a human accessibility audit?",
         a: (
           <p>
-            No. It replaces the <em>need</em> to pay for a full audit every quarter.
-            axle catches the majority of what costs the most to fix — the machine-
-            detectable regressions that accumulate between audits. You still want a
-            qualified human (IAAP CPACC, DHS Section 508, AnySurfer, or similar) to
-            validate the semantic and experiential aspects once a year or after a
-            major redesign.
+            No. It catches machine-detectable problems as they appear, between
+            audits. A qualified person still needs to check what automation cannot,
+            for example once a year or after a major redesign.
           </p>
         ),
       },
@@ -248,7 +233,7 @@ const sections: { title: string; items: QA[] }[] = [
             <p className="mt-3">
               The hosted service at axlescan.com is optional and only
               involved if you (a) use the web-scan form on the homepage, (b) use the
-              paid hosted AI-fix feature, or (c) publish a verified statement URL.
+              paid hosted AI-fix feature, or (c) publish a published statement URL.
             </p>
           </>
         ),
@@ -287,13 +272,11 @@ const sections: { title: string; items: QA[] }[] = [
         q: "What hosting platforms have dedicated integrations?",
         a: (
           <p>
-            Netlify (<code>@axle/netlify-plugin</code>), Cloudflare Pages
-            (<code>@axle/cloudflare-plugin</code>), and Vercel
-            (<code>@axle/vercel-plugin</code>) are published on npm with build-step
-            hooks. WordPress has a plugin on WordPress.org that runs client-side
-            scans inside the admin. Raycast has an extension for ad-hoc scans from
-            the command bar. A Chrome extension for manual page auditing is in
-            submission review.
+            Netlify (<code>axle-netlify-plugin</code>), Cloudflare Pages
+            (<code>axle-cloudflare-plugin</code>), and Vercel
+            (<code>axle-vercel-plugin</code>) are published on npm. WordPress has a
+            plugin on WordPress.org that runs scans inside the admin. Raycast has an
+            extension for ad-hoc scans from the command bar.
           </p>
         ),
       },
@@ -348,12 +331,10 @@ const sections: { title: string; items: QA[] }[] = [
         q: "What percentage of WCAG violations do automated scans catch?",
         a: (
           <p>
-            Roughly 57% of WCAG 2.1 AA issues are machine-detectable, per
-            Deque&apos;s published methodology. The remaining ~43% require human
-            judgement — is this alt text meaningful? does this heading structure
-            make sense semantically? is this error message understandable to a
-            screen reader user? axle catches the 57%, and the CI loop prevents
-            regression while you fix the human-judgement piece at audit time.
+            Deque&apos;s study of its own audit data found automated testing covered
+            about 57% of accessibility issues by volume. The rest needs human
+            judgement: is this alt text meaningful, does this heading structure make
+            sense, is this error message understandable to a screen reader user?
           </p>
         ),
       },
@@ -377,12 +358,10 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Does axle scan dynamic / single-page app content?",
         a: (
           <p>
-            Yes — scans run in a headless browser (Playwright) that fully renders
-            client-side content before evaluation. For SPAs with multiple routes, the
-            Action config accepts a list of URLs and scans each. For authenticated
-            routes, a pre-scan auth step can be configured. Progressive
-            enhancement and lazy-loaded content are handled via explicit wait-for
-            conditions.
+            Yes. Scans run in a headless browser (Playwright) that renders
+            client-side content before evaluating it. Each run scans one URL, so run
+            it once for each route you care about. There is no built-in login step,
+            so pages behind a login are not covered.
           </p>
         ),
       },
@@ -393,9 +372,7 @@ const sections: { title: string; items: QA[] }[] = [
           <>
             <p>
               When a violation is detected, axle feeds the offending HTML and the
-              axe-core rule metadata to Claude Sonnet, which returns a unified diff
-              against the source file. The diff appears as a suggestion in the PR
-              comment; a human reviews and merges (or edits) it. axle never commits
+              axe-core rule metadata to Claude Sonnet, which returns a suggested fix for that element&apos;s HTML. The suggestion appears in the PR comment; a person reviews it and applies it in the source. axle never commits
               autonomously.
             </p>
             <p className="mt-3">
@@ -417,13 +394,12 @@ const sections: { title: string; items: QA[] }[] = [
         q: "What's in the accessibility statement generator?",
         a: (
           <p>
-            All elements regulators look for: conformance level declaration, list
-            of non-accessible content with justification, named accessibility
-            contact, escalation procedure per jurisdiction (נציב שוויון / ARCOM /
-            NDA / ACM / SPF-FOD / etc.), assessment methodology, preparation date.
-            The generator runs locally in your browser — no form data is uploaded.
-            Output is HTML you can paste directly into your CMS / Shopify Page /
-            WordPress page / Next.js route.
+            A Hebrew draft for Israel&apos;s regulation 35: organisation and service
+            details, the standard you follow, how and when the site was checked,
+            adjustments made, known limitations, the accessibility coordinator, how
+            to report a problem, and the last-updated date. The generator runs in
+            your browser; nothing is uploaded unless you publish. Output is HTML you
+            can paste into your CMS. Have a qualified person review it.
           </p>
         ),
       },
@@ -446,11 +422,8 @@ const sections: { title: string; items: QA[] }[] = [
         q: "What languages does the statement generator support?",
         a: (
           <p>
-            English and Hebrew on the free tier. Paid tiers add German, French,
-            Italian, Spanish, Dutch, Portuguese, Danish, Swedish, Finnish, Polish,
-            Czech, and Hungarian — covering the 12 largest EU-language surfaces plus
-            English and Hebrew. Each language uses native regulator references (e.g.
-            ARCOM in French, AgID in Italian, OAW in Spanish).
+            Hebrew only, for Israel&apos;s regulation 35. Other languages are on the
+            roadmap and not built yet.
           </p>
         ),
       },
@@ -480,12 +453,11 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Does axle see my source code?",
         a: (
           <p>
-            Only on paid plans that use hosted AI fixes: when you opt in, the
-            offending HTML snippet and the source file section containing the
-            offending markup are sent to Anthropic&apos;s API (Claude Sonnet) to
-            generate the diff. Anthropic&apos;s API does not train on API data by default. In the
-            GitHub Action and CLI the same flow runs through your own Anthropic
-            account instead.
+            axle does not read your source files. When you use AI fixes, the failing
+            element&apos;s HTML, its CSS selector and axe-core&apos;s failure summary
+            are sent to Anthropic&apos;s API (Claude Sonnet). Anthropic does not train
+            on API data by default. In the GitHub Action and CLI the request goes
+            through your own Anthropic account.
           </p>
         ),
       },
@@ -576,7 +548,7 @@ export default function FAQPage() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Web accessibility audit — scope, cost, template, deliverables (2026)",
   description:
-    "Practical guide to commissioning or running a web accessibility audit: what's in scope, what a good auditor delivers, typical cost ranges, how to use automated pre-scans to reduce audit hours, and the WCAG 2.1 / 2.2 AA audit template.",
+    "Practical guide to commissioning or running a web accessibility audit: what's in scope, what a good auditor delivers, what drives the cost, how to use automated pre-scans to save audit time, and the WCAG 2.1 / 2.2 AA audit template.",
   keywords: [
     "web accessibility audit",
     "WCAG audit",
@@ -39,8 +39,8 @@ export default function WebAccessibilityAuditPage() {
           against WCAG 2.1 AA (and increasingly 2.2 AA) and documenting the findings
           in a form that regulators, legal teams, and engineering teams can act on.
           This guide covers what&apos;s in scope, what a credible audit looks like,
-          what it typically costs, how to use axe-core pre-scans to reduce billable
-          hours by 40-60%, and when to commission one.
+          what drives the cost, how to use axe-core pre-scans so the auditor spends
+          less time on mechanical issues, and when to commission one.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -51,7 +51,7 @@ export default function WebAccessibilityAuditPage() {
             <li><a className="hover:underline" href="#when">When to commission an audit</a></li>
             <li><a className="hover:underline" href="#scope">Scope — what&apos;s actually in</a></li>
             <li><a className="hover:underline" href="#deliverables">Deliverables — what you should get</a></li>
-            <li><a className="hover:underline" href="#cost">Cost — realistic ranges</a></li>
+            <li><a className="hover:underline" href="#cost">Cost — what drives it</a></li>
             <li><a className="hover:underline" href="#pre-scan">Pre-scan: cut billable hours with automation</a></li>
             <li><a className="hover:underline" href="#template">Audit template — what to ask for</a></li>
             <li><a className="hover:underline" href="#auditors">Choosing an auditor</a></li>
@@ -66,14 +66,14 @@ export default function WebAccessibilityAuditPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Regulatory disclosure</strong> — EAA 2025 requires a
-              conformance statement with assessment methodology. A human audit is
-              the credible version of &ldquo;third-party evaluation&rdquo;.
+              <strong>Regulatory disclosure</strong> — EAA 2025 requires service
+              providers to explain how the service meets the requirements. A dated
+              third-party report supports what you publish.
             </li>
             <li>
               <strong>Demand-letter response</strong> — if you received an ADA
-              Title III demand letter, a human audit is usually part of the
-              settlement deliverable. See{" "}
+              Title III demand letter, a human audit gives your counsel an
+              independent view of the cited issues. See{" "}
               <Link href="/ada-demand-letter" className="underline">
                 the first-48-hours playbook
               </Link>
@@ -109,7 +109,7 @@ export default function WebAccessibilityAuditPage() {
               <strong>Representative page sample</strong>: 15-25 URLs covering
               homepage, key landing pages, product / service pages, checkout /
               conversion flows, account / profile, search, forms, and error states.
-              A full-site crawl is rarely necessary; sampling covers ~85% of issues.
+              A well-chosen sample is the usual approach.
             </li>
             <li>
               <strong>Multi-viewport evaluation</strong>: desktop (1280px+),
@@ -185,22 +185,13 @@ export default function WebAccessibilityAuditPage() {
 
         <section id="cost" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Cost — realistic ranges
+            Cost — what drives it
           </h2>
           <p className="mt-3 text-slate-700">
-            Market ranges as of 2026, for a WCAG 2.1 AA audit:
-          </p>
-          <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li><strong>Small site</strong> (5-10 page sample, marketing brochure): $3,000-$7,000.</li>
-            <li><strong>Medium site / SaaS</strong> (15-25 page sample, auth flows, key product surfaces): $8,000-$18,000.</li>
-            <li><strong>E-commerce or large SaaS</strong> (25-50 URLs, multi-role, checkout, multiple locales): $18,000-$40,000.</li>
-            <li><strong>Enterprise / multi-product</strong> (multiple apps, VPATs, re-audits bundled): $40,000-$120,000+.</li>
-          </ul>
-          <p className="mt-3 text-slate-700">
-            Regional variation is significant. US auditors skew higher; EU
-            auditors (especially Nordic / Iberian) are often 30-50% less for
-            comparable rigour. Overlay-vendor &ldquo;audits&rdquo; bundled with
-            their widget are not independent and should not substitute.
+            Prices vary widely with the number of templates, user flows, apps and
+            languages in scope, and with whether you need a re-test or a VPAT. Ask
+            two or three auditors to quote the same page list so you can compare.
+            A review bundled with an overlay widget is not an independent audit.
           </p>
         </section>
 
@@ -221,13 +212,12 @@ export default function WebAccessibilityAuditPage() {
             </li>
             <li>
               Hand the auditor the JSON plus the commit SHA that produced it. They
-              now skip the ~57% of issues that are already documented and focus on
-              the ~43% that require human judgement.
+              can spend their time on what needs human judgement.
             </li>
             <li>
               Fix the critical and serious findings from the pre-scan before the
-              audit starts. Your audit cost drops by 40-60% and the deliverable is
-              actionable for the remaining issues.
+              audit starts. The auditor then reports on what is left instead of
+              mechanical issues.
             </li>
           </ol>
           <p className="mt-3 text-slate-700">
@@ -239,7 +229,7 @@ export default function WebAccessibilityAuditPage() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
@@ -317,7 +307,7 @@ export default function WebAccessibilityAuditPage() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
@@ -341,11 +331,10 @@ export default function WebAccessibilityAuditPage() {
 
         <footer className="mt-12 border-t border-slate-200 pt-6 text-sm text-slate-500">
           <p>
-            <strong>Disclaimer:</strong> cost ranges reflect 2026 market observation
-            and vary by region, scope, and auditor. Not legal advice.
+            <strong>Disclaimer:</strong> this is a practical guide, not legal advice.
           </p>
           <p className="mt-3">
-            Updated: 22 April 2026. Factual corrections:{" "}
+            Updated: 7 December 2026. Factual corrections:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>

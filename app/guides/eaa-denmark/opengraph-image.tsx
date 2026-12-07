@@ -8,9 +8,9 @@ export const contentType = "image/png";
 export default function OG() {
   return renderGuideOg({
     badge: "EAA · Danmark",
-    title: "Lov om tilgængelighed — til udviklere.",
+    title: "Tilgængelighedsloven — til udviklere.",
     subtitle:
-      "Digitaliseringsstyrelsen + Forbrugerombudsmanden, Ligebehandlingsnævnet, tilgængelighedserklæring, CI pipeline.",
+      "Erhvervsstyrelsen supervision, required service information, CI pipeline.",
     footer: "axlescan.com  ·  EN 301 549 · WCAG 2.1 AA  ·  28. juni 2025",
   });
 }

@@ -10,7 +10,7 @@ export default function OG() {
     badge: "EAA · Nederland",
     title: "Implementatiewet toegankelijkheid — voor developers.",
     subtitle:
-      "ACM-handhaving, boetes tot €900.000, toegankelijkheidsverklaring en CI-pipeline.",
+      "ACM-toezicht, boetes tot €900.000 of 1% van de omzet, CI-pipeline.",
     footer: "axlescan.com  ·  EN 301 549 · WCAG 2.1 AA  ·  28 juni 2025",
   });
 }

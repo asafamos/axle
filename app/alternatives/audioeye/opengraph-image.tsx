@@ -10,7 +10,7 @@ export default function OG() {
     badge: "Compare · vs AudioEye",
     title: "axle vs AudioEye — source-first, not hybrid overlay.",
     subtitle:
-      "Same WCAG coverage, zero runtime script, $49/mo instead of enterprise pricing.",
-    footer: "axlescan.com  ·  CI-time scan  ·  EAA 2025 ready",
+      "Fix suggestions at the source in CI, with no runtime script on your page.",
+    footer: "axlescan.com · CI-time scan · No overlay widget",
   });
 }

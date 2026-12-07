@@ -33,19 +33,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "How do I make my WordPress site accessible?",
-    a: "Install the free AsafAmos Accessibility Scanner plugin, run a scan of any page from your WP admin, and fix the WCAG 2.1 / 2.2 AA violations it reports. The scan runs privately in your browser using axe-core — nothing is sent anywhere. For code-level fixes generated for you, the axle Site plan ($19/mo) turns each violation into a ready-to-apply fix without you or a developer writing the code.",
+    a: "Install the free AsafAmos WCAG Accessibility Checker plugin, run a scan of any page from your WP admin, and fix the WCAG 2.1 / 2.2 AA violations it reports. The scan runs privately in your browser using axe-core — nothing is sent anywhere. For code-level fixes generated for you, the axle Site plan ($19/mo) turns each violation into a ready-to-apply fix without you or a developer writing the code.",
   },
   {
     q: "Is there a free WordPress accessibility plugin?",
-    a: "Yes. The AsafAmos Accessibility Scanner plugin is free on WordPress.org — unlimited scans, full per-rule report, no signup. It uses axe-core 4.11, the same engine Microsoft Accessibility Insights and Google Lighthouse use. The optional $19/mo Site plan adds hosted AI fixes on top of the free scanning.",
+    a: "Yes. The AsafAmos WCAG Accessibility Checker plugin is free on WordPress.org — unlimited scans, full per-rule report, no signup. It uses axe-core 4.11, the same engine Microsoft Accessibility Insights and Google Lighthouse use. The optional $19/mo Site plan adds hosted AI fixes on top of the free scanning.",
   },
   {
     q: "Do accessibility overlay widgets make WordPress ADA compliant?",
-    a: "No. Overlay widgets inject JavaScript on top of broken HTML and do not fix the underlying issues; the FTC fined the largest overlay vendor $1M in January 2025, and thousands of ADA lawsuits have named sites that use them. Real compliance means fixing the source. This plugin shows you exactly what to fix and never injects anything for your visitors.",
+    a: "No. Overlay widgets inject JavaScript on top of broken HTML and do not fix the underlying issues; the FTC required the overlay vendor accessiBe to pay $1M in 2025 over deceptive claims, and UsableNet counted over 1,000 businesses with a widget sued in 2024 alone. Real compliance means fixing the source. This plugin shows you exactly what to fix and never injects anything for your visitors.",
   },
   {
     q: "Does my WordPress site have to comply with the EAA or ADA?",
-    a: "If you sell into the EU, the European Accessibility Act (in force June 2025) requires WCAG 2.1 AA. In the US, courts apply WCAG 2.1 AA as the de-facto ADA Title III standard, with 4,000+ web-accessibility lawsuits per year. Israeli sites must meet תקנה 35. Automated scanning is the fast, cheap first layer for all three.",
+    a: "The European Accessibility Act (applying since 28 June 2025) covers e-commerce and certain other services for EU consumers, with an exemption for microenterprises; it does not name WCAG, though WCAG 2.1 AA is the usual reference point. In the US, no regulation sets a web standard for private businesses under ADA Title III, but WCAG 2.1 AA is the common benchmark; UsableNet counted more than 5,000 digital accessibility lawsuits in 2025. Israeli sites that serve the public generally fall under תקנה 35, with some exemptions. Automated scanning is the fast, cheap first layer for all three.",
   },
 ];
 
@@ -109,7 +109,7 @@ export default function WordPressAccessibilityPage() {
           </h2>
           <p className="mt-3 text-slate-700">
             Want to see what&apos;s wrong before you install anything? Enter your
-            WordPress URL and get the full WCAG 2.2 AA report by email in a few
+            WordPress URL and get the automated WCAG 2.2 AA findings by email in a few
             minutes.
           </p>
           <div className="mt-5 rounded-lg border border-emerald-200 bg-white p-6 shadow-sm">
@@ -125,11 +125,11 @@ export default function WordPressAccessibilityPage() {
             <li>
               <strong>1. Install the free plugin.</strong> The{" "}
               <a href={wpPluginUrl} target="_blank" rel="noopener" className="underline">
-                AsafAmos Accessibility Scanner
+                AsafAmos WCAG Accessibility Checker
               </a>{" "}
               runs axe-core 4.11 privately inside your WP admin — works with any
               theme, page builder (Elementor, Divi, Gutenberg), WooCommerce, and
-              caching plugin. Nothing leaves your server.
+              caching plugin. A scan sends nothing off your server.
             </li>
             <li>
               <strong>2. Scan and see every violation.</strong> Grouped by
@@ -162,7 +162,7 @@ export default function WordPressAccessibilityPage() {
             </li>
             <li>
               <strong>Anyone told to &ldquo;add an accessibility widget&rdquo;</strong>{" "}
-              — and who wants a real fix instead of a lawsuit magnet.
+              — and who wants a real fix instead of a script layered on top.
             </li>
           </ul>
         </section>
@@ -173,9 +173,7 @@ export default function WordPressAccessibilityPage() {
           </h3>
           <p className="mt-2 text-sm text-amber-900">
             Overlays (accessiBe, UserWay, AudioEye and similar) layer JavaScript
-            over broken markup. They don&apos;t fix the HTML, screen-reader users
-            widely reject them, and the FTC fined the largest vendor $1M in
-            January 2025. axle never injects anything into your live site — it
+            over broken markup. They don&apos;t fix the HTML, in WebAIM&apos;s practitioner survey, 72% of respondents with disabilities rated them not at all or not very effective, and the FTC required accessiBe to pay $1M in 2025. axle never injects anything into your live site — it
             shows you the source-level fix. Compare:{" "}
             <Link href="/alternatives/accessibe" className="underline">
               accessiBe

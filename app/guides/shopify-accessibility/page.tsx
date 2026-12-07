@@ -35,10 +35,7 @@ export default function ShopifyAccessibilityPage() {
           Shopify accessibility — the practical guide
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          Shopify stores are disproportionately targeted by ADA website-accessibility
-          lawsuits in the United States. Of the ~4,000 web accessibility lawsuits filed
-          in 2024, e-commerce accounted for more than 70% — and within e-commerce,
-          Shopify was the #1 platform by volume. Under EAA 2025 the EU pressure matches.
+          Shopify stores are a frequent target of ADA website-accessibility lawsuits in the United States. UsableNet counted more than 5,000 ADA digital accessibility lawsuits in 2025, about 70% of them against e-commerce. In EcomBack&apos;s separate 2025 count, Shopify was the most-sued named platform (33% of suits), second only to custom-coded sites.
           This guide walks through the Shopify-specific places to audit, common
           Liquid-template pitfalls, Checkout customisation limits, and how to keep a
           store compliant as the catalogue grows.
@@ -50,7 +47,7 @@ export default function ShopifyAccessibilityPage() {
           </div>
           <ol className="mt-2 list-decimal space-y-1 ps-6 text-slate-700">
             <li><a className="hover:underline" href="#theme">Pick (or audit) an accessible theme</a></li>
-            <li><a className="hover:underline" href="#product-pages">Product pages — the single biggest lawsuit surface</a></li>
+            <li><a className="hover:underline" href="#product-pages">Product pages — where to look first</a></li>
             <li><a className="hover:underline" href="#checkout">Checkout customisation and its limits</a></li>
             <li><a className="hover:underline" href="#collection">Collection + search pages</a></li>
             <li><a className="hover:underline" href="#apps">Apps are where things break</a></li>
@@ -64,31 +61,24 @@ export default function ShopifyAccessibilityPage() {
             Pick (or audit) an accessible theme
           </h2>
           <p className="mt-3 text-slate-700">
-            Shopify&apos;s own themes (Dawn, Craft, Sense, Studio) are built with
-            accessibility in mind and pass axe-core cleanly on a fresh install. Most
-            paid third-party themes from the Shopify Theme Store do not — contrast
-            fails, focus-visible resets, and missing ARIA on custom UI are the
-            top-three common issues.
+            Shopify&apos;s own themes (Dawn, Craft, Sense, Studio) are built with accessibility in mind, and Theme Store themes must average a Lighthouse accessibility score of at least 90 on product, collection and home pages. That is not full WCAG conformance, so scan whichever theme you use.
           </p>
           <p className="mt-3 text-slate-700">
-            Before buying a paid theme, scan the live preview. A clean pass on the demo
-            store reduces remediation cost by 80-90%. Don&apos;t trust the theme
+            Before buying a paid theme, scan the live preview. A clean automated scan of the demo store means less to fix later. Don&apos;t trust the theme
             marketing page that says &quot;WCAG compliant&quot; — run axe-core against it.
           </p>
         </section>
 
         <section id="product-pages" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Product pages — the single biggest lawsuit surface
+            Product pages — where to look first
           </h2>
           <p className="mt-3 text-slate-700">
-            Plaintiff&apos;s law firms scan hundreds of product pages in a single
-            investigation. The violations that come up most often:
+            Product templates repeat across the catalogue, so one defect shows up on many pages. Violations to look for:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Product images without alt text.</strong> Shopify&apos;s admin lets
-              you upload product images without an alt field — so it&apos;s easy to
+              <strong>Product images without alt text.</strong> Shopify&apos;s admin has an alt text field for product media but does not make you fill it in — so it&apos;s easy to
               accumulate thousands over time. Train your ops / content team to alt-text
               every uploaded image.
             </li>
@@ -119,10 +109,7 @@ export default function ShopifyAccessibilityPage() {
             Checkout customisation and its limits
           </h2>
           <p className="mt-3 text-slate-700">
-            Shopify&apos;s hosted Checkout (Checkout Extensibility) is maintained by
-            Shopify and audited regularly. If you&apos;re on Basic / Shopify / Advanced,
-            your checkout inherits Shopify&apos;s accessibility. This is actually a
-            compliance advantage — one fewer surface to audit.
+            Shopify&apos;s hosted Checkout (Checkout Extensibility) is maintained by Shopify, which publishes an accessibility conformance report for it. If you&apos;re on Basic / Grow / Advanced you inherit that work, but the March 2026 report still lists several WCAG criteria as only partially supported.
           </p>
           <p className="mt-3 text-slate-700">
             <strong>Risk points:</strong>
@@ -134,10 +121,7 @@ export default function ShopifyAccessibilityPage() {
               individually.
             </li>
             <li>
-              <strong>Shopify Plus custom checkouts</strong> (pre-extensibility) on legacy
-              Liquid checkout.liquid — these are fully your responsibility and often
-              accumulate accessibility debt. If you&apos;re still on the old checkout,
-              migrate to Checkout Extensibility.
+              <strong>Legacy checkout.liquid</strong> — Shopify no longer supports it for the information, shipping and payment steps, and sunset it on the Thank you and Order status pages on 28 August 2025. Move any remaining customisations to Checkout Extensibility.
             </li>
             <li>
               <strong>Post-purchase upsell apps</strong> (ReCharge, Bold Upsell, etc.) —
@@ -193,8 +177,7 @@ export default function ShopifyAccessibilityPage() {
             Scanning at scale — catalog-wide
           </h2>
           <p className="mt-3 text-slate-700">
-            A single axe-core scan catches ~95% of accessibility issues on the page it
-            scans. For a store with thousands of product pages, you need to sample
+            Automated scans do not catch everything (Deque&apos;s study put coverage at 57% of issues by volume). For a store with thousands of product pages, you need to sample
             intelligently:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
@@ -221,18 +204,18 @@ export default function ShopifyAccessibilityPage() {
             versions can be added as locale-specific Page copies.
           </p>
           <p className="mt-3 text-slate-700">
-            axle&apos;s{" "}
+            For EAA compliance with multiple EU markets, check what each country
+            requires (Germany, for example, requires naming the market surveillance
+            authority). axle&apos;s{" "}
             <Link href="/statement" className="underline">
               statement generator
             </Link>{" "}
-            produces HTML you can paste directly into a Shopify Page. For EAA compliance
-            with multiple EU markets, each localised version should contain the
-            appropriate regulatory escalation channel.
+            produces Hebrew only, for Israeli stores..
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
@@ -243,7 +226,7 @@ export default function ShopifyAccessibilityPage() {
               href="/statement"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
-              Statement generator
+              Hebrew statement generator
             </Link>
             <Link
               href="/why-not-overlay"

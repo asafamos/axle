@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Does a WooCommerce store have to be ADA compliant?",
-    a: "In the US, courts treat online stores as 'places of public accommodation' under ADA Title III and apply WCAG 2.1 AA as the standard — e-commerce sites are among the most frequently sued. In the EU, the European Accessibility Act (June 2025) explicitly covers e-commerce. If you sell online, accessibility is a legal requirement, not a nice-to-have.",
+    a: "In the US, the DOJ's position is that the ADA applies to businesses' websites, but no regulation sets a technical standard for private businesses and federal courts are split; WCAG 2.1 AA is the common benchmark, and e-commerce draws most lawsuits (about 70% in UsableNet's 2025 count). In the EU, the European Accessibility Act (applying since 28 June 2025) covers e-commerce, with an exemption for microenterprises providing services.",
   },
   {
     q: "Which WooCommerce pages matter most for accessibility?",
@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: "Will an accessibility overlay widget fix my WooCommerce store?",
-    a: "No. Overlays layer JavaScript over broken markup and don't fix the underlying checkout, forms, or product templates; the FTC fined the largest overlay vendor $1M in 2025, and stores using them still get sued. Fixing the theme and template HTML is the only durable path — which is exactly what this plugin surfaces.",
+    a: "No. Overlays layer JavaScript over broken markup and don't fix the underlying checkout, forms, or product templates; the FTC required the overlay vendor accessiBe to pay $1M in 2025 over deceptive claims, and sites using widgets still get sued. Fixing the theme and template HTML is the only durable path — which is exactly what this plugin surfaces.",
   },
   {
     q: "Can I make WooCommerce accessible without a developer?",
@@ -105,7 +105,7 @@ export default function WooCommerceAccessibilityPage() {
           </h2>
           <p className="mt-3 text-slate-700">
             Start with your highest-traffic product page or the checkout. Enter
-            the URL and get the full WCAG 2.2 AA report by email.
+            the URL and get the automated WCAG 2.2 AA findings by email.
           </p>
           <div className="mt-5 rounded-lg border border-emerald-200 bg-white p-6 shadow-sm">
             <FreeScanForm />

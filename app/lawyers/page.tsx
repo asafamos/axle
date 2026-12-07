@@ -65,13 +65,13 @@ export default function LawyersPage() {
           <h2 className="text-2xl font-bold text-slate-900">For defense counsel</h2>
           <p className="mt-3 text-slate-700">
             Your client just got served. They&apos;re weighing settlement vs
-            litigation. Settlement is almost always cheaper, but the
-            settlement agreement will require:
+            litigation. Settlement terms differ from
+            case to case, and often include:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>Remediation of the cited violations within 60-180 days.</li>
+            <li>Remediation of the cited violations by agreed dates.</li>
             <li>An accessibility audit by a certified third party.</li>
-            <li>Ongoing compliance monitoring with periodic reports — usually 6 and 12 months out.</li>
+            <li>Ongoing compliance monitoring with periodic reports.</li>
             <li>An accessibility statement with named contact and escalation channel.</li>
           </ul>
           <p className="mt-3 text-slate-700">
@@ -177,7 +177,7 @@ or affected URL pattern.`}
             AudioEye) to clients during settlement. That carries risk:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>The FTC fined accessiBe $1M in January 2025 for deceptive compliance claims.</li>
+            <li>The FTC required accessiBe to pay $1M over deceptive compliance claims (January 2025).</li>
             <li>An overlay changes the page after it loads; it cannot supply what it does not know, such as what an image shows or what a control is for.</li>
           </ul>
           <p className="mt-3 text-slate-700">

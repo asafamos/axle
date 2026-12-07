@@ -112,9 +112,9 @@ const structuredData = {
       ],
       featureList: [
         "WCAG 2.1 / 2.2 AA scanning via axe-core 4.11",
-        "Claude Sonnet code-fix diffs in PR comments",
+        "Claude Sonnet code-fix suggestions in PR comments",
         "GitHub Action, npm CLI, Netlify, Cloudflare Pages, Vercel plugins",
-        "Hebrew + EAA accessibility statement generator",
+        "Hebrew accessibility statement generator (Israeli regulation 35)",
         "No runtime overlay widget injection",
       ],
     },
@@ -133,7 +133,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle is a compliance CI: it scans every pull request for WCAG 2.1/2.2 AA violations using axe-core 4.11, then proposes source-code fix diffs via Claude Sonnet inside the PR comment. It never injects JavaScript into the served page — the opposite of an overlay widget. Overlay widgets (accessiBe, UserWay, AudioEye) inject runtime ARIA over broken HTML; that approach cost accessiBe a $1M FTC settlement in January 2025 and a script added over broken HTML cannot supply information it does not have.",
+              "axle is a compliance CI: it scans every pull request for WCAG 2.1/2.2 AA violations using axe-core 4.11, then suggests code fixes via Claude Sonnet inside the PR comment. It never injects JavaScript into the served page — the opposite of an overlay widget. Overlay widgets (accessiBe, UserWay, AudioEye) inject runtime ARIA over broken HTML; the FTC required accessiBe to pay $1M over deceptive claims (January 2025), and a script added over broken HTML cannot supply information it does not have.",
           },
         },
         {
@@ -142,7 +142,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle is a tool for teams seeking compliance with those regulations. It uses axe-core 4.11 which evaluates EN 301 549 / WCAG 2.1 AA — the technical standard all three regulations reference. axle produces the artifacts regulators look for (scan reports you can archive, a published accessibility statement URL, a named accessibility contact). axle is not a compliance certificate; automated checks catch roughly 57% of WCAG issues and a human audit is still recommended for full conformance.",
+              "axle is a tool for teams seeking compliance with those regulations. It runs automated WCAG 2.1 / 2.2 AA checks with axe-core 4.11, the usual technical reference point, and gives you scan reports you can keep. No tool makes a site compliant by itself: Deque found automated testing covers about 57% of issues by volume, and a person still needs to check the rest.",
           },
         },
         {
@@ -160,7 +160,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle ships as a GitHub Action, an npm CLI (axle-cli), and plugins for Netlify, Cloudflare Pages, Vercel, and WordPress. For the free tier and CI pipelines, scans run on your own infrastructure (GitHub runner, Netlify build, etc.) using the open-source axe-core engine — no signup. The hosted service at axlescan.com is optional and only involved if you use the web scan form, paid AI fixes, or the published verified statement URL feature.",
+              "axle ships as a GitHub Action, an npm CLI (axle-cli), and plugins for Netlify, Cloudflare Pages, Vercel, and WordPress. For the free tier and CI pipelines, scans run on your own infrastructure (GitHub runner, Netlify build, etc.) using the open-source axe-core engine — no signup. The hosted service at axlescan.com is optional and only involved if you use the web scan form, paid AI fixes, or the published statement URL feature.",
           },
         },
         {
@@ -169,7 +169,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Yes. The Hebrew statement generator at axlescan.com/statement runs locally in your browser and produces a statement aligned with Israeli regulation 35(ד). No signup, no upload — the form stays on your device. With a paid plan you can also publish the statement at a permanent public URL (axlescan.com/s/<id>) to reference in disclosure documents.",
+              "Yes. The Hebrew statement generator at axlescan.com/statement runs locally in your browser and produces a draft statement for Israeli regulation 35. No signup, no upload — the form stays on your device. With a paid plan you can also publish the statement at a permanent public URL (axlescan.com/s/<id>) to reference in disclosure documents.",
           },
         },
         {

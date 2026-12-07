@@ -5,7 +5,7 @@ import FreeScanForm from "../free-scan/form";
 export const metadata: Metadata = {
   title: "WCAG checker — free WCAG 2.2 AA accessibility check",
   description:
-    "Free WCAG 2.2 AA checker for any URL. Enter your site, get a complete WCAG conformance report by email. Aligned with EN 301 549 (the EU technical standard the EAA references). axe-core 4.11.",
+    "Free WCAG 2.2 AA checker for any URL. Enter your site, get the automated WCAG findings by email. WCAG is the basis of the European standard EN 301 549. axe-core 4.11.",
   keywords: [
     "WCAG checker",
     "WCAG 2.2 checker",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WCAG checker — free WCAG 2.2 AA report by email",
     description:
-      "Enter your URL, get a full WCAG conformance report by email within minutes.",
+      "Enter your URL and get the automated WCAG findings by email.",
     type: "website",
     locale: "en_US",
   },
@@ -39,8 +39,8 @@ export default function WCAGCheckerPage() {
         <p className="mt-4 text-lg text-slate-700">
           Free WCAG checker for any public URL. We use axe-core 4.11 — the same
           ruleset Microsoft Accessibility Insights and
-          Google Lighthouse use. Coverage maps directly to WCAG 2.1 / 2.2 Level AA
-          and EN 301 549 (the harmonised standard the EU EAA references).
+          Google Lighthouse use. Findings are tagged with the WCAG 2.1 / 2.2 success criteria
+          they relate to.
         </p>
 
         <div className="mt-8 rounded-lg border border-emerald-200 bg-white p-6 shadow-sm">
@@ -61,9 +61,9 @@ export default function WCAGCheckerPage() {
             alternatives, focus-not-obscured).
           </p>
           <p className="mt-3 text-slate-700">
-            Automated checkers like this one cover roughly 57% of WCAG criteria
-            objectively — contrast, missing alt text, label-input mismatch, ARIA
-            misuse. The remaining 43% — meaningful alt text, sensible heading
+            Deque found automated testing covers about 57% of accessibility issues by
+            volume. Checkers like this one handle things such as contrast, missing alt text,
+            missing form labels and ARIA misuse. The rest — meaningful alt text, sensible heading
             order, cognitive-load issues — require human judgement.
           </p>
         </section>

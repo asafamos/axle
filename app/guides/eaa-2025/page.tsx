@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EAA 2025 compliance for developers — the practical guide",
     description:
-      "What the European Accessibility Act requires, who it affects, and how to build accessibility into your CI pipeline before the next demand letter arrives.",
+      "What the European Accessibility Act requires, who it affects, and how to build accessibility into your CI pipeline.",
     type: "article",
     locale: "en_US",
   },
@@ -40,7 +40,7 @@ export default function EaaGuidePage() {
           enforceable across all 27 EU member states on <strong>28 June 2025</strong>.
           This guide explains what the law actually requires in engineering
           terms — not marketing terms — and shows you how to put it in a CI
-          pipeline before the demand letters arrive.
+          pipeline.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -97,19 +97,19 @@ export default function EaaGuidePage() {
           </h2>
           <p className="mt-3 text-slate-700">
             The European Accessibility Act (Directive (EU) 2019/882) is the EU&apos;s
-            unified accessibility law for digital products and services. It
-            replaces a fragmented patchwork of national rules with one standard
-            across the EU single market. Member states had until 28 June 2022
+            directive on accessibility requirements for certain products and
+            services. It harmonises the requirements, while each member state
+            sets its own authorities and penalties. Member states had until 28 June 2022
             to transpose it into national law; the act then became enforceable
             against private-sector operators on <strong>28 June 2025</strong>.
           </p>
           <p className="mt-3 text-slate-700">
-            Unlike the ADA in the U.S., the EAA doesn&apos;t wait for courts to
-            decide what &quot;accessible&quot; means — it points at{" "}
-            <strong>EN 301 549</strong>, the European accessibility standard,
-            which in turn incorporates <strong>WCAG 2.1 Level AA</strong>{" "}
-            as the baseline for web content. WCAG 2.2 AA has been added in
-            the most recent revision (EN 301 549 v3.2.1).
+            The Directive sets its own functional requirements (Annex I) and does
+            not name WCAG. No harmonised standard has been cited for it yet (as
+            of December 2026). <strong>EN 301 549</strong> v3.2.1, which includes{" "}
+            <strong>WCAG 2.1 Level AA</strong> for web content, is the practical
+            benchmark; v4.1.1 (WCAG 2.2) was published in September 2026 and
+            awaits citation.
           </p>
         </section>
 
@@ -131,16 +131,20 @@ export default function EaaGuidePage() {
               mobile banking apps, payment services.
             </li>
             <li>
-              E-book services and e-readers.
+              E-book services and e-readers; self-service terminals such as ATMs,
+              payment, ticket and check-in machines.
             </li>
             <li>
-              Audiovisual media services (consumer-facing VoD, streaming).
+              Services that give access to audiovisual media (apps, sites, programme
+              guides).
             </li>
             <li>
-              Electronic communications services (messaging, emergency calls).
+              Electronic communications services, and answering of 112 emergency calls.
             </li>
             <li>
-              Transport services: ticketing, booking, check-in, real-time info.
+              Passenger transport by air, bus, rail and water: websites, apps,
+              e-tickets, travel information and terminals (for urban, suburban and
+              regional transport, only the terminals).
             </li>
             <li>
               Consumer-facing computer hardware + operating systems (e.g., a
@@ -149,14 +153,14 @@ export default function EaaGuidePage() {
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>Microenterprise exemption:</strong> companies with fewer
-            than 10 employees <em>and</em> under €2M annual turnover providing
-            services are exempt from EAA service obligations. Product
-            manufacturers don&apos;t get this exemption.
+            than 10 employees <em>and</em> annual turnover or balance sheet of at most €2M that provide
+            services are exempt from the service obligations. Product
+            manufacturers are not exempt. National rules can differ (Belgium
+            limits the exemption in time).
           </p>
           <p className="mt-3 text-slate-700">
-            <strong>Non-EU companies are in scope</strong> if they sell to EU
-            consumers. A U.S. e-commerce site accepting EU orders falls under
-            the EAA just like a German site.
+            <strong>Non-EU companies are in scope</strong> if they offer covered
+            products or services to EU consumers.
           </p>
         </section>
 
@@ -165,9 +169,8 @@ export default function EaaGuidePage() {
             Technical requirements — EN 301 549 / WCAG 2.1 AA
           </h2>
           <p className="mt-3 text-slate-700">
-            For web content, the EAA references{" "}
-            <strong>EN 301 549 v3.2.1</strong>, which incorporates WCAG 2.1 AA.
-            Practically, this means:
+            For web content, testing against{" "}
+            <strong>EN 301 549 v3.2.1</strong> (WCAG 2.1 AA) means, for example:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
@@ -187,8 +190,8 @@ export default function EaaGuidePage() {
               large text and for UI components and meaningful graphics.
             </li>
             <li>
-              <strong>Semantic headings</strong> in order (h1 → h2 → h3), not
-              skipping levels.
+              <strong>Semantic headings</strong> that reflect the structure of the
+              page.
             </li>
             <li>
               <strong>Programmatic form labels</strong> associated with every
@@ -217,8 +220,7 @@ export default function EaaGuidePage() {
               <code className="rounded bg-slate-100 px-1 text-xs">
                 &lt;html lang=&quot;en&quot;&gt;
               </code>
-              . Every EU language the site supports must be declared per
-              sub-section.
+              . Mark passages written in another language too.
             </li>
           </ul>
         </section>
@@ -229,39 +231,28 @@ export default function EaaGuidePage() {
           </h2>
           <p className="mt-3 text-slate-700">
             The EAA requires each member state to set &quot;effective,
-            proportionate and dissuasive&quot; penalties. In practice, penalty
-            structure varies — but several member states are aggressive:
+            proportionate and dissuasive&quot; penalties, so amounts and
+            authorities differ. Maximum fines as checked against national sources
+            in December 2026:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>
-              <strong>Germany</strong> (BFSG): fines up to €100,000 per
-              violation; repeat violators can face service-prohibition orders.
-            </li>
-            <li>
-              <strong>Ireland</strong>: fines up to €60,000 per infringement
-              and up to 18 months imprisonment for directors in extreme cases.
-            </li>
-            <li>
-              <strong>France</strong> (LCEN + EAA transposition): up to €300,000
-              for corporate violations; consumers can bring civil actions with
-              strict liability for accessibility failures.
-            </li>
-            <li>
-              <strong>Italy</strong>: up to 5% of annual turnover for
-              non-compliant products/services per the national transposition.
-            </li>
-            <li>
-              <strong>Spain</strong>: escalating tiers with maximum fines up to
-              €1,000,000 for &quot;very serious&quot; infringements that affect
-              a large number of users.
-            </li>
+            <li><Link href="/guides/eaa-germany" className="font-semibold underline">Germany</Link>: up to €100,000; the authority can order a non-compliant service to stop.</li>
+            <li><Link href="/guides/eaa-france" className="font-semibold underline">France</Link>: up to €7,500 per offence for a company (€15,000 for a repeat offence).</li>
+            <li><Link href="/guides/eaa-italy" className="font-semibold underline">Italy</Link>: €5,000 to €40,000; up to 5% of turnover only for companies above €500 million that ignore AgID&apos;s formal notice.</li>
+            <li><Link href="/guides/eaa-spain" className="font-semibold underline">Spain</Link>: set by sector law, with a fallback maximum of €1,000,000.</li>
+            <li><Link href="/guides/eaa-netherlands" className="font-semibold underline">Netherlands</Link>: the ACM can fine up to €900,000 or 1% of turnover.</li>
+            <li><Link href="/guides/eaa-ireland" className="font-semibold underline">Ireland</Link>: up to €60,000 and/or 18 months&apos; imprisonment on indictment; company officers can be liable.</li>
+            <li><Link href="/guides/eaa-belgium" className="font-semibold underline">Belgium</Link> (e-commerce and banking): up to €80,000 or 4% of turnover; €200,000 or 6% for bad faith.</li>
+            <li><Link href="/guides/eaa-austria" className="font-semibold underline">Austria</Link>: up to €80,000 (€50,000 for small and medium-sized enterprises).</li>
+            <li><Link href="/guides/eaa-sweden" className="font-semibold underline">Sweden</Link>: SEK 10,000 to SEK 10 million.</li>
+            <li><Link href="/guides/eaa-poland" className="font-semibold underline">Poland</Link>: up to ten times the average monthly wage, never more than 10% of turnover.</li>
+            <li><Link href="/guides/eaa-portugal" className="font-semibold underline">Portugal</Link>: up to €44,891.81 for companies.</li>
+            <li><Link href="/guides/eaa-denmark" className="font-semibold underline">Denmark</Link>: fines with no amount set in the Act.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            Unlike U.S. ADA cases — which typically end in a settlement of
-            $5K-50K — EU enforcement can be administrative (regulator-led, not
-            consumer-led) and can result in mandatory remediation orders with
-            deadlines. Missing those deadlines is what triggers the large
-            fines.
+            National authorities can also order fixes by a deadline, and several
+            countries let consumers or organisations complain or go to court. The
+            country guides link the details.
           </p>
         </section>
 
@@ -272,15 +263,14 @@ export default function EaaGuidePage() {
           <p className="mt-3 text-slate-700">
             If you&apos;re looking at this page because a vendor offered to
             &quot;make you EAA-compliant&quot; with a JavaScript widget that
-            adds a small button to your site, stop. The FTC settled with
-            accessiBe for <strong>$1,000,000</strong> in January 2025,
-            specifically over the claim that their overlay made sites
-            compliant. The FTC&apos;s allegation was that this claim was
-            deceptive.
+            adds a small button to your site, stop. In January 2025 the FTC
+            announced an order requiring accessiBe to pay{" "}
+            <strong>$1,000,000</strong> over deceptive claims that its widget
+            could make any website WCAG compliant.
           </p>
           <p className="mt-3 text-slate-700">
             From an EAA standpoint, an overlay does not by itself make a service
-            meet EN 301 549: it changes the page after it loads and cannot know
+            meet the requirements: it changes the page after it loads and cannot know
             what your images show or what your controls do.
           </p>
           <p className="mt-3 text-slate-700">
@@ -325,24 +315,22 @@ export default function EaaGuidePage() {
             </li>
             <li>
               <strong>Manual audit for the long tail.</strong> Automated tools
-              (axe-core, WAVE, Lighthouse) catch roughly 57% of WCAG violations.
+              (such as axe-core) do not catch everything: Deque&apos;s study put coverage
+              at about 57% of issues by volume.
               Cognitive load, screen-reader flow, form error recovery, and
               video captioning can only be fully assessed by a human. Budget
               for one accessibility auditor engagement per year.
             </li>
             <li>
-              <strong>Publish an accessibility statement.</strong> The EAA
-              (and WAD Directive (EU) 2016/2102 for public-sector sites)
-              requires a public statement that describes the site&apos;s
-              conformance status, known non-compliant content, and a
-              mechanism for users to report barriers.
+              <strong>Publish the accessibility information.</strong> Explain in
+              your terms and conditions, or an equivalent document, how the
+              service meets the requirements (see below). Public-sector sites
+              have a separate statement duty under Directive (EU) 2016/2102.
             </li>
             <li>
-              <strong>Keep an audit trail.</strong> Retain scan reports and PR
-              review artifacts. When a regulator investigates, the question
-              isn&apos;t whether you&apos;re 100% compliant — it&apos;s
-              whether you&apos;re making systematic good-faith effort. Reports
-              from a CI pipeline are the easiest evidence of that.
+              <strong>Keep a record.</strong> Retain scan reports and PR review
+              notes, so you can show an authority what was found and when it was
+              fixed.
             </li>
           </ol>
         </section>
@@ -352,50 +340,30 @@ export default function EaaGuidePage() {
             Accessibility statement — what the EAA requires
           </h2>
           <p className="mt-3 text-slate-700">
-            The EAA requires an accessibility statement on every covered
-            digital service. The exact format varies by member state
-            transposition, but at minimum it must include:
+            For services, Article 13 and Annex V require the provider to explain,
+            in its terms and conditions or an equivalent document, how the service
+            meets the accessibility requirements. Make it available to the public
+            in written and oral form, including in accessible formats, and keep it
+            for as long as the service runs. Where applicable it contains:
           </p>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>
-              <strong>Conformance status</strong>: &quot;fully&quot;,
-              &quot;partially&quot;, or &quot;not&quot; compliant with the
-              referenced standard (EN 301 549 / WCAG 2.1 AA).
-            </li>
-            <li>
-              <strong>Known non-compliant content</strong> with a reason
-              (disproportionate burden under Art. 14 EAA, or exemption under
-              Annex V).
-            </li>
-            <li>
-              <strong>Contact information</strong> for accessibility feedback
-              (named person or team, email, preferably also phone).
-            </li>
-            <li>
-              <strong>Enforcement procedure</strong>: the national regulator
-              the user can escalate to if the operator doesn&apos;t respond.
-            </li>
-            <li>
-              <strong>Methodology</strong>: how conformance was assessed
-              (self-assessment vs. third-party audit, tools used, date).
-            </li>
-            <li>
-              <strong>Last updated date</strong>.
-            </li>
-            <li>
-              The statement itself must be <strong>accessible</strong>. Posting
-              it as a scanned PDF without an underlying text layer is itself a
-              violation.
-            </li>
+            <li>A general description of the service in accessible formats.</li>
+            <li>Descriptions and explanations needed to understand how the service works.</li>
+            <li>A description of how the relevant requirements of Annex I are met.</li>
           </ol>
+          <p className="mt-3 text-slate-700">
+            National laws can add to this: Germany, for example, requires naming
+            the market surveillance authority. The familiar statement with a
+            &quot;fully / partially compliant&quot; status comes from the
+            public-sector directive (2016/2102).
+          </p>
           <p className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
             axle&apos;s{" "}
             <Link href="/statement" className="font-semibold underline">
               statement generator
             </Link>{" "}
-            produces an EAA-compliant statement in Hebrew (Israeli תקנה 35) and
-            English. Multi-language support for all EU languages is on the
-            Team plan.
+            produces a Hebrew draft for Israeli תקנה 35 only. It does not produce
+            EAA service information.
           </p>
         </section>
 
@@ -404,45 +372,33 @@ export default function EaaGuidePage() {
             How axle helps
           </h2>
           <p className="mt-3 text-slate-700">
-            axle is a compliance CI toolkit designed specifically for teams
-            that need to hit EN 301 549 / WCAG 2.1 AA on every release, not
-            just at audit time.
+            axle is a CI toolkit that checks for machine-detectable WCAG 2.1 AA
+            issues on every release, not just at audit time.
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
               <strong>GitHub Action</strong>. Scans every pull request with
               axe-core 4.11, blocks merges when violations exceed your
-              threshold. Claude Sonnet proposes source-code fix diffs inline
-              in the PR comment so reviewers see a complete fix, not just a
-              finding.
+              threshold. With an Anthropic API key, Claude Sonnet adds a
+              suggested fix for each finding to the PR comment.
             </li>
             <li>
               <strong>Platform plugins</strong> for Netlify, Cloudflare Pages,
               and Vercel. Same scan, your existing pipeline.
             </li>
             <li>
-              <strong>WordPress plugin</strong>. Client-side scanner runs in
-              the admin browser — works for any site, including staging behind
-              VPN or basic auth.
+              <strong>WordPress plugin</strong>. Scans your own WordPress pages
+              from inside wp-admin, including staging sites behind a VPN.
             </li>
             <li>
-              <strong>Accessibility statement generator</strong> that meets
-              EAA statement requirements, with a hosted verified URL (
-              <code className="mx-1 rounded bg-slate-100 px-1 text-xs">
-                axlescan.com/s/&lt;id&gt;
-              </code>
-              ). Tamper-evident, timestamped, indexable — exactly what a
-              regulator wants to see linked from your footer.
-            </li>
-            <li>
-              <strong>Audit trail</strong>. Every scan result is retained in
-              your private dashboard as evidence of systematic monitoring.
+              <strong>Hebrew statement generator</strong> for Israeli תקנה 35,
+              with an optional hosted URL on paid plans.
             </li>
           </ul>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
@@ -473,7 +429,7 @@ export default function EaaGuidePage() {
             jurisdiction.
           </p>
           <p className="mt-3">
-            Updated: 20 April 2026. Revised when the law or EN 301 549
+            Updated: 7 December 2026. Revised when the law or EN 301 549
             changes. Factual corrections welcome:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com

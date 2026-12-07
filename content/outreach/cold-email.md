@@ -1,3 +1,5 @@
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
 # Cold email outreach pack
 
 Three templates targeting three audiences. Each is short (under 100 words), specific, ends with a low-friction ask. **Personalise the first line** before sending — generic blasts go to spam.

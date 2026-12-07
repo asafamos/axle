@@ -1,3 +1,5 @@
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
 # Bluesky / Mastodon launch thread
 
 Single thread per platform. Lead with insight, not pitch. Tag accessibility community accounts naturally where relevant.

@@ -7,6 +7,9 @@ canonical_url: https://axle-iota.vercel.app/ada-demand-letter
 cover_image:
 ---
 
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
+
 > **Posting instructions for asaf**: log into dev.to → New Post → paste this whole file (excluding this blockquote) into Markdown editor. The frontmatter at the top auto-fills the form. Click Save Draft → review → Publish. Best posting time: Tuesday/Wednesday 8-10am Pacific.
 >
 > Suggested cover image: any abstract red/amber warning visual works; or generate one with the OG-image generator on the canonical URL.

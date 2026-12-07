@@ -10,7 +10,7 @@ export default function OG() {
     badge: "Compare · vs UserWay",
     title: "axle vs UserWay — real fixes, not a widget.",
     subtitle:
-      "CI scanning + Claude code-fix diffs + published verified statement URL. $0 free tier.",
-    footer: "axlescan.com  ·  No overlay widget  ·  EAA 2025 ready",
+      "CI scanning and code-fix suggestions at the source. Free tier available.",
+    footer: "axlescan.com · CI-time scan · No overlay widget",
   });
 }

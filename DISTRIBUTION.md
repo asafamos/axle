@@ -19,7 +19,7 @@ Each is a curated list read by the target audience. Approval rates vary; a clean
 **Section**: "Testing" → "Code Quality" sub-section (or "Static Analysis")
 **Entry**:
 ```markdown
-- [axle](https://github.com/marketplace/actions/axle-accessibility-compliance-ci) - a11y / WCAG 2.2 AA compliance CI. Blocks merges on accessibility regressions; Claude-generated source-code fixes inline in the PR.
+- [axle](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) - a11y / WCAG 2.2 AA compliance CI. Blocks merges on accessibility regressions; Claude-generated source-code fixes inline in the PR.
 ```
 
 ### awesome-eu-digital-regulations (create if missing) / awesome-eaa
@@ -30,7 +30,7 @@ If you find / create one:
 
 ### awesome-nextjs — https://github.com/unicodeveloper/awesome-nextjs
 ```markdown
-- [axle](https://github.com/marketplace/actions/axle-accessibility-compliance-ci) - a11y / WCAG compliance CI with Next.js first-class support. axe-core scanning on every PR.
+- [axle](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) - a11y / WCAG compliance CI with Next.js first-class support. axe-core scanning on every PR.
 ```
 
 ### awesome-selfhosted / awesome-opensource-saas

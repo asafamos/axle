@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Do accessibility overlays work? Problems and evidence",
   description:
-    "accessiBe, UserWay and AudioEye patch pages with JavaScript at runtime. The FTC fined accessiBe $1M in January 2025. What overlays miss, and what to do instead.",
+    "accessiBe, UserWay and AudioEye patch pages with JavaScript at runtime. The FTC required accessiBe to pay $1M (January 2025). What overlays miss, and what to do instead.",
   keywords: [
     "accessibility overlay",
     "accessiBe FTC",

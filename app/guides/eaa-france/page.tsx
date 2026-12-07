@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "RGAA et EAA 2025 — guide pratique pour développeurs en France",
   description:
-    "La France transpose l'EAA via la Loi du 9 mars 2023. Référentiel RGAA 4.1.2 (WCAG 2.1 AA). Sanctions jusqu'à 25 000 € par non-conformité. Guide technique pour intégrer l'accessibilité en CI.",
+    "La France transpose l'EAA via la loi du 9 mars 2023 (code de la consommation). Amende jusqu'à 7 500 € par contravention pour une entreprise. Guide technique pour intégrer l'accessibilité en CI.",
   keywords: [
     "RGAA",
     "RGAA 4",
@@ -36,12 +36,12 @@ export default function FrancePage() {
           RGAA et EAA 2025 — guide pour développeurs (France)
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          La France a transposé l&apos;EAA via la <strong>Loi n° 2023-171 du 9 mars 2023</strong> et
-          renvoie au <strong>Référentiel Général d&apos;Amélioration de l&apos;Accessibilité (RGAA 4.1.2)</strong>,
-          qui s&apos;aligne sur WCAG 2.1 niveau AA. Les sanctions administratives atteignent{" "}
-          <strong>25 000 € par manquement</strong>, avec cumul possible. Si vous servez des
-          consommateurs en France, cet article s&apos;applique à vous — que votre société soit
-          française ou non.
+          La France a transposé l&apos;EAA via la <strong>Loi n° 2023-171 du 9 mars 2023</strong>{" "}
+          (article L. 412-13 du code de la consommation, décret n° 2023-931). Le non-respect est
+          une contravention de 5e classe : jusqu&apos;à <strong>7 500 € pour une personne morale</strong>{" "}
+          (15 000 € en récidive). Si vous fournissez un service visé à des consommateurs en
+          France, cela vous concerne, que votre société soit française ou non (hors
+          microentreprises de services).
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -67,11 +67,11 @@ export default function FrancePage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
               <strong>L&apos;article 47 de la loi n° 2005-102</strong> — obligation historique
-              d&apos;accessibilité pour le secteur public et les grandes entreprises.
+              d&apos;accessibilité pour le secteur public et les entreprises dont le chiffre d&apos;affaires en France dépasse 250 M€ ; c&apos;est le régime du RGAA.
             </li>
             <li>
               <strong>La Loi n° 2023-171 du 9 mars 2023</strong> — transposition de l&apos;EAA pour le
-              secteur privé, entrée en vigueur le <strong>28 juin 2025</strong>.
+              secteur privé, applicable depuis le <strong>28 juin 2025</strong>.
             </li>
             <li>
               <strong>Le RGAA 4.1.2</strong> (référentiel publié par la DINUM) — le document
@@ -80,9 +80,9 @@ export default function FrancePage() {
             </li>
           </ul>
           <p className="mt-3 text-slate-700">
-            Le RGAA est plus strict que WCAG 2.1 AA sur certains points de test : il exige
-            un taux de conformité chiffré (généralement ≥ 75 % pour « partiellement conforme »)
-            plutôt qu&apos;un simple pass / fail.
+            La déclaration RGAA indique le pourcentage de critères respectés :
+            « partiellement conforme » à partir de 50 %, « totalement conforme » lorsque tous
+            les critères le sont.
           </p>
         </section>
 
@@ -101,12 +101,12 @@ export default function FrancePage() {
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>Exemption micro-entreprise :</strong> moins de 10 salariés et chiffre
-            d&apos;affaires annuel / bilan inférieur à 2 M€. L&apos;exemption ne s&apos;applique pas aux
+            d&apos;affaires annuel ou total du bilan n&apos;excédant pas 2 M€. L&apos;exemption ne s&apos;applique pas aux
             fabricants de produits.
           </p>
           <p className="mt-3 text-slate-700">
-            <strong>Effet extraterritorial :</strong> toute société — française ou étrangère —
-            qui vend à des consommateurs en France relève du dispositif.
+            <strong>Effet extraterritorial :</strong> toute entreprise — française ou étrangère —
+            qui fournit un service visé à des consommateurs en France est concernée (hors microentreprises).
           </p>
         </section>
 
@@ -115,7 +115,7 @@ export default function FrancePage() {
             Exigences techniques du RGAA 4.1.2
           </h2>
           <p className="mt-3 text-slate-700">
-            Le RGAA impose 106 critères regroupés en 13 thématiques. Les blocs de contrôle
+            Pour les entités soumises à l&apos;article 47 de la loi de 2005, le RGAA compte 106 critères regroupés en 13 thématiques ; le régime EAA du code de la consommation ne le cite pas. Les blocs de contrôle
             critiques :
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
@@ -130,7 +130,7 @@ export default function FrancePage() {
             <li><strong>Structuration de l&apos;information</strong> — hiérarchie de titres cohérente.</li>
             <li><strong>Présentation</strong> — zoom 200 % sans perte d&apos;information.</li>
             <li><strong>Formulaires</strong> — étiquettes associées, messages d&apos;erreur clairs.</li>
-            <li><strong>Navigation</strong> — plan du site ou barre de navigation sur toutes les pages.</li>
+            <li><strong>Navigation</strong> — au moins deux systèmes de navigation différents par ensemble de pages (hors cas particuliers).</li>
             <li><strong>Consultation</strong> — temps suffisant, contrôle de l&apos;utilisateur sur les animations.</li>
           </ul>
         </section>
@@ -142,39 +142,38 @@ export default function FrancePage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Sanction administrative</strong> jusqu&apos;à <strong>25 000 € par
-              manquement</strong> (doublé en cas de récidive).
+              <strong>Services visés par l&apos;EAA</strong> — contravention de 5e classe : jusqu&apos;à{" "}
+              <strong>7 500 €</strong> pour une personne morale (1 500 € pour une personne
+              physique), <strong>15 000 €</strong> pour une personne morale en récidive.
             </li>
             <li>
-              <strong>Cumul possible</strong> — chaque service non conforme génère une
-              sanction distincte, sans plafond global explicite.
+              <strong>Régime RGAA (article 47-1 de la loi de 2005)</strong> — l&apos;Arcom peut
+              prononcer jusqu&apos;à 50 000 € pour non-respect de l&apos;obligation d&apos;accessibilité et
+              25 000 € pour les obligations déclaratives ; une nouvelle sanction est possible si
+              le manquement perdure six mois après la première.
             </li>
             <li>
-              <strong>Actions collectives</strong> — les associations de défense des personnes
-              handicapées agréées peuvent saisir le juge, avec possibilité de dommages-intérêts
-              pour préjudice subi.
+              <strong>Action de groupe</strong> — des associations agréées peuvent agir pour
+              faire cesser un manquement et obtenir réparation (loi n° 2025-391, art. 16).
             </li>
             <li>
-              <strong>Procédure de « mise en demeure »</strong> — l&apos;autorité notifie un délai
-              de mise en conformité ; dépassement = sanction.
+              <strong>Injonction</strong> — les agents de contrôle peuvent enjoindre au
+              professionnel de se conformer dans un délai raisonnable, le cas échéant sous
+              astreinte (article L. 521-1 du code de la consommation).
             </li>
           </ul>
-          <p className="mt-3 text-slate-700">
-            Les associations françaises d&apos;accessibilité (Valentin Haüy, APF France handicap,
-            etc.) sont historiquement très actives. Un signalement par l&apos;une d&apos;elles peut
-            déclencher une enquête en quelques semaines.
-          </p>
         </section>
 
         <section id="arcom" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">Rôle de l&apos;Arcom et de la DINUM</h2>
           <p className="mt-3 text-slate-700">
-            La <strong>DINUM</strong> (Direction interministérielle du numérique) publie le RGAA
-            et outille le contrôle pour le secteur public. L&apos;<strong>Arcom</strong> (autorité
-            qui a fusionné le CSA et l&apos;Hadopi) intervient sur les services audiovisuels et
-            de communication électronique. Pour le secteur privé, le dispositif de contrôle
-            relève de la DGCCRF (Direction générale de la concurrence, de la consommation et
-            de la répression des fraudes) avec coordination interministérielle.
+            La <strong>DINUM</strong> (Direction interministérielle du numérique) édite le RGAA.
+            L&apos;<strong>Arcom</strong> (issue de la fusion du CSA et de l&apos;Hadopi) contrôle les
+            obligations de l&apos;article 47 ainsi que, au titre de l&apos;EAA, l&apos;accès aux médias
+            audiovisuels et les livres numériques. Pour l&apos;EAA, la DGCCRF (Direction générale
+            de la concurrence, de la consommation et de la répression des fraudes) contrôle
+            notamment le commerce électronique, l&apos;Arcep les communications électroniques, et
+            l&apos;ACPR, l&apos;AMF et la Banque de France interviennent sur les services bancaires.
           </p>
         </section>
 
@@ -182,21 +181,22 @@ export default function FrancePage() {
           <h2 className="text-2xl font-bold text-slate-900">
             Déclaration d&apos;accessibilité — contenu obligatoire
           </h2>
+          <p className="mt-3 text-slate-700">
+            Cette déclaration concerne les entités soumises à l&apos;article 47 de la loi de 2005. Les
+            prestataires de services visés par l&apos;EAA doivent, eux, expliquer dans leurs conditions
+            générales ou un document équivalent comment le service satisfait aux exigences
+            d&apos;accessibilité, par écrit et oralement, sous une forme accessible.
+          </p>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>État de conformité : « conforme », « partiellement conforme », « non conforme ».</li>
+            <li>État de conformité : « totalement conforme », « partiellement conforme », « non conforme ».</li>
             <li>Taux de conformité au RGAA 4.1.2 (pourcentage des critères respectés).</li>
-            <li>Contenus non accessibles, avec motif (dérogation pour charge disproportionnée, dérogation hors champ, ou correction prévue avec délai).</li>
-            <li>Coordonnées du contact accessibilité (email + téléphone recommandé).</li>
+            <li>Contenus non accessibles : non-conformités, contenus exemptés, dérogations pour charge disproportionnée (motivées) et alternatives prévues.</li>
+            <li>Moyen de contact accessible (adresse électronique ou formulaire).</li>
             <li>Procédure de saisine du Défenseur des droits si le fournisseur ne répond pas.</li>
             <li>Méthodologie d&apos;évaluation (auto-évaluation, audit tiers, ou les deux, avec date).</li>
             <li>Date d&apos;établissement et de dernière mise à jour.</li>
-            <li><strong>Schéma pluriannuel de mise en accessibilité</strong> — obligation spécifique : plan triennal avec calendrier de remédiation.</li>
+            <li><strong>Schéma pluriannuel de mise en accessibilité</strong> — obligation spécifique : plan d&apos;une durée maximale de trois ans, décliné en plans d&apos;action annuels.</li>
           </ol>
-          <p className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            Le générateur d&apos;axle produit aujourd&apos;hui une déclaration structurée conforme à
-            EN 301 549. Le <strong>gabarit français complet</strong> (avec taux de conformité et
-            schéma pluriannuel) est sur la feuille de route du plan Team.
-          </p>
         </section>
 
         <section id="how" className="mt-10">
@@ -204,29 +204,23 @@ export default function FrancePage() {
             Mise en conformité — approche CI-first
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Audit initial</strong> — un scan axe-core 4.11 sur la home + parcours critiques donne la liste des critères non conformes à traiter.</li>
-            <li><strong>Correction à la source</strong> — pas de overlay widget. Le RGAA regarde le HTML servi.</li>
+            <li><strong>Audit initial</strong> — un scan axe-core 4.11 sur la home + parcours critiques donne une première liste des problèmes détectables automatiquement.</li>
+            <li><strong>Correction à la source</strong> — une surcouche (overlay) ne suffit pas à elle seule à rendre un site conforme.</li>
             <li><strong>Intégration CI</strong> — bloquer les PR qui introduisent des régressions « critical » ou « serious ».</li>
-            <li><strong>Audit humain annuel</strong> — axe-core détecte ~57 % des problèmes WCAG ; un auditeur certifié Opquast pour le reste.</li>
-            <li><strong>Publication de la déclaration</strong> — en français, avec taux de conformité et schéma triennal.</li>
-            <li><strong>Traçabilité</strong> — les rapports CI sont votre preuve de diligence en cas de saisine associative.</li>
+            <li><strong>Audit humain annuel</strong> — axe-core détecte ~57 % des problèmes d&apos;accessibilité en volume (étude de Deque, 2021) ; un auditeur spécialisé pour le reste.</li>
+            <li><strong>Publication de la déclaration</strong> — les informations prévues par le code de la consommation (et, si l&apos;article 47 s&apos;applique, la déclaration RGAA et le schéma pluriannuel).</li>
+            <li><strong>Traçabilité</strong> — les rapports CI documentent vos corrections.</li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Installer le GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Générateur de déclaration
-            </Link>
             <Link
               href="/guides/eaa-2025"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -245,7 +239,7 @@ export default function FrancePage() {
             récurrence.
           </p>
           <p className="mt-3">
-            Mis à jour : 21 avril 2026. Révisé lorsque les textes évoluent. Corrections
+            Mis à jour : 7 décembre 2026. Révisé lorsque les textes évoluent. Corrections
             factuelles bienvenues :{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com

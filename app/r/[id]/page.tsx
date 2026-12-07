@@ -155,8 +155,7 @@ export default async function PublicResultPage({
 
         <p className="mt-3 text-xs text-slate-500">
           {total} total violation{total === 1 ? "" : "s"} · {passes} passing
-          rules · automated checks cover ~57% of WCAG criteria, the rest
-          require a human auditor.
+          rules · automated checks cannot cover everything, so a human review is still needed.
         </p>
 
         <section className="mt-10">
@@ -165,11 +164,11 @@ export default async function PublicResultPage({
           </h2>
           {total === 0 ? (
             <p className="mt-3 text-slate-700">
-              axe-core 4.11 found no automated violations on this page. This
-              is the easy 57% — for full WCAG 2.2 AA conformance, a human
+              axe-core 4.11 found no automated violations on this page. Automation
+              cannot cover everything: for full WCAG 2.2 AA conformance, a human
               audit is still recommended.{" "}
               <Link href="/web-accessibility-audit" className="underline">
-                Audit cost guide →
+                Audit guide →
               </Link>
             </p>
           ) : (
@@ -254,8 +253,8 @@ export default async function PublicResultPage({
         <footer className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500">
           Public scan result. axle stores this report for 30 days. Anyone with
           this URL can view it. No PII collected. axle is not a compliance
-          certificate; automated checks catch ~57% of WCAG criteria, the rest
-          require a qualified human auditor.
+          certificate; automated checks miss many issues, so a
+          qualified human review is still needed.
         </footer>
       </article>
     </main>

@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "EAA in Denmark — Lov om tilgængelighed for developers",
+  title: "EAA in Denmark — Tilgængelighedsloven for developers",
   description:
-    "Denmark transposed the EAA via the Lov om tilgængelighedskrav. Digitaliseringsstyrelsen coordinates; Forbrugerombudsmanden enforces consumer-facing fines. A practical engineering guide for the Danish market.",
+    "Denmark transposed the EAA via the Lov om tilgængelighedskrav for produkter og tjenester. Erhvervsstyrelsen supervises most covered products and services, including e-commerce and banking. A practical engineering guide for the Danish market.",
   keywords: [
     "EAA Denmark",
     "Lov om tilgængelighed",
-    "Digitaliseringsstyrelsen",
+    "Erhvervsstyrelsen",
     "dansk tilgængelighed",
     "WCAG Danmark",
     "tilgængelighedserklæring",
     "axle",
   ],
   openGraph: {
-    title: "EAA in Denmark — Lov om tilgængelighed",
+    title: "EAA in Denmark — Tilgængelighedsloven",
     description:
-      "What Danish law requires, who it applies to, Digitaliseringsstyrelsen oversight, CI-first compliance.",
+      "What Danish law requires, who it applies to, Erhvervsstyrelsen supervision, CI-first compliance.",
     type: "article",
     locale: "da_DK",
   },
@@ -32,22 +32,18 @@ export default function DenmarkPage() {
           Danmark · EAA-vejledning
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900">
-          EAA in Denmark — Lov om tilgængelighed
+          EAA in Denmark — Tilgængelighedsloven
         </h1>
         <p className="mt-4 text-lg text-slate-700">
           Denmark transposed the European Accessibility Act through the{" "}
-          <strong>Lov om tilgængelighedskrav til visse produkter og tjenester</strong>{" "}
-          (the Accessibility Requirements Act), effective{" "}
-          <strong>28 June 2025</strong>. The coordinating authority is{" "}
-          <strong>Digitaliseringsstyrelsen (Danish Agency for Digital
-          Government)</strong>, which also runs public-sector oversight under the
-          2018 web-accessibility act. Consumer-service enforcement sits with{" "}
-          <strong>Forbrugerombudsmanden</strong> (Consumer Ombudsman), with sector
-          regulators <strong>Finanstilsynet</strong> (financial services) and{" "}
-          <strong>Energistyrelsen</strong> / <strong>ENS</strong> (communications
-          infrastructure) covering their domains. Administrative fines
-          (<em>bøder</em>) scale with turnover; aggravated cases carry potential
-          criminal sanctions under the consumer-protection framework.
+          <strong>Lov om tilgængelighedskrav for produkter og tjenester</strong>{" "}
+          (Act no. 801 of 7 June 2022), applicable from <strong>28 June 2025</strong>.{" "}
+          <strong>Erhvervsstyrelsen</strong> (Danish Business Authority) supervises
+          most covered products and services, including e-commerce and banking.
+          Digitaliseringsstyrelsen supervises electronic communications services, and
+          Trafikstyrelsen and Søfartsstyrelsen cover passenger transport. Violations
+          are punishable by fines (<em>bøder</em>); the Act sets no amount or ceiling,
+          and the courts decide.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -59,7 +55,7 @@ export default function DenmarkPage() {
             <li><a className="hover:underline" href="#who">Who it applies to</a></li>
             <li><a className="hover:underline" href="#technical">Technical requirements — EN 301 549</a></li>
             <li><a className="hover:underline" href="#penalties">Penalties and enforcement</a></li>
-            <li><a className="hover:underline" href="#statement">Tilgængelighedserklæring</a></li>
+            <li><a className="hover:underline" href="#statement">Service accessibility information</a></li>
             <li><a className="hover:underline" href="#how">How to comply — CI-first</a></li>
           </ol>
         </nav>
@@ -70,17 +66,9 @@ export default function DenmarkPage() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Lov om tilgængelighed af offentlige organers websteder og mobilapplikationer</strong> (2018) — transposition of Directive 2016/2102 for public-sector bodies.</li>
-            <li><strong>Lov om tilgængelighedskrav</strong> (2024, effective 28 June 2025) — transposition of the EAA (Directive 2019/882) to private-sector operators.</li>
-            <li><strong>EN 301 549 v3.2.1</strong> — harmonised standard, embeds WCAG 2.1 Level AA.</li>
-            <li><strong>Ligebehandlingsloven</strong> — general equal-treatment framework enabling private-action claims via Ligebehandlingsnævnet (the Equal Treatment Board).</li>
+            <li><strong>Lov om tilgængelighedskrav for produkter og tjenester</strong> (2022, applicable from 28 June 2025) — transposition of the EAA (Directive 2019/882).</li>
+            <li><strong>EN 301 549 v3.2.1</strong> — European ICT accessibility standard built on WCAG 2.1; cited in the Official Journal for the public-sector directive (2016/2102), not for the EAA as of December 2026.</li>
           </ul>
-          <p className="mt-3 text-slate-700">
-            Denmark&apos;s Ligebehandlingsnævnet enables a low-friction
-            complaint pathway for individuals — unlike many EU member states where
-            discrimination claims require a civil suit. This makes consumer
-            complaints a meaningful enforcement channel in parallel with
-            Forbrugerombudsmanden action.
-          </p>
         </section>
 
         <section id="who" className="mt-10">
@@ -93,19 +81,14 @@ export default function DenmarkPage() {
             <li>Consumer-facing banking and financial services (Danske Bank, Nykredit, MobilePay).</li>
             <li>E-books, e-readers, and associated software (Saxo.com, Mofibo).</li>
             <li>Consumer-facing electronic communications (messaging, VoIP, 112 emergency calls).</li>
-            <li>DSB, Movia passenger-transport ticketing, Rejsekort terminals.</li>
-            <li>Consumer hardware terminals (ATMs, check-in machines, package lockers) and their operating systems.</li>
+            <li>Passenger transport (e.g. DSB): websites, apps, tickets, travel information and self-service terminals; for urban and regional transport (e.g. Movia) only the terminals.</li>
+            <li>Consumer hardware terminals (payment terminals, ATMs, ticket and check-in machines) and their operating systems.</li>
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>Microenterprise exemption</strong> per Article 4(5) EAA: fewer
             than 10 employees <em>and</em> annual turnover / balance sheet under
             €2M, providing services. Product manufacturers are not exempt regardless
             of size.
-          </p>
-          <p className="mt-3 text-slate-700">
-            Non-Danish operators serving Danish consumers fall within
-            Forbrugerombudsmanden reach. Nordic-region operators (Swedish, Norwegian,
-            Finnish) should evaluate Denmark alongside home-country transposition.
           </p>
         </section>
 
@@ -114,8 +97,10 @@ export default function DenmarkPage() {
             Technical requirements — EN 301 549
           </h2>
           <p className="mt-3 text-slate-700">
-            EN 301 549 v3.2.1 is the referenced harmonised standard. For web content,
-            WCAG 2.1 Level AA is the conformance target. Key expectations:
+            No harmonised standard has been cited for the EAA yet (as of December 2026).
+            EN 301 549 v3.2.1 (WCAG 2.1 Level AA for web content) is the practical
+            benchmark; v4.1.1 (WCAG 2.2) was published in September 2026 and awaits
+            citation. Key expectations:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>Perceivable — alt text, captions for prerecorded video, 4.5:1 body contrast, 3:1 large text.</li>
@@ -136,36 +121,29 @@ export default function DenmarkPage() {
             Penalties and enforcement
           </h2>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>Forbrugerombudsmanden administrative fines, scaled by company turnover and violation severity; aggravated cases can escalate to criminal referral.</li>
-            <li>Ligebehandlingsnævnet discrimination decisions awarding compensation (typically DKK 2,500-25,000 per affected complainant).</li>
-            <li>Public decision publication via Forbrugerombudsmanden&apos;s press office and the Nævnet&apos;s decision database — meaningful reputational cost.</li>
-            <li>Finanstilsynet (financial services) applies separate sanctioning with significantly higher ceilings.</li>
-            <li>Continued non-compliance after administrative order triggers ongoing daily penalties.</li>
+            <li>Fines under § 57, with no fixed amount: relevant factors include the scale and nature of the breach, the number of products, services and people affected, intended gain and company size.</li>
+            <li>Erhvervsstyrelsen also supervises banking services and ATMs on behalf of Finanstilsynet.</li>
+            <li>The authority can order shortcomings fixed by a deadline and, failing that, order sales or provision to stop. Ignoring its decisions is itself punishable by fine.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            Danish enforcement tends toward the pragmatic — Forbrugerombudsmanden
-            frequently accepts remediation plans with specific dates in lieu of
-            immediate fine. A credible CI-scan record + published statement is
-            usually sufficient to de-escalate.
+            Erhvervsstyrelsen described its approach in June 2026 as pragmatic and
+            dialogue-based, focused on guidance and orders; deliberate or repeated
+            violations can lead to a police report and a fine. It supervises online
+            services proactively and reactively, using manual user tests and testing
+            tools.
           </p>
         </section>
 
         <section id="statement" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Tilgængelighedserklæring
+            Service accessibility information
           </h2>
           <p className="mt-3 text-slate-700">
-            Required elements of the Danish accessibility statement:
+            The Act does not require a separate accessibility statement. A service
+            provider must publish information on the service, including how it meets
+            the requirements, in writing and orally, in accessible formats, and keep
+            it up to date for as long as the service is offered.
           </p>
-          <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>Conformance status: <em>fuldt i overensstemmelse / delvis i overensstemmelse / ikke i overensstemmelse</em> with EN 301 549.</li>
-            <li>List of non-accessible content with justification (<em>uforholdsmæssig byrde</em>, exemption, pending remediation).</li>
-            <li>Named accessibility contact (email required; phone recommended).</li>
-            <li>Escalation procedure — Digitaliseringsstyrelsen / Forbrugerombudsmanden for Lov-om-tilgængelighedskrav matters, Ligebehandlingsnævnet for discrimination claims, sector regulator where relevant.</li>
-            <li>Assessment methodology (self-assessment, third-party audit, or combination) with date.</li>
-            <li>Preparation and last-review dates.</li>
-            <li>Statement itself must be accessible; published in Danish.</li>
-          </ol>
         </section>
 
         <section id="how" className="mt-10">
@@ -176,26 +154,20 @@ export default function DenmarkPage() {
             <li><strong>Baseline scan</strong> — axe-core 4.11 against the Danish-locale homepage and 10 critical flows.</li>
             <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs on serious-severity regressions.</li>
-            <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor. Danish auditors (Sensus, Inklude) are established references.</li>
-            <li><strong>Publish the tilgængelighedserklæring</strong> with Digitaliseringsstyrelsen / Forbrugerombudsmanden escalation in Danish.</li>
-            <li><strong>Retain evidence</strong> — per-PR axe-core scan history is the most defensible ongoing-diligence record.</li>
+            <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor. Sensus is a Danish accessibility consultancy.</li>
+            <li><strong>Publish the required service information</strong> and keep it current.</li>
+            <li><strong>Retain evidence</strong> — keep per-PR axe-core scan history alongside your accessibility assessment.</li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Install the GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Statement generator
-            </Link>
             <Link
               href="/guides/eaa-sweden"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -209,10 +181,10 @@ export default function DenmarkPage() {
           <p>
             <strong>Disclaimer:</strong> written for engineering teams. Not legal
             advice. For exposure specific to Lov om tilgængelighedskrav, consult a
-            Danish advokat. Penalty figures reflect statutory maxima.
+            Danish advokat.
           </p>
           <p className="mt-3">
-            Updated: 22 April 2026. Factual corrections:{" "}
+            Updated: 7 December 2026. Factual corrections:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>

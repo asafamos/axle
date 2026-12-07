@@ -42,7 +42,7 @@ const tools: Tool[] = [
   {
     name: "axle",
     url: "https://axlescan.com",
-    engine: "axe-core 4.11 (same as below)",
+    engine: "axe-core 4.11",
     ci: "GitHub Action + npm CLI + Netlify / Cloudflare / Vercel / WordPress / VSCode / Storybook · MCP server for Claude / Cursor / Cline",
     ai: "Claude Sonnet code-fix diffs in PR comments + axle-mcp explain_violation",
     reports: "Sticky PR comment + JSON + Markdown + public /r/<id> shareable URL + Claude-generated remediation patterns",
@@ -68,42 +68,42 @@ const tools: Tool[] = [
     ci: "Lighthouse CI Action; chromium-based",
     ai: "None",
     reports: "Lighthouse score, JSON output",
-    artifacts: "Performance + best practice + a11y blended score; not WCAG-mappable line-by-line",
+    artifacts: "Separate accessibility score; pass/fail audits listed individually",
     price: "Free / open source",
     bestFor: "Teams that already use Lighthouse for perf and want a11y as a side metric",
   },
   {
     name: "WAVE (WebAIM)",
     url: "https://wave.webaim.org",
-    engine: "Proprietary; widely used by plaintiff firms",
+    engine: "Proprietary (WebAIM)",
     ci: "Browser extension; WAVE API (paid) for programmatic",
     ai: "None",
     reports: "Visual annotated overlay on the page",
-    artifacts: "Manual screenshots; no native CI integration",
+    artifacts: "JSON/XML from the API; licensed stand-alone engine can run in CI",
     price: "Free browser tool · paid API for automation",
-    bestFor: "Manual single-page audits with visual feedback; lawyers cite it",
+    bestFor: "Manual single-page audits with visual feedback",
   },
   {
     name: "axe DevTools (Deque)",
     url: "https://www.deque.com/axe/devtools",
     engine: "axe-core (Deque is the maintainer)",
-    ai: "Intelligent Guided Tests, no fix-diff generation",
-    ci: "axe-core CLI (open source) + paid Pro / Watcher tiers",
-    reports: "JSON, browser DevTools panel, dashboard (Pro+)",
-    artifacts: "Audit history (Pro+); enterprise ARM compliance reports",
-    price: "axe-core CLI free; axe DevTools Pro $40/mo per dev; Watcher enterprise (call for quote)",
+    ai: "Intelligent Guided Tests; AI remediation guidance via Axe MCP Server (uses AI credits)",
+    ci: "axe-core CLI (open source); CI/CD integration in Enterprise",
+    reports: "JSON, browser DevTools panel, issue export (Pro)",
+    artifacts: "Export and share issues (Pro); multi-level reporting (Enterprise)",
+    price: "axe-core CLI free; axe DevTools Pro $60/mo per user; Enterprise by quote",
     bestFor: "Enterprise teams with budget for the full Deque stack and per-seat pricing",
   },
   {
     name: "accessiBe / UserWay / AudioEye",
     url: "https://axlescan.com/why-not-overlay",
-    engine: "Runtime overlay widget — not a scanner",
-    ci: "Doesn't apply",
+    engine: "Runtime overlay widget (the vendors also sell scanners)",
+    ci: "Not the widget itself; accessiBe and AudioEye sell separate CI testing SDKs",
     ai: "Auto-injected ARIA at runtime",
-    reports: "Vendor-published 'compliance score' (questioned by regulators)",
-    artifacts: "Vendor-issued statement; FTC fined accessiBe $1M for accuracy in Jan 2025",
-    price: "$5K-$20K/year typical",
-    bestFor: "Marketing demos. Not for actual compliance — see /why-not-overlay.",
+    reports: "Vendor dashboard and audit reports",
+    artifacts: "Vendor-issued statement; the FTC required accessiBe to pay $1M over deceptive claims (Jan 2025)",
+    price: "accessiBe from $490/yr; UserWay free widget, Pro from $490/yr; AudioEye not listed",
+    bestFor: "A visitor-facing toolbar; not a substitute for fixing source — see /why-not-overlay.",
   },
 ];
 
@@ -120,8 +120,7 @@ export default function ComparePage() {
         <p className="mt-4 max-w-3xl text-lg text-slate-700">
           Built by axle, but written for teams choosing tools. The page below is
           honest about what each tool is for — including where alternatives are
-          better. The big idea: most accessibility tools are built on the same
-          engine (<code>axe-core 4.11</code>); the real differentiation is{" "}
+          better. The big idea: many accessibility tools are built on the same engine (<code>axe-core</code>); the real differentiation is{" "}
           <strong>delivery surface</strong>, <strong>CI integration</strong>,{" "}
           <strong>AI-assisted remediation</strong>, and <strong>regulator-
           ready artifacts</strong>.
@@ -178,37 +177,37 @@ export default function ComparePage() {
           <Pick
             tool="Pa11y"
             scenario="You want full control, self-hosted, OSS-only, no SaaS, no AI"
-            note="Pa11y Dashboard is genuinely good for teams with the operations capacity to host it. No AI fix generation, no PR-comment integration out of the box (you'd build that yourself), but the engine is the same axe-core under the hood."
+            note="Pa11y Dashboard is genuinely good for teams with the operations capacity to host it. No AI fix generation, no PR-comment integration out of the box (you'd build that yourself), and its default engine is HTML_CodeSniffer, with axe-core available as a runner."
           />
 
           <Pick
             tool="Lighthouse CI"
             scenario="You already use Lighthouse for performance and a11y is one of several quality bars"
-            note="Lighthouse blends performance + a11y + best-practices into one score. Great for general quality regression but not WCAG-mappable line-by-line — it lumps issues. If you need to report 'we passed WCAG 4.1.2 specifically', Lighthouse won't tell you that."
+            note="Lighthouse reports a separate accessibility score and lists each audit. Great for general quality regression checks, but a score is not a WCAG conformance statement."
           />
 
           <Pick
             tool="WAVE (WebAIM)"
             scenario="Single-page manual audits with visual feedback; lawyer / auditor reference"
-            note="WAVE's annotated overlay is excellent for understanding violations visually. Plaintiff firms cite WAVE alongside axe-core. Use it for one-off audits, not CI — the WAVE API is paid + their CI story is rough."
+            note="WAVE's annotated overlay is excellent for understanding violations visually.  Use it for one-off audits, not CI — CI use needs the paid API or the licensed stand-alone engine."
           />
 
           <Pick
             tool="axe DevTools (Deque)"
             scenario="You're a Fortune 500 with a budget and want the canonical Deque stack"
-            note="Deque maintains axe-core. The Pro / Watcher tiers add intelligent guided tests, dashboards, Issue tracking. Per-seat pricing means it scales with engineer headcount, not site count. Best fit if you have deep pockets and lots of engineers."
+            note="Deque maintains axe-core. Paid tiers add intelligent guided tests and issue export; Enterprise adds CI/CD integration and multi-level reporting. Per-seat pricing means it scales with engineer headcount, not site count. Best fit if you have deep pockets and lots of engineers."
           />
 
           <Pick
             tool="accessiBe / UserWay / AudioEye"
             scenario="You want an overlay widget"
-            note="Don't rely on one as your fix. The FTC fined accessiBe $1M in January 2025 for deceptive compliance claims, and a script cannot supply information it does not have. See /why-not-overlay."
+            note="Don't rely on one as your fix. The FTC required accessiBe to pay $1M (January 2025) over deceptive compliance claims, and a script cannot supply information it does not have. See /why-not-overlay."
           />
 
           <Pick
             tool="axle"
             scenario="You want CI scans on every PR + AI fix diffs + reports you can archive and a Hebrew statement generator for under $300/mo"
-            note="The use case axle was designed for. Free for one repo, $49/mo for hosted AI fixes + multi-repo, $299/mo for unlimited repos + priority support. Same axe-core engine as Pa11y / Lighthouse / Deque axe DevTools, just packaged for the compliance workflow rather than as a developer-experience tool."
+            note="The use case axle was designed for. Free for one repo, $49/mo for hosted AI fixes + multi-repo, $299/mo for unlimited repos + priority support. Same axe-core engine as Lighthouse, Deque axe DevTools and Pa11y's axe runner, just packaged for the compliance workflow rather than as a developer-experience tool."
           />
         </section>
 
@@ -234,11 +233,9 @@ export default function ComparePage() {
               Can I use multiple tools together?
             </summary>
             <p className="mt-3 text-sm text-slate-700">
-              Yes — common stacks: Lighthouse CI for performance + a11y blended
-              score, axle for the deep WCAG view + statement / audit-trail. Or
+              Yes — common stacks: Lighthouse CI for performance + a11y scores, axle for the deep WCAG view + statement / audit-trail. Or
               Pa11y self-hosted for the dashboard + axle Action for the AI fix
-              suggestions on PR. The engines are compatible because they&apos;re
-              the same engine under the hood.
+              suggestions on PR. Set Pa11y to its axe runner if you want comparable rules.
             </p>
           </details>
 
@@ -262,9 +259,7 @@ export default function ComparePage() {
             </summary>
             <p className="mt-3 text-sm text-slate-700">
               Because it&apos;s not in the same category. Overlay widgets are a
-              different product class — they don&apos;t produce CI reports,
-              don&apos;t scan source HTML, and the FTC just fined the largest
-              vendor $1M for deceptive marketing in January 2025. The honest
+              different product class — they don&apos;t change your source HTML or gate your builds, and the FTC required accessiBe to pay $1M over deceptive claims in January 2025. The honest
               comparison is &ldquo;accessibility scanner + CI&rdquo; vs
               &ldquo;runtime overlay widget&rdquo;, not &ldquo;axle vs
               accessiBe&rdquo;. See{" "}

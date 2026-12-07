@@ -25,7 +25,7 @@ Free WordPress accessibility checker: scan for WCAG 2.1/2.2 AA & ADA issues with
 
 **Why not an accessibility overlay?**
 
-Overlay widgets (the &ldquo;robot button&rdquo; you've seen on other sites) inject runtime JavaScript over broken HTML. They do not fix anything; the FTC fined the largest vendor $1M in January 2025. Real compliance means fixing the source HTML / CSS. This plugin shows you what to fix — it does not hide problems and it does not ship any JavaScript to your visitors.
+Overlay widgets (the &ldquo;robot button&rdquo; you've seen on other sites) inject runtime JavaScript over broken HTML. They do not fix anything; the FTC required the vendor accessiBe to pay $1M over deceptive claims (January 2025). Real compliance means fixing the source HTML / CSS. This plugin shows you what to fix — it does not hide problems and it does not ship any JavaScript to your visitors.
 
 **Built for new accessibility regulations**
 

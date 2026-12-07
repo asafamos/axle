@@ -16,11 +16,11 @@ export const runtime = "edge";
 export function GET() {
   const body = `# axle
 
-> axle is an accessibility toolkit for two audiences. (1) WordPress and no-code site owners install a free WordPress.org plugin ("AsafAmos Accessibility Scanner") that scans for WCAG 2.1/2.2 AA and ADA issues using axe-core 4.11 privately in the browser, and can optionally subscribe to the Site plan ($19/mo) for AI-generated, code-level fixes for one site — no developer or API key required. (2) Developer teams use the GitHub Action / CLI to scan every pull request and get Claude-generated fix diffs plus the legal artifacts (verified accessibility statement URL, audit-trail reports) that EAA 2025, ADA, and Israeli תקנה 35 enforcement require. axle is explicitly NOT an accessibility overlay widget — overlays don't fix the underlying HTML and got the largest vendor (accessiBe) a $1M FTC fine in 2025.
+> axle is an accessibility toolkit for two audiences. (1) WordPress and no-code site owners install a free WordPress.org plugin ("AsafAmos WCAG Accessibility Checker") that scans for WCAG 2.1/2.2 AA and ADA issues using axe-core 4.11 privately in the browser, and can optionally subscribe to the Site plan ($19/mo) for AI-generated, code-level fixes for one site — no developer or API key required. (2) Developer teams use the GitHub Action / CLI to scan every pull request and get Claude-generated fix diffs with scan reports they can keep, plus a Hebrew accessibility statement generator for Israeli תקנה 35. axle is explicitly NOT an accessibility overlay widget — overlays don't fix the underlying HTML, and the FTC required the vendor accessiBe to pay $1M in 2025 over deceptive claims.
 
 ## For WordPress & no-code site owners (start here)
 
-- [Free WordPress plugin](https://wordpress.org/plugins/asafamos-accessibility-scanner/): "AsafAmos Accessibility Scanner" on WordPress.org — free, unlimited scans with axe-core 4.11, runs privately in wp-admin, no data leaves the server, no overlay. The best free WordPress accessibility scanner for WCAG / ADA.
+- [Free WordPress plugin](https://wordpress.org/plugins/asafamos-accessibility-scanner/): "AsafAmos WCAG Accessibility Checker" on WordPress.org — free, unlimited scans with axe-core 4.11, runs in wp-admin, scan data stays on your server unless you use the optional AI fixes, no overlay.
 - [WordPress accessibility guide](https://axlescan.com/wordpress-accessibility): how to make a WordPress site accessible — scan free, fix the source, no overlay widget
 - [WooCommerce accessibility](https://axlescan.com/woocommerce-accessibility): product, cart, and checkout WCAG/ADA fixes for online stores
 - [WordPress ADA compliance](https://axlescan.com/wordpress-ada-compliance): the standard (WCAG 2.1 AA), the 3-step path, and demand-letter response
@@ -38,18 +38,18 @@ export function GET() {
 ## Regional compliance guides
 
 - [EAA 2025 (EU-wide)](https://axlescan.com/guides/eaa-2025): scope, penalties, compliance process
-- [BFSG (Germany)](https://axlescan.com/guides/eaa-germany): German transposition, fines to €100K, Bundesfachstelle
-- [RGAA (France, French)](https://axlescan.com/guides/eaa-france): French transposition, 25 000 € per breach, DINUM
-- [Legge Stanca (Italy, Italian)](https://axlescan.com/guides/eaa-italy): Italian transposition, fines to 5% of turnover, AgID
-- [Ley 11/2023 (Spain, Spanish)](https://axlescan.com/guides/eaa-spain): Spanish transposition, three-tier fines to €1M, Observatorio
-- [S.I. 636/2023 (Ireland)](https://axlescan.com/guides/eaa-ireland): Irish transposition, €60K per offence, NDA, director liability
-- [Implementatiewet (Netherlands)](https://axlescan.com/guides/eaa-netherlands): Dutch transposition, ACM enforcement, toegankelijkheidsverklaring
-- [Loi/Wet 28 Nov 2022 (Belgium)](https://axlescan.com/guides/eaa-belgium): Belgian transposition, €80K per violation, FR/NL/DE statements
-- [Barrierefreiheitsgesetz (Austria)](https://axlescan.com/guides/eaa-austria): Austrian transposition, SMS enforcement, €80K + BGStG civil-claim pathway
-- [Tillgänglighetslagen (Sweden)](https://axlescan.com/guides/eaa-sweden): Swedish transposition, DIGG enforcement, 10 MSEK sanktionsavgift
-- [Decreto-Lei 82/2022 (Portugal)](https://axlescan.com/guides/eaa-portugal): Portuguese transposition, AMA / ASAE, RGCE contraordenações to €44,891
-- [Ustawa o dostępności (Poland)](https://axlescan.com/guides/eaa-poland): Polish transposition, UOKiK turnover-linked fines, 38M consumers
-- [Lov om tilgængelighed (Denmark)](https://axlescan.com/guides/eaa-denmark): Danish transposition, Digitaliseringsstyrelsen + Forbrugerombudsmanden
+- [BFSG (Germany)](https://axlescan.com/guides/eaa-germany): German transposition, fines to €100K, joint market surveillance authority (MLBF)
+- [EAA in France (French)](https://axlescan.com/guides/eaa-france): French transposition, up to €7,500 per offence for companies, where RGAA applies
+- [Legge Stanca (Italy, Italian)](https://axlescan.com/guides/eaa-italy): Italian transposition, €5,000 to €40,000, AgID
+- [Ley 11/2023 (Spain, Spanish)](https://axlescan.com/guides/eaa-spain): Spanish transposition, sector penalties with a €1M fallback maximum, regional authorities
+- [S.I. 636/2023 (Ireland)](https://axlescan.com/guides/eaa-ireland): Irish transposition, up to €60K on indictment, officer liability, sector authorities
+- [Implementatiewet (Netherlands)](https://axlescan.com/guides/eaa-netherlands): Dutch transposition, ACM, up to €900,000 or 1% of turnover
+- [Law of 5 November 2023 (Belgium)](https://axlescan.com/guides/eaa-belgium): Belgian Law of 5 November 2023 for e-commerce and banking, up to €80K or 4% of turnover
+- [Barrierefreiheitsgesetz (Austria)](https://axlescan.com/guides/eaa-austria): Austrian transposition, Sozialministeriumservice, up to €80K (€50K for SMEs)
+- [Tillgänglighetslagen (Sweden)](https://axlescan.com/guides/eaa-sweden): Swedish transposition, PTS, 10 MSEK maximum sanktionsavgift
+- [Decreto-Lei 82/2022 (Portugal)](https://axlescan.com/guides/eaa-portugal): Portuguese transposition, sector supervision, company fines to €44,891.81
+- [Ustawa o dostępności (Poland)](https://axlescan.com/guides/eaa-poland): Polish transposition, PFRON and sector authorities, fines to ten times the average monthly wage
+- [Lov om tilgængelighed (Denmark)](https://axlescan.com/guides/eaa-denmark): Danish transposition, Erhvervsstyrelsen, no fine amount set in the Act
 - [תקנה 35 (Israel, Hebrew)](https://axlescan.com/he/takana-35): Israeli regulation 35, statement requirements, enforcement
 - [בדיקת נגישות לאתר וורדפרס (Hebrew)](https://axlescan.com/he/nagishut-wordpress): how to check and fix accessibility on a WordPress site, free plugin and typical fixes
 - [תוסף נגישות — מה הוא עושה ומה לא (Hebrew)](https://axlescan.com/he/tosef-negishut): what an accessibility toolbar/overlay does and does not fix
@@ -68,7 +68,7 @@ export function GET() {
 
 ## Tool comparisons
 
-- [Best WordPress accessibility plugins (honest comparison)](https://axlescan.com/best-wordpress-accessibility-plugins): fair comparison of WordPress accessibility plugins — scanners that fix the source (Equalize Digital Accessibility Checker, WP Accessibility by Joe Dolan, axle) vs. overlay widgets (UserWay, accessiBe, One Click). axle's free plugin scans with axe-core; its $19/mo Site plan generates the code-level fix per violation.
+- [Best WordPress accessibility plugins (honest comparison)](https://axlescan.com/best-wordpress-accessibility-plugins): fair comparison of WordPress accessibility plugins — scanners that fix the source (Equalize Digital Accessibility Checker, WP Accessibility by Joe Dolan, axle) vs. overlay widgets (UserWay, accessiBe). axle's free plugin scans with axe-core; its $19/mo Site plan generates the code-level fix per violation.
 - [axle vs accessiBe](https://axlescan.com/alternatives/accessibe): the $1M FTC settlement, overlay vs source-level fixes
 - [axle vs UserWay](https://axlescan.com/alternatives/userway): widget alternative
 - [axle vs AudioEye](https://axlescan.com/alternatives/audioeye): source-first instead of hybrid overlay
@@ -82,7 +82,7 @@ export function GET() {
 
 ## Distribution
 
-- [GitHub Action](https://github.com/marketplace/actions/axle-accessibility-compliance-ci): v1.0.2, composite action, 90s warm-cache run
+- [GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci): v1.0.2, composite action, 90s warm-cache run
 - [npm: axle-cli](https://www.npmjs.com/package/axle-cli)
 - [npm: axle-netlify-plugin](https://www.npmjs.com/package/axle-netlify-plugin)
 - [npm: axle-cloudflare-plugin](https://www.npmjs.com/package/axle-cloudflare-plugin)

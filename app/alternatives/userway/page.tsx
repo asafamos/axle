@@ -37,8 +37,7 @@ export default function UserWayAlternativePage() {
             UserWay sells an accessibility overlay: a JavaScript widget that tries to
             retrofit accessibility over broken HTML at runtime. The same category of
             product cost accessiBe a <strong>$1 million FTC settlement</strong> in
-            January 2025 for deceptive compliance claims. Plaintiff&apos;s lawyers now
-            cite overlay presence as <em>evidence of bad faith</em>, not as mitigation.
+            January 2025 for deceptive compliance claims. UsableNet reports that many 2024 lawsuits against sites with a widget <em>cited its features as barriers</em>.
           </p>
           <p className="mt-4 max-w-2xl text-slate-700">
             axle takes the opposite approach: scan in CI, propose source-code fix diffs
@@ -52,7 +51,7 @@ export default function UserWayAlternativePage() {
               Start free
             </Link>
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               className="rounded-md border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
               Install the GitHub Action
@@ -94,7 +93,7 @@ export default function UserWayAlternativePage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium">Source-level fix suggestions</td>
-                  <td className="px-4 py-3 text-red-700">No</td>
+                  <td className="px-4 py-3 text-slate-700">Its monitoring flags violations and explains the code fixes</td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     Yes — Claude-generated diffs, reviewed before merge
                   </td>
@@ -119,7 +118,7 @@ export default function UserWayAlternativePage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium">Cost</td>
-                  <td className="px-4 py-3 text-slate-700">$490/yr starting (public pricing)</td>
+                  <td className="px-4 py-3 text-slate-700">Free widget; Pro from $490/yr (up to 100k page views/month)</td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     $0 free tier · $49/mo Team
                   </td>
@@ -145,8 +144,7 @@ export default function UserWayAlternativePage() {
           </p>
           <ul className="mt-4 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              The <strong>FTC settlement with accessiBe</strong> ($1M, January 2025) over
-              deceptive &quot;AI-powered WCAG compliance&quot; claims.
+              The <strong>FTC settlement with accessiBe</strong> ($1M, January 2025) over deceptive claims that its AI tool could make any website WCAG compliant.
             </li>
             <li>
               A <strong>2024 study</strong> of blind and low-vision web users
@@ -154,8 +152,7 @@ export default function UserWayAlternativePage() {
               sometimes clashed with users&apos; screen readers.
             </li>
             <li>
-              <strong>EAA 2025</strong> (enforceable since 28 June 2025) points to EN
-              301 549. A widget does not by itself make a site meet it.
+              <strong>EAA 2025</strong> (applying since 28 June 2025) sets its own accessibility requirements. A widget does not by itself make a site meet them.
             </li>
           </ul>
         </div>
@@ -169,7 +166,7 @@ export default function UserWayAlternativePage() {
           <p className="mt-4 text-slate-700">
             Unlimited scans on 1 repo, GitHub Action, Hebrew statement generator, and AI
             fixes with your own Anthropic key — all free. Paid plans unlock hosted AI fixes
-            and the verified statement URL.
+            and the published statement URL.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link

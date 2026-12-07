@@ -388,7 +388,7 @@ function Hero({
             <ScanCounter />
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
               <a
-                href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+                href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
                 className="rounded-md border border-slate-300 bg-white px-3 py-2 font-medium text-slate-800 hover:bg-slate-100"
               >
                 ▸ Install GitHub Action
@@ -458,7 +458,7 @@ function PressureSection() {
       flag: "🇪🇺",
       law: "European Accessibility Act",
       date: "In force June 2025",
-      text: "Online services selling to EU consumers must meet EN 301 549 (WCAG 2.1 AA). Penalties are set by each member state.",
+      text: "E-commerce and certain other services for EU consumers must meet accessibility requirements; WCAG 2.1 AA is the usual reference. Penalties are set by each member state.",
     },
     {
       flag: "🇺🇸",
@@ -873,7 +873,7 @@ function FAQ() {
   const items = [
     {
       q: "Is this just another accessibility overlay?",
-      a: "No — and we're aggressive about it. Overlay widgets got accessiBe a $1M FTC fine in January 2025. axle never injects runtime JavaScript into your page. We scan, we suggest source-code diffs, you merge.",
+      a: "No — and we're aggressive about it. The FTC required the overlay vendor accessiBe to pay $1M over deceptive claims (January 2025). axle never injects runtime JavaScript into your page. We scan, we suggest source-code diffs, you merge.",
     },
     {
       q: "Does it replace a human accessibility audit?",

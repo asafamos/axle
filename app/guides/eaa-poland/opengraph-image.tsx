@@ -10,7 +10,7 @@ export default function OG() {
     badge: "EAA · Polska",
     title: "Ustawa o dostępności — dla developerów.",
     subtitle:
-      "UOKiK, kary do 10% obrotu, deklaracja dostępności, CI pipeline.",
+      "PFRON i organy nadzoru rynku, informacje o dostępności usługi, CI pipeline.",
     footer: "axlescan.com  ·  EN 301 549 · WCAG 2.1 AA  ·  28 czerwca 2025",
   });
 }

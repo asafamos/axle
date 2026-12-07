@@ -7,10 +7,10 @@ export const contentType = "image/png";
 
 export default function OG() {
   return renderGuideOg({
-    badge: "France · RGAA 4.1",
-    title: "RGAA + EAA pour développeurs.",
+    badge: "France · EAA",
+    title: "L'EAA pour les développeurs.",
     subtitle:
-      "Loi 11-2023 · Sanctions 25 000 € · Référentiel Général d'Amélioration de l'Accessibilité 4.1.2",
-    footer: "axlescan.com  ·  WCAG 2.1 AA  ·  DINUM  ·  Défenseur des droits",
+      "Loi n° 2023-171 · amendes jusqu'à 7 500 € par contravention pour une entreprise",
+    footer: "axlescan.com · WCAG 2.1 AA · EN 301 549",
   });
 }

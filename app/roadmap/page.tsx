@@ -47,7 +47,7 @@ const SHIPPED: Item[] = [
     body: "Build-time integration plugins on npm. Each fails the deploy when violations cross the threshold. Low download counts so far — surface, not yet adopted.",
   },
   {
-    title: "WordPress plugin (AsafAmos Accessibility Scanner)",
+    title: "WordPress plugin (AsafAmos WCAG Accessibility Checker)",
     body: "axe-core runs entirely in the WP admin browser via a hidden iframe. Free version on the WordPress.org directory (under review at time of writing).",
   },
   {
@@ -79,7 +79,7 @@ const IN_DEVELOPMENT: Item[] = [
   },
   {
     title: "EU multilingual statement pack",
-    body: "Hebrew statement ships. The /pricing $299 Business tier promises German / French / Italian / Spanish / Dutch / Portuguese / Swedish / Polish. The infrastructure is in place; per-country translations + legal review for each are in progress. Don't promise day-one delivery on this tier yet.",
+    body: "The Hebrew generator ships today. Statement templates in other languages (German, French, Italian, Spanish and more) are not built yet.",
   },
   {
     title: "Cal.com / Calendly demo booking",

@@ -7,6 +7,9 @@ canonical_url: https://axle-iota.vercel.app/guides/eaa-2025
 cover_image:
 ---
 
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
+
 > **Posting instructions for asaf**: paste this whole file (without this blockquote) into dev.to. Best post day for EU audience: Tuesday/Wednesday morning Central European time. The hottest tag here is `eu` — that gets surfaced to European devs.
 
 ---

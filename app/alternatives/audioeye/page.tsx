@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "axle vs AudioEye — source-first accessibility CI",
     description:
-      "Same WCAG coverage, without the runtime overlay script and without enterprise pricing.",
+      "Source-level fix suggestions without a runtime script on your page.",
     type: "article",
   },
 };
@@ -35,10 +35,8 @@ export default function AudioEyeAlternativePage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-700">
             AudioEye markets itself as a hybrid: automated remediation plus managed
-            services. The automated layer is still a runtime overlay — the same category
-            of tooling the FTC hit accessiBe over in January 2025. The managed-services
-            layer is useful but priced for enterprise. axle is a simpler engineering
-            choice: scan in CI, fix in source, publish a verified statement URL for your
+            services. The automated layer is a script that applies fixes at runtime, and expert audits and custom fixes come in the higher plans. axle is a simpler engineering
+            choice: scan in CI, fix in source, publish a published statement URL for your
             lawyer.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -49,7 +47,7 @@ export default function AudioEyeAlternativePage() {
               Start free
             </Link>
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               className="rounded-md border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
               Install the GitHub Action
@@ -85,14 +83,14 @@ export default function AudioEyeAlternativePage() {
                 <tr>
                   <td className="px-4 py-3 font-medium">Runtime script on your page</td>
                   <td className="px-4 py-3 text-red-700">
-                    Yes — the AudioEye JavaScript is what powers the overlay layer
+                    Yes on Automated and Managed (fixes run through it); Self-Managed is fix-at-source
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">No</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium">Who fixes the source code</td>
                   <td className="px-4 py-3 text-slate-700">
-                    Paid managed-services team (slow loop, billed hourly)
+                    Managed: AudioEye writes custom fixes, delivered via its script. Self-Managed: your developers, with AudioEye guidance
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     Your devs, with Claude-generated diffs landing directly in PR comments
@@ -104,13 +102,13 @@ export default function AudioEyeAlternativePage() {
                     Reports included at higher tiers
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
-                    Scan reports + published verified statement URL (/s/&lt;id&gt;) on Team
+                    Scan reports + published statement URL (/s/&lt;id&gt;, Hebrew) on paid plans
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium">Pricing</td>
                   <td className="px-4 py-3 text-slate-700">
-                    Undisclosed; commonly $1,500+/yr per site at SMB tier
+                    No prices on its pricing page (checked December 2026)
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     Free tier · $49/mo Team · $299/mo Business
@@ -119,7 +117,7 @@ export default function AudioEyeAlternativePage() {
                 <tr>
                   <td className="px-4 py-3 font-medium">CI pipeline integration</td>
                   <td className="px-4 py-3 text-slate-700">
-                    Not the primary delivery model
+                    Testing SDK that runs in CI/CD, plus an MCP server (Self-Managed plan)
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     GitHub Action, npm CLI, Netlify / Cloudflare / Vercel plugins, WP plugin
@@ -137,12 +135,7 @@ export default function AudioEyeAlternativePage() {
             If you&apos;re switching because of the overlay concern
           </h2>
           <p className="mt-4 text-slate-700">
-            The cleanest migration path is to leave AudioEye&apos;s managed remediation
-            intact for the specific tickets you have open with them, add axle to your
-            CI to <em>prevent regressions</em> from the moment you switch, and
-            gradually pull the overlay script out of your site once the pipeline has
-            been green for 30 days. That way you never have a period with neither
-            coverage.
+            AudioEye&apos;s automated and custom fixes are delivered through its script, so expect them to stop when you remove it. Before removing it, add axle to your CI, make the equivalent fixes in your own source code, and verify them with the script turned off.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

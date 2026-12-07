@@ -44,7 +44,7 @@ export default function ADADemandLetterPage() {
         </p>
 
         <div className="mt-6 rounded-lg border-l-4 border-rose-500 bg-rose-50 p-4 text-sm text-rose-900">
-          <strong>This is not legal advice.</strong> Consult an ADA-admitted attorney in
+          <strong>This is not legal advice.</strong> Consult an attorney experienced in ADA Title III in
           your jurisdiction immediately. What follows is the engineering-side
           playbook your attorney will ask you to execute in parallel.
         </div>
@@ -71,13 +71,12 @@ export default function ADADemandLetterPage() {
             <li>
               <strong>Do not install an accessibility overlay widget in a panic.</strong>{" "}
               A widget does not fix the underlying problems a letter lists, and the
-              FTC fined accessiBe $1M in January 2025 for deceptive claims about what
+              FTC required accessiBe to pay $1M (January 2025) for deceptive claims about what
               its tool could do.
             </li>
             <li>
               <strong>Do not reply directly to the plaintiff&apos;s attorney</strong>{" "}
-              without counsel. Anything you say can become part of the proof of
-              willful non-compliance.
+              without counsel.
             </li>
             <li>
               <strong>Do not modify the accessed pages before documenting them.</strong>{" "}
@@ -89,8 +88,7 @@ export default function ADADemandLetterPage() {
               is a feature, not a fraud.
             </li>
             <li>
-              <strong>Do not ignore the timeline.</strong> Most letters specify a
-              7-14 day response window. Silence triggers filing.
+              <strong>Do not ignore the timeline.</strong> Check the response date stated in the letter and send it to counsel the same day.
             </li>
           </ul>
         </section>
@@ -133,9 +131,7 @@ export default function ADADemandLetterPage() {
             Hour 4 — scan and inventory
           </h2>
           <p className="mt-3 text-slate-700">
-            You need to understand what the plaintiff is actually seeing. Plaintiff&apos;s
-            firms typically run one of two tools: axe-core (open source, same engine
-            axle uses) or WAVE (WebAIM). Reproduce their scan locally.
+            You need to understand what the plaintiff is actually seeing. Reproduce the findings with a scanner such as axe-core (open source, same engine axle uses) or WAVE (WebAIM).
           </p>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li>
@@ -152,10 +148,8 @@ export default function ADADemandLetterPage() {
               Anchor every claim in the letter to a specific rule in your scan.
             </li>
             <li>
-              <strong>Compare against the letter&apos;s allegations.</strong> Letters
-              usually cite 5-20 specific violations. Check: are they real? Are they
-              still present? Were some misidentified? Plaintiff&apos;s firms sometimes
-              include false positives or issues that were already fixed.
+              <strong>Compare against the letter&apos;s allegations.</strong> For each violation cited, check: are they real? Are they
+              still present? Were some misidentified?
             </li>
             <li>
               <strong>Add to the inventory any violations the letter missed.</strong>{" "}
@@ -184,15 +178,11 @@ export default function ADADemandLetterPage() {
               comparable matters in the last 24 months.
             </li>
             <li>
-              <strong>Jurisdiction match.</strong> Most website-accessibility filings
-              concentrate in the Southern District of New York (SDNY), the Eastern
-              District of New York (EDNY), Florida (SD FL), and California (CD CA).
+              <strong>Jurisdiction match.</strong> In 2025, New York and Florida drove most ADA digital accessibility lawsuits (UsableNet); California cases are mostly filed in state court.
               Counsel admitted in the plaintiff&apos;s filing venue is essential.
             </li>
             <li>
-              <strong>Willingness to negotiate vs. litigate.</strong> In most cases,
-              settlement is cheaper than discovery. A counsel who defaults to
-              scorched-earth will add six figures to your bill for minimal benefit.
+              <strong>Willingness to negotiate vs. litigate.</strong> Ask how they weigh settling against litigating, and what each is likely to cost in your case.
             </li>
           </ul>
           <p className="mt-3 text-slate-700">
@@ -214,14 +204,11 @@ export default function ADADemandLetterPage() {
             <li><strong>Cited violations</strong> — remediate within 30 days.</li>
             <li><strong>Critical/serious axe-core severities not cited</strong> — remediate within 60 days.</li>
             <li><strong>Moderate/minor severities</strong> — remediate within 90-120 days.</li>
-            <li><strong>Human audit</strong> — scheduled with a certified auditor (IAAP CPACC or similar) within 60 days. Covers the ~43% of WCAG issues automated tools can&apos;t detect.</li>
+            <li><strong>Human audit</strong> — scheduled with a certified auditor (for example IAAP WAS or CPWA certified) within 60 days. Covers what automation misses (Deque found automated testing covered 57% of issues by volume).</li>
             <li><strong>CI gate</strong> — pre-merge accessibility check deployed within 14 days to prevent regressions.</li>
           </ol>
           <p className="mt-3 text-slate-700">
-            The dated plan is often what settles the matter. Plaintiff&apos;s firms
-            want either money or observable compliance; a credible dated plan
-            delivers the latter. The CI gate is the part they rarely see from
-            defendants and it&apos;s the clearest signal this won&apos;t recur.
+            A dated plan gives counsel something concrete to put in the response, and the CI gate shows how you intend to prevent regressions.
           </p>
         </section>
 
@@ -238,7 +225,7 @@ export default function ADADemandLetterPage() {
               regressions. Install the{" "}
               <a
                 className="underline"
-                href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+                href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
                 target="_blank"
                 rel="noopener"
               >
@@ -258,37 +245,26 @@ export default function ADADemandLetterPage() {
             </li>
           </ol>
           <p className="mt-3 text-slate-700">
-            Both are cited in virtually every settlement as required deliverables. Get
-            ahead of the requirement by having them live before the response letter
-            goes out.
+            Have both live before the response letter goes out.
           </p>
         </section>
 
         <section id="landscape" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">The lawsuit landscape</h2>
           <p className="mt-3 text-slate-700">
-            Context to calibrate severity: approximately 4,000 ADA website-accessibility
-            lawsuits were filed in US federal courts in 2024, with an estimated further
-            8,000+ demand letters that settled privately. Most filings concentrate in
-            four venues:
+            Context to calibrate severity: UsableNet counted more than 5,000 ADA digital accessibility lawsuits in 2025: 3,195 in federal court and 1,919 in New York and California state courts. Where they concentrate:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li><strong>SDNY / EDNY (New York)</strong> — highest filing volume, plaintiff-friendly precedent.</li>
-            <li><strong>CD CA (Los Angeles, Unruh Act crossover)</strong> — California&apos;s Unruh Civil Rights Act statutory damages ($4,000 per violation) layer on top of ADA.</li>
-            <li><strong>SD FL (Florida)</strong> — growing volume, mixed precedent.</li>
+            <li><strong>SDNY / EDNY (New York)</strong> — highest filing volume; New York courts have accepted claims against online-only businesses.</li>
+            <li><strong>California (mostly state court, e.g. Los Angeles Superior Court)</strong> — the Unruh Civil Rights Act adds statutory damages of not less than $4,000 per offense (Civ. Code §52(a)).</li>
+            <li><strong>SD FL (Florida)</strong> — volume rose again in 2025 (UsableNet).</li>
             <li><strong>Federal courts in Illinois and Pennsylvania</strong> — emerging.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            The most-targeted industries: e-commerce (~70% of filings), hospitality,
-            restaurant chains, professional services with consumer-facing booking,
-            and higher education. Sites on Shopify, WooCommerce, Magento, and
-            Salesforce Commerce Cloud disproportionately appear; the underlying theme
-            inventory usually does.
+            The most-targeted industries: e-commerce (~70% of filings), food service (21%) and healthcare (2%), per UsableNet&apos;s 2025 report. By platform, EcomBack&apos;s 2025 report puts Shopify at 33% of suits, WordPress at 20%, Salesforce at 4% and Magento at 4%.
           </p>
           <p className="mt-3 text-slate-700">
-            Typical settlements in the $8,000-$40,000 range for a first-time defendant
-            who remediates promptly. Contested cases can reach six figures in
-            attorney fees alone.
+            Ask your counsel what comparable matters have cost.
           </p>
         </section>
 
@@ -298,20 +274,16 @@ export default function ADADemandLetterPage() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Installing an overlay after the letter arrives.</strong> As
-              above — signals bad faith and is specifically targeted by sophisticated
-              plaintiff&apos;s firms.
+              <strong>Installing an overlay after the letter arrives.</strong> It does not remove the cited barriers: EcomBack counted 983 suits (24.9%) in 2025 against sites that had a widget.
             </li>
             <li>
               <strong>Replying &ldquo;we&apos;re working on it&rdquo; without dates.</strong>{" "}
-              Undated commitments are treated as evasion. Always pair commitments with
+               Always pair commitments with
               specific remediation dates backed by an engineering plan.
             </li>
             <li>
               <strong>Partial fixes without CI</strong>. Fixing the cited pages and
-              leaving the rest of the site untouched produces the next demand letter
-              within the year, from the same or different plaintiff. The CI gate is
-              what prevents letter #2.
+              leaving the rest of the site untouched leaves you exposed: UsableNet found 45% of 2025 federal cases targeted companies that had been sued before. A CI gate helps stop regressions.
             </li>
             <li>
               <strong>Assuming a manual audit PDF is enough.</strong> A human audit
@@ -320,9 +292,7 @@ export default function ADADemandLetterPage() {
             </li>
             <li>
               <strong>Not publishing a statement.</strong> A published statement with
-              named contact and escalation path is among the most-cited required
-              deliverables in consent decrees and settlement agreements. Publish it
-              proactively.
+              named contact and escalation path gives users a way to report barriers. Publish it proactively.
             </li>
           </ul>
         </section>
@@ -334,13 +304,13 @@ export default function ADADemandLetterPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>Scans the cited pages and returns a rule-by-rule inventory matched to the letter&apos;s allegations.</li>
             <li>Proposes Claude-generated source-code fixes as PR suggestions — your team reviews and merges.</li>
-            <li>Installs as a GitHub Action that gates every future PR against regressions (the CI evidence counsel will cite).</li>
+            <li>Installs as a GitHub Action that gates every future PR against regressions (a dated record you can give counsel).</li>
             <li>Generates a Hebrew accessibility statement (Israeli regulation 35) with a named contact and escalation path; an English one is not built yet.</li>
             <li>Publishes your statement at a permanent public URL (paid plans) that you can reference in a settlement. It is an ordinary web page, not a signed or third-party-timestamped record.</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
@@ -366,7 +336,7 @@ export default function ADADemandLetterPage() {
           <p>
             <strong>Disclaimer:</strong> this is an engineering-side playbook. It is
             not legal advice. ADA exposure varies by jurisdiction, letter content,
-            and the specific facts of your site. Consult an ADA-admitted attorney
+            and the specific facts of your site. Consult an attorney experienced in ADA Title III
             immediately upon receiving a demand letter.
           </p>
           <p className="mt-3">

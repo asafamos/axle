@@ -39,10 +39,10 @@ export default function GermanyPage() {
           Germany transposed the European Accessibility Act through the{" "}
           <strong>Barrierefreiheitsstärkungsgesetz</strong> (BFSG — literally
           &quot;accessibility strengthening act&quot;). It became enforceable on{" "}
-          <strong>28 June 2025</strong> and has some of the most muscular penalties
-          in the EU — up to €100,000 per violation, with power for regulators to
-          order a service offline. If your product reaches German consumers, this
-          applies to you even if your company is based elsewhere.
+          <strong>28 June 2025</strong>. Fines reach up to €100,000, and the authority
+          can order a non-compliant service to stop. If you offer a covered product or
+          service to consumers in Germany, it applies even if your company is based
+          elsewhere (microenterprises providing services are exempt).
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -52,10 +52,10 @@ export default function GermanyPage() {
           <ol className="mt-2 list-decimal space-y-1 ps-6 text-slate-700">
             <li><a className="hover:underline" href="#what">What the BFSG is</a></li>
             <li><a className="hover:underline" href="#who">Who it applies to</a></li>
-            <li><a className="hover:underline" href="#technical">What it requires technically (BITV 2.0 / EN 301 549)</a></li>
+            <li><a className="hover:underline" href="#technical">What it requires technically (BFSGV / EN 301 549)</a></li>
             <li><a className="hover:underline" href="#penalties">Penalties and enforcement</a></li>
             <li><a className="hover:underline" href="#monitoring">Monitoring body and reporting</a></li>
-            <li><a className="hover:underline" href="#statement">German accessibility statement — what's required</a></li>
+            <li><a className="hover:underline" href="#statement">German accessibility statement — what&apos;s required</a></li>
             <li><a className="hover:underline" href="#how">How to comply — CI-first approach</a></li>
           </ol>
         </nav>
@@ -63,17 +63,17 @@ export default function GermanyPage() {
         <section id="what" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">What the BFSG is</h2>
           <p className="mt-3 text-slate-700">
-            The Barrierefreiheitsstärkungsgesetz was passed on 16 July 2021 and entered
+            The Barrierefreiheitsstärkungsgesetz is dated 16 July 2021 and entered
             into force on 28 June 2025. It is the German implementation of Directive
-            (EU) 2019/882 (the European Accessibility Act). The law references{" "}
-            <strong>BITV 2.0</strong> (Barrierefreie-Informationstechnik-Verordnung)
-            and, through it, <strong>EN 301 549</strong> — which incorporates WCAG 2.1
-            Level AA as the baseline for web content.
+            (EU) 2019/882 (the European Accessibility Act). The detailed requirements are in the
+            implementing ordinance, the <strong>BFSGV</strong>. It names neither BITV 2.0
+            nor a web standard; <strong>EN 301 549</strong> v3.2.1, which includes WCAG
+            2.1 Level AA, is a practical standard to test against.
           </p>
           <p className="mt-3 text-slate-700">
-            Unlike the public-sector-only BITV 2.0 that preceded it, the BFSG extends
-            the same obligations to <strong>private-sector operators</strong> that sell
-            to consumers. That is the major shift.
+            BITV 2.0 covers public-sector IT. The BFSG places its own obligations on{" "}
+            <strong>private-sector operators</strong> that serve consumers. That is the
+            major shift.
           </p>
         </section>
 
@@ -92,14 +92,14 @@ export default function GermanyPage() {
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>Microenterprise exemption (§3 BFSG):</strong> companies with fewer
-            than 10 employees and annual turnover / balance sheet total below €2 million
+            than 10 employees and annual turnover / balance sheet total of at most €2 million
             that provide services are exempt from service obligations. <em>Product</em>{" "}
             manufacturers do not get this exemption.
           </p>
           <p className="mt-3 text-slate-700">
             <strong>Non-German companies are in scope</strong> if they make services
-            available to consumers in Germany. A U.S. SaaS accepting German signups, or
-            an Israeli e-commerce site shipping to Germany, is subject to the BFSG.
+            available to consumers in Germany and the service is one the BFSG covers. A
+            U.S. or Israeli online shop selling to German consumers is in scope unless it is a microenterprise.
           </p>
         </section>
 
@@ -108,14 +108,14 @@ export default function GermanyPage() {
             What it requires technically
           </h2>
           <p className="mt-3 text-slate-700">
-            The BFSG references BITV 2.0, which in turn references EN 301 549 — which
-            incorporates WCAG 2.1 Level AA for the web. Practically that means:
+            The BFSGV sets the requirements in general terms. Testing against EN 301 549
+            v3.2.1 (WCAG 2.1 Level AA for the web) means in practice:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Perceivable</strong>: text alternatives for non-text content, captions for pre-recorded audio-visual, sufficient colour contrast (4.5:1 for body text).</li>
-            <li><strong>Operable</strong>: all functionality keyboard-reachable, no time limits on core interactions, no content that flashes more than three times per second.</li>
+            <li><strong>Operable</strong>: all functionality keyboard-reachable, time limits that users can turn off, adjust or extend (with WCAG&apos;s exceptions), no content that flashes more than three times per second.</li>
             <li><strong>Understandable</strong>: page language declared (<code>&lt;html lang=&quot;de&quot;&gt;</code>), consistent navigation, clear form error messages.</li>
-            <li><strong>Robust</strong>: valid HTML, compatible with assistive technology, ARIA semantics that match the DOM.</li>
+            <li><strong>Robust</strong>: compatible with assistive technology, ARIA semantics that match the DOM.</li>
           </ul>
           <p className="mt-3 text-slate-700">
             EN 301 549 also covers mobile applications and authoring tools, not just
@@ -133,17 +133,14 @@ export default function GermanyPage() {
             offences. Key figures:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>Up to <strong>€100,000 per violation</strong> for failing to provide accessible services or misrepresenting conformity.</li>
-            <li>Up to <strong>€10,000</strong> for lesser failures (e.g., missing accessibility statement, delayed response to consumer complaints).</li>
+            <li>Up to <strong>€100,000</strong> for offering a service that does not meet the requirements, or without publishing the required accessibility information (§14(1)).</li>
+            <li>Up to <strong>€10,000</strong> for lesser failures, such as not notifying the authority of a non-conformity or not answering its justified requests for information.</li>
             <li>The regulator can issue a <strong>service-prohibition order</strong> — taking your service offline — for persistent non-compliance.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            Complaints can be filed with the market surveillance authority in the
-            Bundesland where the service is offered, and by recognised consumer
-            associations (<em>Verbraucherverbände</em>) under §33 BFSG. The
-            association-standing provision means a single non-compliant product can
-            attract a coordinated complaint campaign — which is how overlay-widget
-            users have historically been hit hardest.
+            Consumers can ask the market surveillance authority to open proceedings
+            (§32 BFSG), as can recognised disability associations and qualified
+            consumer bodies. §33 gives them remedies in the administrative courts.
           </p>
         </section>
 
@@ -152,19 +149,19 @@ export default function GermanyPage() {
             Monitoring body and reporting
           </h2>
           <p className="mt-3 text-slate-700">
-            Market surveillance is coordinated by the <strong>Marktüberwachungsbehörden
-            der Länder</strong> (state market surveillance authorities). The{" "}
-            <strong>Bundesfachstelle für Barrierefreiheit</strong>, attached to the
-            Federal Ministry of Labour, publishes guidance and consumer tools.
-            Consumers and recognised associations can submit complaints both to the
-            provider directly and — if the provider fails to respond — to the
-            surveillance authority.
+            Market surveillance for all federal states sits with one joint body, the{" "}
+            <strong>Marktüberwachungsstelle der Länder für die Barrierefreiheit von
+            Produkten und Dienstleistungen (MLBF AöR)</strong> in Magdeburg, competent
+            since 26 September 2025. The{" "}
+            <strong>Bundesfachstelle für Barrierefreiheit</strong>, established at the
+            Deutsche Rentenversicherung Knappschaft-Bahn-See, advises businesses on
+            request.
           </p>
           <p className="mt-3 text-slate-700">
-            You have an obligation under §4 BFSG to publish an{" "}
-            <strong>Erklärung zur Barrierefreiheit</strong> (accessibility statement).
-            That statement must itself be accessible, must be published in German, and
-            must include a contact channel for users to report accessibility barriers.
+            Under §14(1) and Annex 3 BFSG, a service provider must publish{" "}
+            <strong>accessibility information</strong> (often called an{" "}
+            <em>Erklärung zur Barrierefreiheit</em>) in its terms and conditions or in
+            another clearly perceivable way, in an accessible form.
           </p>
         </section>
 
@@ -173,21 +170,11 @@ export default function GermanyPage() {
             German accessibility statement — what&apos;s required
           </h2>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>Conformance status (fully / partially / not) with BITV 2.0 / EN 301 549.</li>
-            <li>List of non-accessible content and the reason (disproportionate burden, exemption, or in-progress remediation with target date).</li>
-            <li>Named contact for accessibility feedback — email address plus, ideally, phone.</li>
-            <li>Enforcement procedure: which market surveillance authority applies and how users can escalate.</li>
-            <li>How conformance was assessed (self-assessment, third-party audit, or both — with date).</li>
-            <li>Date the statement was last prepared or reviewed.</li>
-            <li>The statement itself must be accessible — not a PDF-only or image-based version.</li>
+            <li>A general description of the service in an accessible format.</li>
+            <li>Descriptions and explanations needed to understand how the service works.</li>
+            <li>How the service meets the relevant BFSGV accessibility requirements.</li>
+            <li>The competent market surveillance authority.</li>
           </ol>
-          <p className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            axle&apos;s statement generator is currently Hebrew-first (for Israeli תקנה 35).{" "}
-            <strong>A German Erklärung template is on the Team plan roadmap.</strong>{" "}
-            Until then, the generated English structure matches EN 301 549&apos;s
-            required fields — you can translate to German and have a native speaker
-            review.
-          </p>
         </section>
 
         <section id="how" className="mt-10">
@@ -210,36 +197,28 @@ export default function GermanyPage() {
             </li>
             <li>
               <strong>Commission one human audit per year.</strong> axe-core
-              catches ~57% of WCAG issues; cognitive load, screen-reader flow, and
+              catches ~57% of accessibility issues by volume (Deque&apos;s own 2021 study); cognitive load, screen-reader flow, and
               video captioning need human review.
             </li>
             <li>
               <strong>Publish the Erklärung zur Barrierefreiheit.</strong> Include
-              the state market surveillance authority&apos;s contact for your
-              Bundesland, and a named accessibility officer for feedback.
+              the competent market surveillance authority (MLBF).
             </li>
             <li>
               <strong>Retain evidence.</strong> Save scan reports and PR review
-              trails. When a consumer association complains, your documented
-              good-faith effort is the core of the defence.
+              trails so you can answer the authority&apos;s requests for information.
             </li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Install the GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Accessibility statement generator
-            </Link>
             <Link
               href="/guides/eaa-2025"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -257,7 +236,7 @@ export default function GermanyPage() {
             maximums — actual fines depend on case specifics, severity, and intent.
           </p>
           <p className="mt-3">
-            Updated: 21 April 2026. Revised when statutes or enforcement guidance
+            Updated: 7 December 2026. Revised when statutes or enforcement guidance
             change. Factual corrections welcome:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Legge Stanca + EAA 2025 — guida pratica per sviluppatori in Italia",
   description:
-    "L'Italia recepisce l'EAA aggiornando la Legge Stanca (4/2004). AgID controlla la conformità. Sanzioni fino al 5% del fatturato. Guida tecnica per integrare l'accessibilità nel CI.",
+    "L'Italia recepisce l'EAA con il D.lgs. 82/2022. AgID vigila sui servizi. Sanzioni da 5.000 a 40.000 € (fino al 5% del fatturato oltre i 500 milioni). Guida tecnica per integrare l'accessibilità nel CI.",
   keywords: [
     "Legge Stanca",
     "AgID accessibilità",
@@ -36,12 +36,12 @@ export default function ItalyPage() {
           Legge Stanca + EAA 2025 — guida per sviluppatori (Italia)
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          L&apos;Italia ha aggiornato la storica <strong>Legge Stanca</strong> (Legge n. 4/2004)
-          per recepire la Direttiva UE 2019/882 sull&apos;accessibilità. Il Decreto Legislativo n.
-          82/2022, integrato dal D.lgs. 68/2023, estende gli obblighi al settore privato a
-          partire dal <strong>28 giugno 2025</strong>. Le sanzioni arrivano fino al{" "}
-          <strong>5% del fatturato annuo</strong> nei casi più gravi — tra le più severe
-          dell&apos;UE.
+          L&apos;Italia ha recepito la Direttiva UE 2019/882 sull&apos;accessibilità con il
+          Decreto Legislativo n. 82/2022, che si affianca alla <strong>Legge Stanca</strong>{" "}
+          (Legge n. 4/2004) e si applica dal <strong>28 giugno 2025</strong>. La sanzione per i
+          requisiti non rispettati va da 5.000 a 40.000 €; le imprese con fatturato medio
+          superiore a 500 milioni di euro che ignorano la diffida di AgID rischiano fino al{" "}
+          <strong>5% del fatturato</strong>.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -54,7 +54,7 @@ export default function ItalyPage() {
             <li><a className="hover:underline" href="#technical">Requisiti tecnici — Linee guida AgID</a></li>
             <li><a className="hover:underline" href="#penalties">Sanzioni e controlli</a></li>
             <li><a className="hover:underline" href="#agid">Ruolo di AgID</a></li>
-            <li><a className="hover:underline" href="#dichiarazione">Dichiarazione di accessibilità</a></li>
+            <li><a className="hover:underline" href="#dichiarazione">Informazioni sull&apos;accessibilità</a></li>
             <li><a className="hover:underline" href="#how">Come conformarsi — approccio CI-first</a></li>
           </ol>
         </nav>
@@ -67,7 +67,7 @@ export default function ItalyPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Legge n. 4/2004</strong> (&quot;Legge Stanca&quot;) — disposizioni originarie sull&apos;accesso ai sistemi informatici dei soggetti pubblici.</li>
             <li><strong>D.lgs. 106/2018</strong> — recepimento della direttiva UE 2016/2102 sui siti web del settore pubblico.</li>
-            <li><strong>D.lgs. 82/2022 e D.lgs. 68/2023</strong> — recepimento dell&apos;EAA, estensione degli obblighi al settore privato.</li>
+            <li><strong>D.lgs. 82/2022</strong> — recepimento dell&apos;EAA, estensione degli obblighi al settore privato.</li>
             <li><strong>Linee guida AgID</strong> — documento tecnico che operazionalizza i requisiti, allineato a EN 301 549 e WCAG 2.1 AA.</li>
           </ul>
         </section>
@@ -78,7 +78,6 @@ export default function ItalyPage() {
             Dal 28 giugno 2025, gli obblighi riguardano anche:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li>Operatori economici privati con <strong>fatturato superiore a 500 milioni di euro</strong> (soglia italiana specifica).</li>
             <li>E-commerce e piattaforme di prenotazione rivolte a consumatori.</li>
             <li>Servizi bancari e finanziari al consumo.</li>
             <li>E-book, lettori di e-book e relativi software.</li>
@@ -124,21 +123,25 @@ export default function ItalyPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Sanzione pecuniaria fino al 5% del fatturato annuo</strong> per i casi di
-              non conformità grave e protratta nel tempo.
+              <strong>Fino al 5% del fatturato</strong> per le imprese con fatturato medio
+              triennale superiore a 500 milioni di euro che non ottemperano alla diffida di AgID
+              (art. 9, c. 1-bis, L. 4/2004).
             </li>
             <li>
-              <strong>Sanzione base</strong>: da 5.000 a 40.000 € per mancata pubblicazione
-              della dichiarazione di accessibilità o per informazioni fuorvianti.
+              <strong>Sanzione base</strong>: da 5.000 a 40.000 € per la violazione dei requisiti
+              di accessibilità e degli obblighi degli operatori, compresi quelli informativi
+              (art. 24, c. 1, D.lgs. 82/2022).
             </li>
             <li>
-              <strong>Diffida amministrativa</strong> — AgID notifica un termine di adeguamento;
-              il mancato rispetto fa scattare la sanzione pecuniaria.
+              <strong>Mancata ottemperanza</strong> — chi non esegue quanto disposto
+              dall&apos;autorità di vigilanza, o non collabora, è punito con una sanzione da 2.500 a
+              30.000 €.
             </li>
             <li>
-              <strong>Class action dei consumatori</strong> — la Legge n. 31/2019 consente
-              azioni collettive; un&apos;associazione di tutela può avviare un procedimento per
-              conto di un numero indeterminato di utenti.
+              <strong>Azione di classe</strong> — l&apos;art. 840-bis c.p.c. consente a ciascun
+              componente della classe, o a un&apos;associazione iscritta nell&apos;elenco del
+              Ministero della giustizia, di chiedere il risarcimento per diritti individuali
+              omogenei.
             </li>
           </ul>
         </section>
@@ -147,39 +150,29 @@ export default function ItalyPage() {
           <h2 className="text-2xl font-bold text-slate-900">Ruolo di AgID</h2>
           <p className="mt-3 text-slate-700">
             L&apos;<strong>Agenzia per l&apos;Italia Digitale (AgID)</strong> è l&apos;autorità di
-            vigilanza designata. Compiti principali:
+            vigilanza sui servizi (per i prodotti è il Ministero delle imprese e del made in
+            Italy). Compiti principali:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>Pubblicare e aggiornare le Linee guida sull&apos;accessibilità.</li>
-            <li>Gestire il portale <strong>form.agid.gov.it</strong> per le segnalazioni dei cittadini.</li>
-            <li>Condurre il monitoraggio campione dei siti web dei soggetti obbligati.</li>
+            <li>Esaminare i reclami degli utenti, da presentare con le modalità indicate sul sito di AgID.</li>
+            <li>Valutare la conformità dei servizi e richiedere misure correttive.</li>
             <li>Infliggere le sanzioni amministrative in caso di accertamento di non conformità.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            La dichiarazione di accessibilità deve contenere un link di reindirizzamento al
-            portale AgID per consentire agli utenti di escalare in caso di mancata risposta del
-            fornitore entro 30 giorni.
+            Un consumatore che ritiene un servizio non fruibile può presentare reclamo ad AgID.
           </p>
         </section>
 
         <section id="dichiarazione" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">
-            Dichiarazione di accessibilità
+            Informazioni sull&apos;accessibilità
           </h2>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
-            <li>Stato di conformità: &quot;conforme&quot;, &quot;parzialmente conforme&quot; o &quot;non conforme&quot; ai requisiti di EN 301 549.</li>
-            <li>Contenuti non accessibili, con motivazione (onere sproporzionato, esenzione di ambito, o lavori di remediation in corso con tempistica).</li>
-            <li>Contatti per segnalazioni — email, telefono, indirizzo postale.</li>
-            <li>Procedura di reclamo — link a form.agid.gov.it e tempistica di risposta (30 giorni).</li>
-            <li>Metodologia di valutazione — autovalutazione, audit di terzi, o entrambe, con data.</li>
-            <li>Data di elaborazione e ultimo aggiornamento.</li>
-            <li>La dichiarazione deve essere essa stessa accessibile e in lingua italiana.</li>
+            <li>Dal 28 giugno 2025 ai fornitori di servizi soggetti al D.lgs. 82/2022 non si applica la &quot;dichiarazione di accessibilità&quot; della Legge Stanca (art. 25, c. 3).</li>
+            <li>Devono invece preparare le informazioni di cui all&apos;allegato IV del decreto, indicando come il servizio soddisfa i requisiti di accessibilità.</li>
+            <li>Le informazioni vanno rese disponibili al pubblico in forma scritta e orale, in modo accessibile, e conservate finché il servizio è operativo (art. 12, c. 2).</li>
           </ol>
-          <p className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            Il generatore di axle produce una dichiarazione strutturata conforme a EN 301 549. Il{" "}
-            <strong>template italiano specifico</strong> (con link al form AgID e localizzazione
-            completa) è previsto nel roadmap del piano Team.
-          </p>
         </section>
 
         <section id="how" className="mt-10">
@@ -188,28 +181,22 @@ export default function ItalyPage() {
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li><strong>Scan iniziale</strong> — axe-core 4.11 su home + percorsi critici.</li>
-            <li><strong>Correzioni a livello sorgente</strong> — template HTML/CSS, mai overlay runtime. AgID guarda l&apos;HTML servito.</li>
+            <li><strong>Correzioni a livello sorgente</strong> — template HTML/CSS, mai overlay runtime.</li>
             <li><strong>Integrazione CI</strong> — bloccare PR con regressioni &quot;critical&quot; o &quot;serious&quot;.</li>
             <li><strong>Audit umano annuale</strong> — axe-core intercetta circa il 57% dei problemi WCAG; il resto richiede revisione umana (carichi cognitivi, flusso screen-reader).</li>
-            <li><strong>Pubblicazione della dichiarazione</strong> — italiana, con link AgID e processo di reclamo.</li>
+            <li><strong>Pubblicazione delle informazioni sull&apos;accessibilità</strong> — secondo l&apos;allegato IV del D.lgs. 82/2022.</li>
             <li><strong>Tracciabilità</strong> — conservate i report CI come prova di diligenza in caso di controllo AgID.</li>
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Installa la GitHub Action →
             </a>
-            <Link
-              href="/statement"
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
-            >
-              Generatore di dichiarazione
-            </Link>
             <Link
               href="/guides/eaa-2025"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
@@ -227,7 +214,7 @@ export default function ItalyPage() {
             sono i limiti di legge; la sanzione effettiva dipende dal caso specifico.
           </p>
           <p className="mt-3">
-            Aggiornato: 21 aprile 2026. Rivisto quando evolvono le normative. Correzioni
+            Aggiornato: 7 dicembre 2026. Rivisto quando evolvono le normative. Correzioni
             fattuali benvenute:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com

@@ -5,7 +5,7 @@ import FreeScanForm from "../free-scan/form";
 export const metadata: Metadata = {
   title: "Section 508 checker — free Revised 508 + WCAG 2.0 AA scan",
   description:
-    "Free Section 508 conformance checker. Scan your site against the Revised Section 508 standards (which reference WCAG 2.0 AA) and get the full report by email. Required for US federal procurement and federal contractors. axe-core 4.11.",
+    "Free Section 508 conformance checker. Scan your site against the Revised Section 508 standards (which reference WCAG 2.0 AA) and get the findings by email. Required for US federal procurement and federal contractors. axe-core 4.11.",
   keywords: [
     "Section 508 checker",
     "Section 508 compliance",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Section 508 checker — free Revised 508 + WCAG 2.0 AA scan",
     description:
-      "Free Section 508 conformance check. Full report by email. axe-core 4.11.",
+      "Free Section 508 conformance check. Findings by email. axe-core 4.11.",
     type: "website",
     locale: "en_US",
   },
@@ -101,9 +101,9 @@ export default function Section508CheckerPage() {
             <li>
               <strong>ADA Title III</strong> — broader US civil-rights statute
               for &ldquo;places of public accommodation&rdquo;. The DOJ&apos;s
-              2024 final rule (24 USC 12182) referenced WCAG 2.1 AA for state /
-              local government public-facing websites. ADA is what private-
-              sector lawsuits invoke.
+              2024 final rule (Title II) referenced WCAG 2.1 AA for state /
+              local government public-facing websites. Private-sector
+              website lawsuits are brought under it.
             </li>
             <li>
               <strong>EN 301 549</strong> — the EU equivalent of Section 508,
@@ -163,10 +163,9 @@ export default function Section508CheckerPage() {
             etc.).
           </p>
           <p className="mt-2 text-sm text-amber-900">
-            About 57% of Section 508 / WCAG criteria are objectively
-            machine-detectable. The remaining 43% require human judgement.
-            Most federal procurement reviewers know this and expect both an
-            automated baseline + a human audit dated within the last 12 months.
+            Deque found automated testing covers about 57% of accessibility issues
+            by volume. The rest requires human judgement, so plan for an automated
+            baseline and a human audit.
           </p>
         </section>
 
@@ -185,8 +184,8 @@ export default function Section508CheckerPage() {
           <p className="mt-3 text-slate-700">
             axle&apos;s GitHub Action runs the same automated checks on every
             PR and blocks merges on serious-severity regressions. Free for one
-            repository. The CI scan history is the most defensible
-            ongoing-conformance record in a federal renewal review.
+            repository. Keep the scan reports as a record of what was checked
+            and fixed.
           </p>
         </section>
 
@@ -209,7 +208,7 @@ export default function Section508CheckerPage() {
             href="/web-accessibility-audit"
             className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
           >
-            Audit cost guide
+            Audit guide
           </Link>
           <Link
             href="/statement"

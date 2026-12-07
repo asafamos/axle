@@ -10,7 +10,7 @@ export default function OG() {
     badge: "EAA · Österreich",
     title: "Barrierefreiheitsgesetz — für Entwickler:innen.",
     subtitle:
-      "Sozialministeriumservice, VStG-Strafen bis €80.000, BGStG-Zivilklagen, CI-Pipeline.",
+      "Sozialministeriumservice, Strafen bis €80.000 (KMU €50.000), BGStG-Zivilklagen, CI-Pipeline.",
     footer: "axlescan.com  ·  EN 301 549 · WCAG 2.1 AA  ·  28. Juni 2025",
   });
 }

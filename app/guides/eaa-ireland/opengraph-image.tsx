@@ -10,7 +10,7 @@ export default function OG() {
     badge: "Ireland · S.I. 636/2023",
     title: "EAA in Ireland — the practical guide.",
     subtitle:
-      "Fines up to €60,000. Director liability. Enforced 28 June 2025. NDA coordinates, CCPC + sector regulators enforce.",
+      "Up to €60,000 on indictment. Officer liability. Sector authorities enforce.",
     footer: "axlescan.com  ·  EN 301 549  ·  WCAG 2.1 AA",
   });
 }

@@ -179,7 +179,7 @@ export default function VPATTemplatePage() {
             <li>
               <strong>Human audit report</strong> from a certified auditor
               (IAAP CPACC / WAS, DHS Section 508 trained, or equivalent) within
-              the last 12 months. Required for the ~43% of WCAG criteria
+              the last 12 months. Needed for everything
               automated tools can&apos;t evaluate.
             </li>
             <li>

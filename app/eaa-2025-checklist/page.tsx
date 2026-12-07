@@ -53,15 +53,14 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          The EAA itself is principles-based; the harmonised standard{" "}
-          <strong>EN 301 549 v3.2.1</strong> is the technical specification you
-          implement against. For web content, it embeds <strong>WCAG 2.1 Level
-          AA</strong> directly. Conformance is per-page, per-app-screen, per-PDF.
+          The EAA sets its own accessibility requirements and no harmonised standard
+          has been cited for it yet (as of December 2026).{" "}
+          <strong>EN 301 549 v3.2.1</strong> is the practical benchmark. For web
+          content it includes <strong>WCAG 2.1 Level AA</strong>.
         </p>
         <p className="mt-2">
-          Plan for WCAG 2.2 AA migration — the next harmonised standard update
-          is expected to reference 2.2. Building to 2.2 today futures-proofs the
-          investment.
+          EN 301 549 v4.1.1 (WCAG 2.2) was published in September 2026 and awaits
+          citation, so building to 2.2 now is sensible.
         </p>
       </>
     ),
@@ -85,9 +84,9 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
             .
           </li>
           <li>
-            <strong>Human audit</strong> by an IAAP-certified auditor (CPACC or
-            WAS) for the remaining ~43% — semantic alt text, heading order,
-            cognitive load, screen-reader experience quality. Cost ranges in the{" "}
+            <strong>Human audit</strong> by an IAAP-certified auditor (WAS or
+            CPWA) for the rest — semantic alt text, heading order,
+            cognitive load, screen-reader experience quality. See the{" "}
             <Link href="/web-accessibility-audit" className="underline">
               audit guide
             </Link>
@@ -104,9 +103,9 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
       <p>
         Prioritise in severity order: critical (blocks an entire flow for an
         AT user) first, serious (degrades the experience materially) next,
-        moderate / minor as backlog. The single most-missed serious-severity
-        item across audits is custom UI controls (variant selectors, custom
-        dropdowns, modals) without correct ARIA roles or keyboard handling.
+        moderate / minor as backlog. Check custom UI
+        controls (variant selectors, custom dropdowns, modals) for correct ARIA
+        roles and keyboard handling.
       </p>
     ),
   },
@@ -115,21 +114,25 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
     title: "5. Publish an accessibility statement",
     body: (
       <>
-        <p>Required elements per the EU Implementing Decision 2018/1523 template:</p>
+        <p>
+          Service providers explain, in their terms and conditions or an
+          equivalent document, how the service meets the requirements (Annex V),
+          including:
+        </p>
         <ul className="mt-2 list-disc space-y-1 ps-6">
-          <li>Conformance status — <em>fully / partially / non-conformant</em> with EN 301 549.</li>
-          <li>List of non-accessible content with reason (disproportionate burden, exemption, in-progress remediation).</li>
-          <li>Named accessibility contact (email; phone recommended).</li>
-          <li>Escalation procedure pointing to the relevant national authority — varies by country.</li>
-          <li>Assessment methodology (self-assessment, third-party audit, or combination) with date.</li>
-          <li>Preparation and last-review dates.</li>
+          <li>A general description of the service in accessible formats.</li>
+          <li>Explanations needed to understand how the service works.</li>
+          <li>How the relevant accessibility requirements are met.</li>
+          <li>Anything your national law adds (Germany, for example, requires naming the market surveillance authority).</li>
         </ul>
         <p className="mt-2">
-          Free template generator:{" "}
+          The &ldquo;conformance statement&rdquo; template with a status of fully or
+          partially compliant belongs to the public-sector directive (2016/2102).
+          axle&apos;s{" "}
           <Link href="/statement" className="underline">
-            /statement
-          </Link>
-          .
+            generator
+          </Link>{" "}
+          is Hebrew only, for Israel.
         </p>
       </>
     ),
@@ -139,10 +142,9 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
     title: "6. Set up a complaint and feedback channel",
     body: (
       <p>
-        Article 23 of the EAA requires that consumers can lodge complaints. The
-        accessibility statement&apos;s named contact + escalation path covers
-        this in most jurisdictions. Ensure the contact mailbox is monitored —
-        unanswered complaints escalate to the national authority.
+        Member states must follow up complaints about services (Article 23) and
+        give consumers a route to courts or authorities (Article 29). Offer a
+        monitored contact for accessibility problems, and answer it.
       </p>
     ),
   },
@@ -151,12 +153,11 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
     title: "7. Stand up CI to prevent regressions",
     body: (
       <p>
-        Without a CI gate, the gains from steps 3–4 reverse within a quarter.
+        A CI gate helps stop regressions.
         Install <a className="underline" href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci" target="_blank" rel="noopener">axle&apos;s GitHub Action</a>{" "}
         on your main repo (free for one repo) — it scans every PR and fails
-        merges on serious-severity regressions. The CI history is also the
-        most defensible &ldquo;ongoing diligence&rdquo; record in any market-
-        surveillance enquiry.
+        merges on serious-severity regressions. Keep its reports
+        as a record of what was found and fixed.
       </p>
     ),
   },
@@ -167,8 +168,9 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
       <p>
         Keep at minimum: the human audit report, the per-PR CI scan history,
         the dated accessibility statement(s), records of accessibility
-        complaints and how you responded. Five-year retention is the EU norm
-        for compliance evidence.
+        complaints and how you responded. Manufacturers of covered products must keep
+        technical documentation for five years; service providers keep their
+        accessibility information for as long as the service runs.
       </p>
     ),
   },
@@ -241,8 +243,8 @@ export default function EAA2025ChecklistPage() {
           <h2 className="text-lg font-bold text-slate-900">Quick start</h2>
           <p className="mt-2 text-sm text-slate-700">
             If you only have 5 minutes today, scan your homepage now. The free
-            scan covers steps 3 (baseline) at no cost. The full report by email
-            includes the WCAG-tagged violations you&apos;ll need for steps 4-7.
+            scan covers steps 3 (baseline) at no cost. The emailed
+            results give you a list of issues to start step 4 with.
           </p>
           <div className="mt-4">
             <FreeScanForm />
@@ -281,7 +283,7 @@ export default function EAA2025ChecklistPage() {
             href="/web-accessibility-audit"
             className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
           >
-            Audit cost guide
+            Audit guide
           </Link>
           <Link
             href="/vpat-template"

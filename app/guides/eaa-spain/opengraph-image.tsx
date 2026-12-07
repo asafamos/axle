@@ -10,7 +10,7 @@ export default function OG() {
     badge: "España · Ley 11/2023",
     title: "EAA en España — guía para desarrolladores.",
     subtitle:
-      "Sanciones hasta 1.000.000 € · UNE-EN 301 549 · Observatorio de Accesibilidad Web",
+      "Ley 11/2023 · sanciones según la legislación sectorial · CI",
     footer: "axlescan.com  ·  WCAG 2.1 AA  ·  EN 301 549",
   });
 }

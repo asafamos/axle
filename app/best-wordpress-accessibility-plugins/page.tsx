@@ -28,19 +28,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "What is the best free WordPress accessibility plugin?",
-    a: "For finding real issues, the strongest free options are scanner-type plugins: Equalize Digital Accessibility Checker (scans posts/pages in the editor), WP Accessibility by Joe Dolan (adds targeted fixes and tools), and AsafAmos Accessibility Scanner / axle (runs axe-core in wp-admin, privately). All three are free and, importantly, none inject an overlay widget. The right pick depends on whether you want in-editor checks (Equalize Digital), ready-made fixes (WP Accessibility), or a private scan plus optional AI-generated code fixes (axle).",
+    a: "For finding real issues, the strongest free options are scanner-type plugins: Equalize Digital Accessibility Checker (scans posts/pages in the editor), WP Accessibility by Joe Dolan (adds targeted fixes and tools), and AsafAmos WCAG Accessibility Checker / axle (runs axe-core in wp-admin, privately). All three are free, and none is an overlay product (WP Accessibility does offer an optional front-end toolbar). The right pick depends on whether you want in-editor checks (Equalize Digital), ready-made fixes (WP Accessibility), or a private scan plus optional AI-generated code fixes (axle).",
   },
   {
-    q: "Are accessibility overlay plugins (UserWay, accessiBe, One Click) any good?",
-    a: "They're the most heavily marketed but the least effective for real compliance. Overlays layer JavaScript on top of your existing HTML instead of fixing it; screen-reader users widely reject them, and the FTC fined accessiBe $1M in 2025 for deceptive claims. Sites using overlays still get sued. If your goal is actual WCAG conformance (not just a badge), choose a scanner that fixes the source.",
+    q: "Are accessibility widget plugins (UserWay, accessiBe) any good?",
+    a: "A widget on its own is not compliance. Overlays layer JavaScript on top of your existing HTML instead of fixing it; in WebAIM's practitioner survey 72% of respondents with disabilities rated them not at all or not very effective, and the FTC required accessiBe to pay $1M in 2025 over deceptive claims. Sites using overlays still get sued. If your goal is actual WCAG conformance (not just a badge), choose a scanner that fixes the source.",
   },
   {
     q: "Does a WordPress accessibility plugin make me ADA / WCAG compliant on its own?",
-    a: "No plugin makes you fully compliant automatically — automated tools catch roughly 57% of WCAG issues. A scanner finds the machine-detectable problems fast; you (or a fix service) resolve them in the theme and content; and a human audit covers the rest. A plugin is the essential first layer, not the whole answer.",
+    a: "No plugin makes you fully compliant automatically — Deque found automated testing covers about 57% of issues by volume. A scanner finds the machine-detectable problems fast; you (or a fix service) resolve them in the theme and content; and a human audit covers the rest. A plugin is the essential first layer, not the whole answer.",
   },
   {
     q: "What makes axle different from other WordPress accessibility plugins?",
-    a: "axle's free plugin scans like the others (axe-core, no overlay, private), but its optional Site plan ($19/mo) actually generates the code-level fix for each violation — most plugins only tell you what's wrong. That's the difference between a report and a resolution, aimed at owners without a developer. axle is also newer with fewer reviews than the established plugins, so weigh that too.",
+    a: "axle's free plugin scans like the others (axe-core, no overlay, private), but its optional Site plan ($19/mo) actually generates the code-level fix for each violation — others, such as WP Accessibility, Equalize Digital and Ally, offer preset or guided fixes. axle is aimed at owners without a developer. axle is also newer with fewer reviews than the established plugins, so weigh that too.",
   },
 ];
 
@@ -55,7 +55,7 @@ type Row = {
 
 const ROWS: Row[] = [
   {
-    name: "AsafAmos Accessibility Scanner (axle)",
+    name: "AsafAmos WCAG Accessibility Checker (axle)",
     approach: "Scanner (axe-core)",
     free: "Yes",
     fixesSource: "Shows + optional AI fix",
@@ -66,8 +66,8 @@ const ROWS: Row[] = [
     name: "Equalize Digital Accessibility Checker",
     approach: "Scanner (in-editor)",
     free: "Yes (+ premium)",
-    fixesSource: "Shows",
-    autoFix: "No",
+    fixesSource: "Shows + preset fixes",
+    autoFix: "Preset fixes (free)",
     noOverlay: "Yes",
   },
   {
@@ -79,19 +79,19 @@ const ROWS: Row[] = [
     noOverlay: "Yes",
   },
   {
-    name: "One Click Accessibility",
-    approach: "Toolbar / widget",
-    free: "Yes",
-    fixesSource: "No",
-    autoFix: "No",
+    name: "Ally (formerly One Click Accessibility)",
+    approach: "Scanner + usability widget",
+    free: "Yes (+ paid)",
+    fixesSource: "Guided",
+    autoFix: "Guided / AI fixes",
     noOverlay: "No (adds a widget)",
   },
   {
     name: "UserWay / accessiBe",
     approach: "Overlay widget",
-    free: "Freemium",
+    free: "UserWay: free tier; accessiBe: 7-day trial",
     fixesSource: "No",
-    autoFix: "No",
+    autoFix: "Runtime only",
     noOverlay: "No (overlay)",
   },
 ];
@@ -145,8 +145,7 @@ export default function BestWordPressAccessibilityPluginsPage() {
             HTML so you (or a fix tool) can correct the source. <strong>Overlay
             widgets</strong> inject JavaScript on top of broken markup — they add
             a floating &ldquo;accessibility button&rdquo; but don&apos;t fix the
-            underlying issues. Overlays are heavily marketed and the least
-            effective: the FTC fined accessiBe $1M in 2025, and sites using
+            underlying issues. Overlays leave the source unfixed: the FTC required accessiBe to pay $1M in 2025 over deceptive claims, and sites using
             overlays are still sued. <strong>Choose a scanner.</strong>
           </p>
         </section>
@@ -199,14 +198,13 @@ export default function BestWordPressAccessibilityPluginsPage() {
             </li>
             <li>
               <strong>Want a private scan plus the fixes written for you?</strong>{" "}
-              axle scans with axe-core in wp-admin (nothing leaves your server),
+              axle scans with axe-core in wp-admin (a scan sends nothing off your server),
               and its $19/mo Site plan generates the code-level fix for each
               violation — useful if you don&apos;t have a developer.
             </li>
             <li>
-              <strong>Considering an overlay (UserWay, accessiBe, One Click)?</strong>{" "}
-              Don&apos;t — it won&apos;t make you compliant and raises your legal
-              risk. See{" "}
+              <strong>Considering an overlay (UserWay, accessiBe)?</strong>{" "}
+              Don&apos;t — it won&apos;t make you compliant, and UsableNet found widgets did not slow litigation in 2025. See{" "}
               <Link href="/why-not-overlay" className="underline">
                 why overlays don&apos;t work
               </Link>

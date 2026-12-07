@@ -1,3 +1,5 @@
+> **DO NOT PUBLISH AS IS (checked 2026-12-07):** this draft contains legal figures and claims that were found to be wrong or unsupported. Rewrite from the current site pages first.
+
 # Reddit posts — ready to copy-paste
 
 Each section is a self-contained post. Lead with insight / question, link is at the end. Reddit hates promotional posts; phrasing here is calibrated to read as community contribution. Adjust tone before posting if it feels off for the specific subreddit.

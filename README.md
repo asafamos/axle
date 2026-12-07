@@ -31,8 +31,8 @@ Continuous accessibility compliance for the modern web. Scans every PR for WCAG 
 
 **Distribution scaffolds (ready to publish):**
 - `packages/axle-action/` — composite GitHub Action for Marketplace (`asafamos/axle-action`)
-- `packages/axle-cli/` — `@axle/cli` npm package
-- `packages/axle-netlify/` — `@axle/netlify-plugin` Netlify Build Plugin
+- `packages/axle-cli/` — `axle-cli` npm package
+- `packages/axle-netlify/` — `axle-netlify-plugin` Netlify Build Plugin
 - `packages/axle-mcp/` — Model Context Protocol server (Claude Desktop / Cursor / Cline / Continue) — see [`/mcp`](https://axlescan.com/mcp)
 - `packages/axle-storybook/` — Storybook addon, runs axe-core against every story
 - `packages/axle-vscode/` — VS Code extension (Marketplace: `asafamos.axle-a11y`)
@@ -72,6 +72,6 @@ jobs:
 axle is a compliance workflow around an axe-core scan, not just a better scanner. The legal pressure (EAA June 2025, ADA Title III lawsuits, חוק שוויון) is the buying trigger; the scanner, AI fixer, PR comment, audit trail, badge, and accessibility statement are the bundle that makes the purchase obvious.
 
 Explicit non-goals:
-- No overlay widgets. Ever. (see accessiBe's $1M FTC fine, Jan 2025.)
+- No overlay widgets. Ever. (the FTC required accessiBe to pay $1M over deceptive claims, Jan 2025.)
 - No "compliance certificate" language. axle provides **remediation assistance**.
 - No false-confidence AI fixes. Every fix ships with `confidence` + `manual_review_needed`.

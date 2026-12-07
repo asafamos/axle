@@ -233,7 +233,7 @@ export default function WordPressPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>The statement page itself must be accessible — no PDF-only, no image-of-text.</li>
             <li>Link to it from the footer on every page (not just once).</li>
-            <li>Keep the &quot;Last updated&quot; date visible — regulators look for stale statements as a signal of non-compliance.</li>
+            <li>Keep the &quot;Last updated&quot; date visible so readers can tell the statement is current.</li>
             <li>For multi-language WP (Polylang, WPML), publish a statement in every language the site serves.</li>
           </ul>
           <p className="mt-3 text-slate-700">
@@ -258,7 +258,7 @@ export default function WordPressPage() {
               href="/statement"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
-              Statement generator
+              Hebrew statement generator
             </Link>
             <Link
               href="/alternatives/accessibe"

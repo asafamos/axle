@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "axle vs accessiBe — the overlay-free alternative",
   description:
-    "Looking for an alternative to accessiBe after the $1M FTC fine? axle fixes accessibility in source code, generates lawyer-ready artifacts, and never injects overlay widgets. Free to start.",
+    "Looking for an alternative to accessiBe after the $1M FTC order? axle fixes accessibility in source code, generates lawyer-ready artifacts, and never injects overlay widgets. Free to start.",
   keywords: [
     "accessiBe alternative",
     "accessibility overlay alternative",
@@ -34,10 +34,7 @@ export default function AccessibeAlternativePage() {
             axle is the overlay-free alternative to accessiBe.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-700">
-            In January 2025 the FTC fined accessiBe <strong>$1 million</strong> for deceptive
-            claims about its AI-powered overlay widget. Overlay tooling is now legally
-            radioactive — regulators, plaintiff&apos;s lawyers, and screen-reader users treat it
-            as a red flag rather than a fix.
+            In January 2025 the FTC announced an order requiring accessiBe to pay <strong>$1 million</strong> over deceptive claims that its AI-powered widget could make any website WCAG compliant. A script layered on a page does not change the source code underneath.
           </p>
           <p className="mt-3 max-w-2xl text-slate-700">
             axle takes the opposite approach: every accessibility violation gets proposed as a
@@ -53,7 +50,7 @@ export default function AccessibeAlternativePage() {
               Start free
             </Link>
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               className="rounded-md border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
               Install the GitHub Action
@@ -89,7 +86,7 @@ export default function AccessibeAlternativePage() {
                 />
                 <Row
                   dim="Legal posture"
-                  theirs="$1M FTC fine in Jan 2025 for misleading AI claims"
+                  theirs="FTC order (Jan 2025, final Apr 2025) required a $1M payment over deceptive claims"
                   ours="Explicit 'remediation assistance' language, no certification claim"
                   theirsWarn
                 />
@@ -100,7 +97,7 @@ export default function AccessibeAlternativePage() {
                 />
                 <Row
                   dim="Reports you can archive"
-                  theirs="Proprietary dashboard, no exportable audit log"
+                  theirs="Monthly audit report, downloadable as PDF from their portal"
                   ours="JSON and Markdown reports from every CI run, yours to keep"
                 />
                 <Row
@@ -110,17 +107,17 @@ export default function AccessibeAlternativePage() {
                 />
                 <Row
                   dim="Pricing (growing team)"
-                  theirs="$1,490+ / year, contract required"
+                  theirs="$1,490 / year (Growth, up to 30,000 visits/month), self-serve"
                   ours="$49 / month, self-serve, cancel anytime"
                 />
                 <Row
                   dim="Hebrew compliance (חוק שוויון)"
-                  theirs="Generic translated overlay, not aligned to תקנה 35"
+                  theirs="Publishes an IS 5568 guide; check its statement against תקנה 35 yourself"
                   ours="Free Hebrew accessibility-statement generator aligned to תקנה 35"
                 />
                 <Row
                   dim="Compliance badge"
-                  theirs="Their branded widget, must stay live on your site forever"
+                  theirs="Their widget; its fixes do not change your source code"
                   ours="Optional shields-style badge, just a PNG/SVG link — zero client JS"
                 />
                 <Row
@@ -137,7 +134,7 @@ export default function AccessibeAlternativePage() {
       <section className="bg-slate-900 px-6 py-16 text-white">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-3xl font-bold">
-            Who switched from accessiBe to axle?
+            Why look for an alternative to accessiBe?
           </h2>
           <p className="mt-3 max-w-2xl text-slate-300">
             If you&apos;re here, it&apos;s probably because:
@@ -155,9 +152,7 @@ export default function AccessibeAlternativePage() {
             </li>
             <li className="flex gap-3">
               <span className="text-emerald-400">✓</span>
-              The European Accessibility Act came into force (June 2025) and your
-              EU revenue now needs WCAG 2.1 AA with a real audit trail, not a
-              marketing page.
+              The European Accessibility Act has applied since June 2025, and the services you sell to EU consumers may now have to meet its accessibility requirements.
             </li>
             <li className="flex gap-3">
               <span className="text-emerald-400">✓</span>
@@ -184,7 +179,7 @@ export default function AccessibeAlternativePage() {
 
       <footer className="px-6 py-10 text-center text-xs text-slate-500">
         axle provides remediation assistance, not a compliance certificate. Sources: FTC
-        settlement <span className="font-mono">FTC v. accessiBe Ltd.</span>, Jan 2025; W3C WCAG
+        settlement <span className="font-mono">In the Matter of accessiBe, Inc.</span> (FTC), Jan 2025; W3C WCAG
         2.1 / 2.2; European Accessibility Act (EU 2019/882).
       </footer>
     </main>

@@ -36,98 +36,98 @@ const regional: Guide[] = [
     eyebrow: "EU · overview",
     title: "EAA 2025 — the directive, the obligations, the timeline",
     blurb:
-      "What the European Accessibility Act actually requires, who is in scope, and how the 27 national transpositions diverge.",
+      "What the European Accessibility Act actually requires, who is in scope, and how national transpositions differ.",
   },
   {
     href: "/guides/eaa-germany",
     eyebrow: "EAA · Germany",
     title: "Germany — Barrierefreiheitsstärkungsgesetz (BFSG)",
     blurb:
-      "BFSG scope, Bundesfachstelle für Barrierefreiheit enforcement, up to €100k fines, German-language statement requirements.",
+      "BFSG scope, the joint market surveillance authority (MLBF), fines up to €100k, required accessibility information.",
   },
   {
     href: "/guides/eaa-france",
     eyebrow: "EAA · France",
-    title: "France — ordonnance n° 2023-859 and RGAA 4.1",
+    title: "France — loi n° 2023-171 and the code de la consommation",
     blurb:
-      "RGAA 4.1 legal weight, ARCOM enforcement, sanctions pécuniaires, French-language statement under Article 47.",
+      "Which services are covered, fines up to €7,500 per offence for companies, and where the RGAA applies.",
   },
   {
     href: "/guides/eaa-italy",
     eyebrow: "EAA · Italy",
     title: "Italy — D.Lgs. 82/2022 and the Legge Stanca",
     blurb:
-      "AgID enforcement, sanzione amministrativa up to 5% turnover, accessibility statement in Italian.",
+      "AgID supervision of services, fines of €5,000 to €40,000, and the information providers must publish.",
   },
   {
     href: "/guides/eaa-spain",
     eyebrow: "EAA · Spain",
-    title: "Spain — Ley 11/2023 and Real Decreto 193/2023",
+    title: "Spain — Ley 11/2023",
     blurb:
-      "OAW observatorio scans, multilingual statement (Spanish, Catalan, Basque, Galician), fines up to €600k.",
+      "Authorities set by each autonomous community, sector penalties with a €1M fallback maximum, required information.",
   },
   {
     href: "/guides/eaa-ireland",
     eyebrow: "EAA · Ireland",
     title: "Ireland — S.I. 636/2023",
     blurb:
-      "NDA guidance, CCPC enforcement, €60k per offence + unusual director-liability exposure.",
+      "Sector compliance authorities, up to €60k on indictment, and personal liability for company officers.",
   },
   {
     href: "/guides/eaa-netherlands",
     eyebrow: "EAA · Netherlands",
     title: "Netherlands — Implementatiewet toegankelijkheid",
     blurb:
-      "ACM enforcement, €900k / 1% turnover penalty ceiling, toegankelijkheidsverklaring pattern.",
+      "ACM supervision of e-commerce, fines up to €900k or 1% of turnover, and reporting duties.",
   },
   {
     href: "/guides/eaa-belgium",
     eyebrow: "EAA · Belgium",
-    title: "Belgium — Loi / Wet 28 November 2022",
+    title: "Belgium — Law of 5 November 2023",
     blurb:
-      "SPF Économie / FOD Economie enforcement across three language regions, €80k per violation.",
+      "E-commerce and banking: Economic Inspection supervision, fines up to €80k or 4% of turnover.",
   },
   {
     href: "/guides/eaa-austria",
     eyebrow: "EAA · Austria",
     title: "Austria — Barrierefreiheitsgesetz (BaFG)",
     blurb:
-      "Sozialministeriumservice enforcement, VStG fines to €80k, BGStG civil-claim double exposure.",
+      "Sozialministeriumservice supervision, fines up to €80k (€50k for SMEs), and BGStG civil claims.",
   },
   {
     href: "/guides/eaa-sweden",
     eyebrow: "EAA · Sweden",
     title: "Sweden — Tillgänglighetslagen",
     blurb:
-      "DIGG enforcement, sanktionsavgift up to 10 MSEK, parallel DO discrimination pathway.",
+      "PTS supervision of e-commerce and banking, sanktionsavgift up to 10 MSEK.",
   },
   {
     href: "/guides/eaa-portugal",
     eyebrow: "EAA · Portugal",
     title: "Portugal — Decreto-Lei 82/2022",
     blurb:
-      "AMA / ASAE enforcement, RGCE contraordenações up to €44,891, complementary AccessMonitor.",
+      "Sector supervision (ANACOM, Banco de Portugal, ASAE), company fines up to €44,891.81.",
   },
   {
     href: "/guides/eaa-poland",
     eyebrow: "EAA · Poland",
-    title: "Poland — Ustawa o dostępności",
+    title: "Poland — Ustawa z 26 kwietnia 2024 r.",
     blurb:
-      "UOKiK turnover-linked fines, 38M consumers, fastest-growing EU e-commerce market.",
+      "PFRON and sector authorities, fines up to ten times the average monthly wage.",
   },
   {
     href: "/guides/eaa-denmark",
     eyebrow: "EAA · Denmark",
     title: "Denmark — Lov om tilgængelighedskrav",
     blurb:
-      "Digitaliseringsstyrelsen + Forbrugerombudsmanden, parallel Ligebehandlingsnævnet complaint pathway.",
+      "Erhvervsstyrelsen supervision; fines with no amount set in the Act.",
   },
   {
     href: "/he/takana-35",
     eyebrow: "ישראל · תקנה 35",
     title: "תקנה 35 — שירות נגיש באינטרנט",
     blurb:
-      "מחוץ ל-EAA אבל פנימית לישראל: דרישות שירות המשפט, הצהרת נגישות בעברית, נציב שוויון.",
+      "מחוץ ל-EAA אבל פנימית לישראל: דרישות הנגישות לאתרים והצהרת נגישות בעברית.",
   },
 ];
 
@@ -214,7 +214,7 @@ const reference: Guide[] = [
     href: "/alternatives/userway",
     eyebrow: "Alternative",
     title: "UserWay alternative — compliance without the widget",
-    blurb: "Why UserWay's widget fails EAA / EN 301 549 evaluation, and what to do instead.",
+    blurb: "How fixing the source differs from UserWay's widget, and what to do instead.",
   },
   {
     href: "/alternatives/audioeye",
@@ -308,7 +308,7 @@ export default function GuidesHub() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://github.com/marketplace/actions/axle-accessibility-compliance-ci"
+              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
