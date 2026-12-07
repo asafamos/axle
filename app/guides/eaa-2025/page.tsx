@@ -279,18 +279,23 @@ export default function EaaGuidePage() {
             deceptive.
           </p>
           <p className="mt-3 text-slate-700">
-            From a strict EAA compliance standpoint: EN 301 549 specifies
-            requirements at the <em>source</em> level. An overlay that
-            programmatically injects ARIA on top of broken HTML does not
-            change the underlying source — and a regulator or a consumer
-            association running an axe-core scan will see the same violations
-            that existed before the overlay was installed.
+            From an EAA standpoint, an overlay does not by itself make a service
+            meet EN 301 549: it changes the page after it loads and cannot know
+            what your images show or what your controls do.
           </p>
           <p className="mt-3 text-slate-700">
-            Research from Princeton (Van Lee et al., 2023) documented cases
-            where overlay-injected ARIA actively <em>harmed</em> screen-reader
-            users because the injected roles conflicted with the semantic
-            structure of the underlying HTML.
+            A{" "}
+            <a
+              className="underline"
+              href="https://doi.org/10.1145/3663548.3675650"
+              target="_blank"
+              rel="noopener"
+            >
+              2024 study of blind and low-vision web users
+            </a>{" "}
+            (Makati, Tigwell and Shinohara, ASSETS 2024) reports that overlays
+            sometimes clashed with users&apos; screen readers, and that as many as
+            42% of survey respondents had stopped using websites with overlays.
           </p>
         </section>
 
@@ -301,15 +306,14 @@ export default function EaaGuidePage() {
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li>
               <strong>Baseline scan.</strong> Run axe-core 4.11 against your
-              homepage + 3-5 representative pages. Expect 30-80 violations on a
-              typical site that has not been audited. Half will be trivial
-              (missing alt, missing label); half will need real work.
+              homepage + 3-5 representative pages. Some findings are quick to fix
+              (missing alt, missing label); others need real work.
             </li>
             <li>
               <strong>Fix at the source.</strong> Edit your React / Vue /
               WordPress / Next.js / Astro templates — do not wrap a band-aid
-              script over a broken page. The EAA cares about the served HTML,
-              not whatever runs in the browser after page load.
+              script over a broken page: a widget does not by itself make a site
+              meet EN 301 549.
             </li>
             <li>
               <strong>Accessibility in CI.</strong> Install an accessibility

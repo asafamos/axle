@@ -174,7 +174,7 @@ export default function DenmarkPage() {
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li><strong>Baseline scan</strong> — axe-core 4.11 against the Danish-locale homepage and 10 critical flows.</li>
-            <li><strong>Fix at source</strong> — overlay widgets do not satisfy EN 301 549; Forbrugerombudsmanden evaluates the served HTML.</li>
+            <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs on serious-severity regressions.</li>
             <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor. Danish auditors (Sensus, Inklude) are established references.</li>
             <li><strong>Publish the tilgængelighedserklæring</strong> with Digitaliseringsstyrelsen / Forbrugerombudsmanden escalation in Danish.</li>

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "axle vs AudioEye — source-level fixes instead of hybrid overlay",
   description:
-    "AudioEye blends overlay JavaScript with managed remediation, but the runtime overlay component still carries the legal risk courts flagged in accessiBe. axle fixes in source, builds the audit trail, and costs a fraction.",
+    "AudioEye combines overlay JavaScript with managed remediation. axle scans your pages and suggests fixes in your own code instead, with reports you can keep.",
   keywords: [
     "AudioEye alternative",
     "AudioEye vs",

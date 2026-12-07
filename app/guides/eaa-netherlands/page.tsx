@@ -181,8 +181,8 @@ export default function NetherlandsPage() {
             How to comply — CI-first approach
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Baseline scan</strong> — run axe-core 4.11 against the homepage and 10 critical consumer flows. Most untuned Dutch DTC sites return 30-80 violations.</li>
-            <li><strong>Fix at source</strong> — overlay widgets (accessiBe, UserWay, EqualWeb) do not satisfy EN 301 549; ACM evaluates the served HTML, not what a runtime script overlays.</li>
+            <li><strong>Baseline scan</strong> — run axe-core 4.11 against the homepage and 10 critical consumer flows.</li>
+            <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs that add serious-severity regressions. Prevents drift between audits.</li>
             <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues; commission a <abbr title="Internationaal Accessibility Professional">IAAP</abbr>-certified auditor for the remainder.</li>
             <li><strong>Publish the toegankelijkheidsverklaring</strong> with ACM escalation details, named contact, date, methodology.</li>

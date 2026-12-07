@@ -197,13 +197,11 @@ export default function GermanyPage() {
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li>
               <strong>Baseline scan.</strong> Run axe-core 4.11 against your main
-              entry points (landing, checkout, account). A typical site has 30-80
-              violations on first scan.
+              entry points (landing, checkout, account).
             </li>
             <li>
               <strong>Fix at the source.</strong> Edit templates, not runtime
-              overlays. The BFSG looks at the served HTML, not what JavaScript does
-              after load.
+              overlays: a widget does not by itself make a site meet the standard.
             </li>
             <li>
               <strong>Put accessibility in CI.</strong> Every pull request should

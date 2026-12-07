@@ -72,7 +72,7 @@ export function GET() {
 - [axle vs accessiBe](https://axlescan.com/alternatives/accessibe): the $1M FTC settlement, overlay vs source-level fixes
 - [axle vs UserWay](https://axlescan.com/alternatives/userway): widget alternative
 - [axle vs AudioEye](https://axlescan.com/alternatives/audioeye): source-first instead of hybrid overlay
-- [Why accessibility overlays don't work](https://axlescan.com/why-not-overlay): FTC settlement, Princeton study, regulator methodology
+- [Why accessibility overlays don't work](https://axlescan.com/why-not-overlay): FTC settlement, research with blind and low-vision users, what to do instead
 - [ADA demand letter — first 48 hours](https://axlescan.com/ada-demand-letter): engineering-side playbook for US businesses hit with a Title III website-accessibility demand letter
 
 ## Reference

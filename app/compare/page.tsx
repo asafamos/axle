@@ -202,7 +202,7 @@ export default function ComparePage() {
           <Pick
             tool="accessiBe / UserWay / AudioEye"
             scenario="You want an overlay widget"
-            note="Don't. The FTC fined accessiBe $1M in January 2025 for deceptive compliance claims. EAA 2025 / EN 301 549 evaluate served HTML, not runtime ARIA. See the full breakdown at /why-not-overlay."
+            note="Don't rely on one as your fix. The FTC fined accessiBe $1M in January 2025 for deceptive compliance claims, and a script cannot supply information it does not have. See /why-not-overlay."
           />
 
           <Pick

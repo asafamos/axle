@@ -178,7 +178,7 @@ or affected URL pattern.`}
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>The FTC fined accessiBe $1M in January 2025 for deceptive compliance claims.</li>
-            <li>An overlay patches the page at runtime and does not change the underlying code a scanner or a plaintiff&apos;s tool evaluates.</li>
+            <li>An overlay changes the page after it loads; it cannot supply what it does not know, such as what an image shows or what a control is for.</li>
           </ul>
           <p className="mt-3 text-slate-700">
             A CI scanner (axle, Pa11y, or Deque axe) that points at the code to

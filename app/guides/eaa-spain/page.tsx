@@ -185,7 +185,7 @@ export default function SpainPage() {
             Cómo cumplir — enfoque CI-first
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Escaneo de línea base</strong> — axe-core 4.11 sobre home + rutas críticas; se detectan habitualmente 30-80 incumplimientos.</li>
+            <li><strong>Escaneo de línea base</strong> — axe-core 4.11 sobre home + rutas críticas.</li>
             <li><strong>Correcciones en el código fuente</strong> — plantillas, no widget de overlay. El Observatorio examina el HTML servido.</li>
             <li><strong>Integración CI</strong> — bloquear PR con regresiones &quot;critical&quot; o &quot;serious&quot;.</li>
             <li><strong>Auditoría humana anual</strong> — axe-core detecta ~57% de los problemas WCAG; lo demás (carga cognitiva, flujo con lector de pantalla) requiere persona.</li>

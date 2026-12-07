@@ -94,7 +94,7 @@ export default function FreeScanPage() {
             </li>
             <li>
               <strong>Isn&apos;t</strong>: an overlay widget. axle never ships
-              JavaScript to your visitors. The scan reads the served HTML.
+              JavaScript to your visitors. The scan reads the page as a browser renders it.
             </li>
           </ul>
         </section>

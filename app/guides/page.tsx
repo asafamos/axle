@@ -188,7 +188,7 @@ const reference: Guide[] = [
     eyebrow: "Reference",
     title: "Why accessibility overlays don't work",
     blurb:
-      "FTC $1M accessiBe settlement, Princeton 2023 study, regulator methodology, what to do instead.",
+      "FTC $1M accessiBe settlement, research with blind and low-vision users, what to do instead.",
   },
   {
     href: "/web-accessibility-audit",

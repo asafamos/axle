@@ -70,10 +70,9 @@ export default function ADADemandLetterPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
               <strong>Do not install an accessibility overlay widget in a panic.</strong>{" "}
-              Plaintiff&apos;s firms specifically flag overlay sites (accessiBe,
-              UserWay, AudioEye, EqualWeb) as evidence of bad-faith compliance. The
-              FTC fined accessiBe $1M in January 2025 for deceptive claims. Installing
-              one after receiving a letter is among the worst signals you can send.
+              A widget does not fix the underlying problems a letter lists, and the
+              FTC fined accessiBe $1M in January 2025 for deceptive claims about what
+              its tool could do.
             </li>
             <li>
               <strong>Do not reply directly to the plaintiff&apos;s attorney</strong>{" "}

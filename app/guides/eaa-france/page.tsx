@@ -204,7 +204,7 @@ export default function FrancePage() {
             Mise en conformité — approche CI-first
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Audit initial</strong> — un scan axe-core 4.1 sur la home + parcours critiques révèle en général 30 à 80 critères non conformes.</li>
+            <li><strong>Audit initial</strong> — un scan axe-core 4.11 sur la home + parcours critiques donne la liste des critères non conformes à traiter.</li>
             <li><strong>Correction à la source</strong> — pas de overlay widget. Le RGAA regarde le HTML servi.</li>
             <li><strong>Intégration CI</strong> — bloquer les PR qui introduisent des régressions « critical » ou « serious ».</li>
             <li><strong>Audit humain annuel</strong> — axe-core détecte ~57 % des problèmes WCAG ; un auditeur certifié Opquast pour le reste.</li>

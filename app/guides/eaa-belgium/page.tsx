@@ -179,7 +179,7 @@ export default function BelgiumPage() {
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
             <li><strong>Baseline scan</strong> — axe-core 4.11 against the homepage and 10 critical consumer flows, per language variant. Cross-language issues surface best with per-locale scan passes.</li>
-            <li><strong>Fix at source</strong> — overlay widgets do not satisfy EN 301 549; the Inspection économique evaluates the served HTML.</li>
+            <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs that add serious-severity regressions; prevents drift between audits.</li>
             <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues; commission an IAAP-certified auditor to cover the rest. Belgium-based auditors (AnySurfer, BlindSurfer) are established references.</li>
             <li><strong>Publish statements</strong> in FR, NL, and DE as relevant, with SPF/FOD escalation details.</li>

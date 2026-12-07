@@ -95,7 +95,7 @@ export default function AccessibeAlternativePage() {
                 />
                 <Row
                   dim="Screen-reader user impact"
-                  theirs="Often makes the site harder to use; published complaints from NFB, ADA plaintiffs"
+                  theirs="Some blind and low-vision users report clashes with their screen reader (2024 study)"
                   ours="Zero runtime impact on your users — the fixes live in your code"
                 />
                 <Row

@@ -157,8 +157,8 @@ export default function IrelandPage() {
             How to comply — CI-first approach
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Baseline scan</strong> — axe-core 4.11 against home + critical paths. A typical untuned site shows 30-80 violations.</li>
-            <li><strong>Fix at source</strong> — overlay widgets do not satisfy EN 301 549; regulators and consumer organisations will evaluate the served HTML.</li>
+            <li><strong>Baseline scan</strong> — axe-core 4.11 against home + critical paths.</li>
+            <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI pipeline</strong> — fail PRs on severity-serious regressions to keep the site clean between audits.</li>
             <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues; for the rest engage a certified auditor (IAAP CPACC or similar).</li>
             <li><strong>Publish the statement</strong> with NDA / regulator escalation details.</li>

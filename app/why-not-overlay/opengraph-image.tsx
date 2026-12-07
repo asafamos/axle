@@ -7,10 +7,10 @@ export const contentType = "image/png";
 
 export default function OG() {
   return renderGuideOg({
-    badge: "The evidence · Apr 2026",
+    badge: "The evidence · Dec 2026",
     title: "Why accessibility overlay widgets don't work.",
     subtitle:
-      "FTC $1M settlement. Princeton study. Regulators scan served HTML, not runtime overlays.",
+      "FTC $1M settlement. Research with screen-reader users. What to fix at the source.",
     footer: "axlescan.com  ·  Real fixes, not widgets  ·  EAA 2025 ready",
   });
 }

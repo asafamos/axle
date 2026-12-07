@@ -56,13 +56,12 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             <p>
-              The opposite approach. Overlays inject JavaScript into the served page
-              at runtime that attempts to patch broken HTML with ARIA. Regulators
-              under EAA 2025 / EN 301 549 / ADA evaluate the <em>served HTML</em>, not
-              what a runtime script layers on top — which is why the FTC fined
-              accessiBe $1M in January 2025 for deceptive compliance claims. Overlays
-              also break for users who disable JavaScript or use custom assistive
-              tech stacks.
+              The opposite approach. Overlays add JavaScript that tries to patch the
+              page after it loads. A script cannot know what an image shows or what
+              a control is for, so many problems stay. The FTC fined accessiBe $1M
+              in January 2025 for deceptive compliance claims, and in a 2024 study
+              some blind and low-vision users reported that overlays clashed with
+              their screen reader.
             </p>
             <p className="mt-3">
               axle never ships JavaScript to your users. It scans in CI, proposes

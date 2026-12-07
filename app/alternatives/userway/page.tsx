@@ -102,7 +102,7 @@ export default function UserWayAlternativePage() {
                 <tr>
                   <td className="px-4 py-3 font-medium">Legal defence value</td>
                   <td className="px-4 py-3 text-red-700">
-                    Cited as bad-faith evidence in ADA lawsuits; FTC case law stands
+                    A widget alone does not make a site conform; the FTC&apos;s 2025 accessiBe settlement was about such claims
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     Scan reports you can archive + a published statement URL
@@ -111,7 +111,7 @@ export default function UserWayAlternativePage() {
                 <tr>
                   <td className="px-4 py-3 font-medium">Screen-reader experience</td>
                   <td className="px-4 py-3 text-red-700">
-                    Can actively harm NVDA / JAWS users (Princeton 2023 study)
+                    Some blind and low-vision users report clashes with their screen reader (2024 study)
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
                     No runtime interference — improves only what&apos;s fixed at source
@@ -139,29 +139,23 @@ export default function UserWayAlternativePage() {
 
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-900">Why overlay tooling is dead</h2>
+          <h2 className="text-3xl font-bold text-slate-900">Why we don&apos;t rely on overlays</h2>
           <p className="mt-4 text-slate-700">
-            Four independent pressure points converged on widget-based accessibility in 2024-25:
+            Three things worth knowing:
           </p>
           <ul className="mt-4 list-disc space-y-2 ps-6 text-slate-700">
             <li>
               The <strong>FTC settlement with accessiBe</strong> ($1M, January 2025) over
-              deceptive &quot;AI-powered WCAG compliance&quot; claims — legal template for
-              future suits against any overlay vendor.
+              deceptive &quot;AI-powered WCAG compliance&quot; claims.
             </li>
             <li>
-              The <strong>Princeton study</strong> (Van Lee et al., 2023) documented cases
-              where overlay-injected ARIA actively <em>harmed</em> screen-reader users.
+              A <strong>2024 study</strong> of blind and low-vision web users
+              (Makati, Tigwell and Shinohara, ASSETS 2024) reports that overlays
+              sometimes clashed with users&apos; screen readers.
             </li>
             <li>
-              <strong>EAA 2025</strong> (EU-wide, enforceable 28 June 2025) references EN
-              301 549 — which evaluates the served HTML, not runtime behaviour. Overlays
-              don&apos;t move the compliance needle.
-            </li>
-            <li>
-              <strong>Plaintiff&apos;s-bar collective experience</strong> — law firms that
-              file ADA accessibility suits now have boilerplate that cites overlay
-              presence as aggravating rather than mitigating.
+              <strong>EAA 2025</strong> (enforceable since 28 June 2025) points to EN
+              301 549. A widget does not by itself make a site meet it.
             </li>
           </ul>
         </div>

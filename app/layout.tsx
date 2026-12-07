@@ -133,7 +133,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle is a compliance CI: it scans every pull request for WCAG 2.1/2.2 AA violations using axe-core 4.11, then proposes source-code fix diffs via Claude Sonnet inside the PR comment. It never injects JavaScript into the served page — the opposite of an overlay widget. Overlay widgets (accessiBe, UserWay, AudioEye) inject runtime ARIA over broken HTML; that approach cost accessiBe a $1M FTC settlement in January 2025 and does not satisfy EAA 2025 or EN 301 549, which evaluate the served HTML.",
+              "axle is a compliance CI: it scans every pull request for WCAG 2.1/2.2 AA violations using axe-core 4.11, then proposes source-code fix diffs via Claude Sonnet inside the PR comment. It never injects JavaScript into the served page — the opposite of an overlay widget. Overlay widgets (accessiBe, UserWay, AudioEye) inject runtime ARIA over broken HTML; that approach cost accessiBe a $1M FTC settlement in January 2025 and a script added over broken HTML cannot supply information it does not have.",
           },
         },
         {

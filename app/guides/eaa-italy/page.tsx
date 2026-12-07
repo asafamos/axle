@@ -187,7 +187,7 @@ export default function ItalyPage() {
             Come conformarsi — approccio CI-first
           </h2>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-slate-700">
-            <li><strong>Scan iniziale</strong> — axe-core 4.11 su home + percorsi critici: tipicamente 30-80 non conformità.</li>
+            <li><strong>Scan iniziale</strong> — axe-core 4.11 su home + percorsi critici.</li>
             <li><strong>Correzioni a livello sorgente</strong> — template HTML/CSS, mai overlay runtime. AgID guarda l&apos;HTML servito.</li>
             <li><strong>Integrazione CI</strong> — bloccare PR con regressioni &quot;critical&quot; o &quot;serious&quot;.</li>
             <li><strong>Audit umano annuale</strong> — axe-core intercetta circa il 57% dei problemi WCAG; il resto richiede revisione umana (carichi cognitivi, flusso screen-reader).</li>
