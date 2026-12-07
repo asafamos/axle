@@ -3,9 +3,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title:
-    "Early adopters & signals — axle in production (pre-launch, honest numbers)",
+    "Early adopters & signals — axle (May 2026 snapshot)",
   description:
-    "axle is 30 days old. Here are the real adoption signals we have so far: VSCode installs, GitHub stars, npm downloads, and where the early users are coming from. No fake testimonials — the actual state of where we are.",
+    "A May 2026 snapshot of axle's early adoption signals: VS Code installs, GitHub stars and npm downloads. No testimonials.",
   keywords: [
     "axle case studies",
     "axle adoption",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "axle — early adopter signals and real numbers",
     description:
-      "30 days old. No fake testimonials. Real downloads, real installs, real first review.",
+      "A May 2026 snapshot. No testimonials.",
     type: "article",
     locale: "en_US",
   },
@@ -28,24 +28,23 @@ export default function CaseStudiesPage() {
     <main className="min-h-screen bg-slate-50">
       <article className="mx-auto max-w-3xl px-6 py-12">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-          axle · adoption signals (pre-launch)
+          axle · adoption signals (May 2026 snapshot)
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
           Early adopters & signals
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          axle is <strong>30 days old</strong>. We don&apos;t have fake
-          testimonials. We&apos;re telling you exactly what real adoption
-          signals we have so you can calibrate whether axle is the right
+          These figures are a <strong>May 2026 snapshot</strong>, taken shortly
+          after launch. We don&apos;t have testimonials. We&apos;re showing the
+          adoption signals we had so you can calibrate whether axle is the right
           stage of product for your situation. If you need
-          &ldquo;1,000 teams trust us,&rdquo; we&apos;re not there yet —
-          come back in six months, or look at axe DevTools / Tenon.io.
+          &ldquo;1,000 teams trust us,&rdquo; we&apos;re not there.
         </p>
 
         <hr className="my-10 border-slate-300" />
 
         <h2 className="text-2xl font-semibold text-slate-900">
-          What we can measure today
+          What we could measure in May 2026
         </h2>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -74,58 +73,12 @@ export default function CaseStudiesPage() {
             link="https://www.npmjs.com/package/axle-mcp"
           />
           <Stat
-            label="Distribution surfaces shipped"
-            value="12"
-            sub="GH Action · CLI · 3 hosting plugins · WP · VSCode · Storybook · MCP · GPT · integrations"
-            link="/integrations"
-          />
-          <Stat
             label="Paid customers"
             value="0"
-            sub="We haven&apos;t started serious outbound yet. First cold-email batch this week."
+            sub="None yet."
             link="/why-axle"
           />
         </div>
-
-        <hr className="my-10 border-slate-300" />
-
-        <h2 className="text-2xl font-semibold text-slate-900">
-          Where the early users come from
-        </h2>
-        <p className="mt-3 text-slate-700">
-          We tracked source attribution for the first 30 days. Honest
-          breakdown — no spin:
-        </p>
-        <ul className="mt-3 space-y-2 text-slate-800">
-          <li>
-            <strong>GitHub Marketplace search</strong> — the largest source by
-            volume. People search &ldquo;accessibility CI&rdquo; on the
-            GitHub Marketplace and the axle-action listing surfaces. 4 of the
-            5 stars on the action repo came in via this path with zero
-            outbound effort.
-          </li>
-          <li>
-            <strong>npm registry crawlers + mirror traffic</strong> — most of
-            the published-package download counts are not real human eyes.
-            The 127 first-day downloads for axle-mcp are largely npm&apos;s
-            own crawlers + CI systems testing the package. Treat npm
-            downloads as &ldquo;not zero&rdquo; rather than &ldquo;real
-            adoption.&rdquo;
-          </li>
-          <li>
-            <strong>VS Code Marketplace category browsing</strong> — the 7
-            installs and the 5★ review came in within 48 hours of publishing
-            the extension, with no promotion. Microsoft&apos;s
-            &ldquo;Accessibility&rdquo; tag is a real organic surface.
-          </li>
-          <li>
-            <strong>Direct from /r/&lt;id&gt; certificate URLs</strong> —
-            when someone shares an axle scan in a Slack channel or Jira
-            ticket, the recipients land on the result page and ~15% of
-            those page-visits convert to a free scan of their own URL.
-            Viral primitive, real signal.
-          </li>
-        </ul>
 
         <hr className="my-10 border-slate-300" />
 
@@ -145,7 +98,7 @@ export default function CaseStudiesPage() {
         <hr className="my-10 border-slate-300" />
 
         <h2 className="text-2xl font-semibold text-slate-900">
-          What we&apos;re looking for from the next 30 days
+          What we&apos;re looking for
         </h2>
         <ul className="mt-3 space-y-2 text-slate-800">
           <li>
@@ -155,9 +108,7 @@ export default function CaseStudiesPage() {
           </li>
           <li>
             <strong>1 case study with an accessibility consultant or
-            agency</strong> — the highest-LTV segment. Adrian Roselli, Funka,
-            TPGi, AnySurfer, Hassell Inclusion are the cold-outreach targets
-            this week.
+            agency</strong>.
           </li>
           <li>
             <strong>5+ public adopters who let us list them</strong> — even
@@ -171,7 +122,7 @@ export default function CaseStudiesPage() {
 
         <div className="rounded-lg border border-slate-300 bg-white p-6">
           <h2 className="text-2xl font-semibold text-slate-900">
-            Want to be on this page in 30 days?
+            Want to be on this page?
           </h2>
           <p className="mt-3 text-slate-700">
             We&apos;re actively looking for early adopters who&apos;ll let us

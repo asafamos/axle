@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { scanUrl } from "@/lib/scanner";
 import { kv } from "@/lib/billing/kv";
 import { lookupKey } from "@/lib/billing/keys";
+import { INTERNAL_HEADER, internalToken } from "@/lib/internal-token";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -59,6 +60,9 @@ function normalizeSource(raw: unknown): string {
 }
 
 const FREE_WEB_SCAN_LIMIT_PER_DAY = 3;
+// Editor, MCP, plugin and direct API calls without a key. Generous for a
+// person, low enough that nobody can run their scanning on our bill.
+const FREE_API_SCAN_LIMIT_PER_DAY = 50;
 
 function clientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for");
@@ -67,36 +71,50 @@ function clientIp(req: Request): string {
   return realIp?.trim() || "unknown";
 }
 
+/** True for the scan forms on our own pages, whatever `source` they claim. */
+function fromOurPages(req: Request, source: string): boolean {
+  if (source === "web") return true;
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host === req.headers.get("host");
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Web-form rate limit for the free tier. Only applies when source === "web":
- * CLI / Action / plugin traffic already pays the scan cost on their own
- * infra (they run axe-core locally) and don't hit this endpoint in the
- * common case. Requests carrying a Bearer token that is a real, active axle
- * key bypass the limit — the key represents a paid subscription. Any other
- * Bearer value is ignored, so a made-up header cannot skip the limit.
+ * Daily per-IP limit for scans without a paid key. `source` is whatever the
+ * caller says it is, so it never lifts the limit. A key counts when it is a
+ * real, active one (Bearer header, or the cookie saved on /account).
  */
-async function checkWebRateLimit(
+async function checkRateLimit(
   req: Request,
   source: string
 ): Promise<{ allowed: true } | { allowed: false; used: number; limit: number }> {
-  if (source !== "web") return { allowed: true };
+  const token = internalToken();
+  if (token && req.headers.get(INTERNAL_HEADER) === token) {
+    return { allowed: true };
+  }
   const auth = req.headers.get("authorization") ?? "";
-  if (auth.startsWith("Bearer ")) {
-    const record = await lookupKey(auth.slice(7).trim()).catch(() => null);
+  const key = auth.startsWith("Bearer ")
+    ? auth.slice(7).trim()
+    : /(?:^|;\s*)axle_key=([^;]+)/.exec(req.headers.get("cookie") ?? "")?.[1];
+  if (key) {
+    const record = await lookupKey(key).catch(() => null);
     if (record && (record.status === "active" || record.status === "trialing")) {
       return { allowed: true };
     }
   }
   const redis = kv();
   if (!redis) return { allowed: true };
-  const ip = clientIp(req);
+  const web = fromOurPages(req, source);
+  const limit = web ? FREE_WEB_SCAN_LIMIT_PER_DAY : FREE_API_SCAN_LIMIT_PER_DAY;
   const day = new Date().toISOString().slice(0, 10);
-  const key = `axle:rl:scan:${ip}:${day}`;
-  const used = await redis.incr(key).catch(() => 0);
-  await redis.expire(key, 60 * 60 * 36).catch(() => {});
-  if (used > FREE_WEB_SCAN_LIMIT_PER_DAY) {
-    return { allowed: false, used, limit: FREE_WEB_SCAN_LIMIT_PER_DAY };
-  }
+  const counter = `axle:rl:${web ? "scan" : "scan-api"}:${clientIp(req)}:${day}`;
+  const used = await redis.incr(counter).catch(() => 0);
+  await redis.expire(counter, 60 * 60 * 36).catch(() => {});
+  if (used > limit) return { allowed: false, used, limit };
   return { allowed: true };
 }
 
@@ -117,7 +135,7 @@ function explainScanFailure(err: unknown, url: string): string | null {
     return `Could not find "${host}" — check the hostname for typos.`;
   }
   if (
-    /ERR_CONNECTION_REFUSED|ERR_ADDRESS_UNREACHABLE|ERR_CONNECTION_TIMED_OUT|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED/.test(
+    /ERR_TUNNEL_CONNECTION_FAILED|ERR_EMPTY_RESPONSE|ERR_CONNECTION_REFUSED|ERR_ADDRESS_UNREACHABLE|ERR_CONNECTION_TIMED_OUT|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED/.test(
       raw
     )
   ) {
@@ -176,7 +194,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const limit = await checkWebRateLimit(req, source);
+    const limit = await checkRateLimit(req, source);
     if (!limit.allowed) {
       return NextResponse.json(
         {
@@ -192,7 +210,7 @@ export async function POST(req: Request) {
 
     let result: Awaited<ReturnType<typeof scanUrl>>;
     try {
-      result = await scanUrl(normalized);
+      result = await scanUrl(normalized, { publicOnly: true });
     } catch (err) {
       const friendly = explainScanFailure(err, normalized);
       if (friendly) {

@@ -1,7 +1,7 @@
 /**
  * Minimal dependency-free SVG badge generator (shields.io visual style).
- * Used both for our own-brand compliance badges and for a
- * shields.io-compatible endpoint that any consumer can embed.
+ * Used both for our own badge and for a shields.io-compatible endpoint that
+ * any consumer can embed.
  */
 
 export type BadgeInput = {
@@ -79,29 +79,19 @@ export function renderBadgeSvg(input: BadgeInput): string {
 </svg>`;
 }
 
-export type ComplianceStatus =
-  | "passing"
-  | "issues"
-  | "failing"
-  | "pending"
-  | "unknown";
+const STANDARDS = ["WCAG 2.1 AA", "WCAG 2.2 AA"] as const;
 
-export function statusToBadge(
-  status: ComplianceStatus,
-  standard: string = "WCAG 2.1 AA"
-): BadgeInput {
-  switch (status) {
-    case "passing":
-      return { label: standard, message: "passing", color: "brightgreen" };
-    case "issues":
-      return { label: standard, message: "issues", color: "yellow" };
-    case "failing":
-      return { label: standard, message: "failing", color: "red" };
-    case "pending":
-      return { label: standard, message: "pending scan", color: "blue" };
-    default:
-      return { label: standard, message: "unknown", color: "lightgrey" };
-  }
+/**
+ * The badge says which standard a site is working towards. It carries no scan
+ * result, so it must not look like one: the text comes from this list only, and
+ * there is no "passing" state for anyone to claim under our name.
+ */
+export function targetBadge(standard: string | null): BadgeInput {
+  return {
+    label: "accessibility target",
+    message: STANDARDS.find((s) => s === standard) ?? STANDARDS[0],
+    color: "blue",
+  };
 }
 
 /** shields.io endpoint-badge response shape. */
@@ -110,19 +100,9 @@ export type EndpointResponse = {
   label: string;
   message: string;
   color: string;
-  namedLogo?: string;
-  logoSvg?: string;
 };
 
-export function statusToEndpoint(
-  status: ComplianceStatus,
-  standard: string = "WCAG 2.1 AA"
-): EndpointResponse {
-  const b = statusToBadge(status, standard);
-  return {
-    schemaVersion: 1,
-    label: b.label,
-    message: b.message,
-    color: b.color,
-  };
+export function targetEndpoint(standard: string | null): EndpointResponse {
+  const { label, message, color } = targetBadge(standard);
+  return { schemaVersion: 1, label, message, color };
 }

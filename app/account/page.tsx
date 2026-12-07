@@ -235,25 +235,22 @@ export default function AccountPage() {
           <p className="font-semibold">Using the key elsewhere</p>
           <ul className="mt-2 list-disc space-y-1 ps-6">
             <li>
-              <strong>GitHub Action:</strong> add the key as a repo secret
-              <code className="mx-1 rounded bg-white px-1 py-0.5 text-xs">AXLE_API_KEY</code>
-              and pass it to <code className="mx-1 rounded bg-white px-1 py-0.5 text-xs">asafamos/axle-action@v1</code>
-              with the <code>axle-api-key</code> input.
+              <strong>WordPress plugin:</strong> open Tools → Accessibility Checker → Settings
+              and paste the key.
             </li>
             <li>
-              <strong>CLI:</strong>{" "}
-              <code className="rounded bg-white px-1 py-0.5 text-xs">
-                export AXLE_API_KEY=&lt;key&gt;
-              </code>{" "}
-              before running{" "}
-              <code className="rounded bg-white px-1 py-0.5 text-xs">
-                npx axle-cli scan ...
-              </code>
+              <strong>VS Code extension:</strong> set{" "}
+              <code className="rounded bg-white px-1 py-0.5 text-xs">axle.apiKey</code> in your
+              settings.
+            </li>
+            <li>
+              <strong>GitHub Action and CLI:</strong> they do not use an axle key. For AI fixes
+              there, use your own Anthropic key.
             </li>
           </ul>
-          <p className="mt-4 text-xs text-slate-500">
-            Cancel or manage billing via the Stripe receipt we emailed, or
-            reply to that email — we'll handle it.
+          <p className="mt-4 text-xs text-slate-600">
+            Cancel or manage billing via the receipt Polar emailed you, or email
+            info@axlescan.com.
           </p>
         </div>
       </div>

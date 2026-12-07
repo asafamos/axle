@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Book a 15-min demo with axle",
     description:
-      "Run a scan on your actual repo, see Claude open the fix PRs, decide in 15 minutes.",
+      "Run a scan on your actual repo, see Claude's fix suggestions, decide in 15 minutes.",
     type: "article",
     locale: "en_US",
   },
@@ -72,12 +72,9 @@ export default function DemoPage() {
               mergeable for your codebase.
             </li>
             <li>
-              The auto-managed GitHub Issues mode demoed against a demo repo
-              with real violations (your repo too, if you want).
-            </li>
-            <li>
               The MCP server installed live in Claude Desktop / Cursor so you
-              can ask &ldquo;is X compliant&rdquo; from inside your editor.
+              can ask what accessibility issues a page has from inside your
+              editor.
             </li>
             <li>
               5 minutes of you asking adversarial questions. We&apos;d rather
@@ -124,7 +121,7 @@ export default function DemoPage() {
                 Install the GitHub Action →
               </Link>
             </strong>{" "}
-            adds 5 lines to your workflow file.
+            adds one step to your workflow file.
           </li>
           <li>
             <strong>
@@ -132,7 +129,7 @@ export default function DemoPage() {
                 Run a one-off scan →
               </Link>
             </strong>{" "}
-            on the web with your URL, no signup.
+            on the web with your URL, no account needed (you give an email for the report).
           </li>
           <li>
             <strong>

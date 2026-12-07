@@ -16,7 +16,7 @@ export default function TermsPage() {
         </p>
         <h1>Terms of service</h1>
         <p className="text-sm text-slate-500">
-          Last updated: 20 April 2026
+          Last updated: 7 December 2026
         </p>
 
         <h2>1. What axle is</h2>
@@ -32,21 +32,23 @@ export default function TermsPage() {
         <h2>2. Free tier</h2>
         <p>
           The free tier permits unlimited local scans via the CLI and the
-          plugins (they run axe-core on your own infrastructure). The hosted
-          scanner at <code>/api/scan</code> is rate-limited to 3 scans per IP
-          address per UTC day for unauthenticated callers. We may adjust these
+          plugins (they run axe-core on your own infrastructure). The web scan
+          form is limited to 3 scans per IP address per UTC day, and hosted AI
+          fixes without a key to 3 per day. We may also limit other use of the
+          hosted scanner at <code>/api/scan</code>. We may adjust these
           limits without notice; we will not make them less generous for
           already-paying customers within their billing cycle.
         </p>
 
-        <h2>3. Paid tier (Team / Business)</h2>
+        <h2>3. Paid tier (Site / Team / Business)</h2>
         <p>
           Paid subscriptions are processed by Polar (Polar Labs, Inc.) under
           their terms. On successful payment we issue an axle API key by
-          email, scoped to the purchasing email address. The key unlocks
-          unlimited hosted scans, Claude-generated AI fix suggestions via our
-          infrastructure, and the ability to publish verified accessibility
-          statements at <code>/s/&lt;id&gt;</code>. Cancel at any time — you
+          email, scoped to the purchasing email address. The key removes
+          the daily limit on Claude-generated AI fix suggestions via our
+          infrastructure and on authenticated calls to the hosted scanner, and
+          lets you publish accessibility statements at{" "}
+          <code>/s/&lt;id&gt;</code>. Cancel at any time — you
           keep access through the end of the paid period.
         </p>
 

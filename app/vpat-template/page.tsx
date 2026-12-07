@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "VPAT template — what it is, when you need one, how to fill it",
     description:
-      "VPAT 2.4 explained for engineering teams. Section 508 + WCAG 2.2 AA + EN 301 549.",
+      "VPAT 2.5 explained for engineering teams. Section 508 + WCAG 2.2 AA + EN 301 549.",
     type: "article",
     locale: "en_US",
   },
@@ -40,10 +40,10 @@ export default function VPATTemplatePage() {
           A <strong>Voluntary Product Accessibility Template (VPAT)</strong> is
           the document procurement teams ask vendors for to prove their software
           meets accessibility standards. The completed VPAT is called an
-          <em> Accessibility Conformance Report (ACR)</em>. Required for almost
-          all US federal sales (Section 508), increasingly required by EU public
-          tenders (EAA 2025), and standard procurement gating in healthcare,
-          higher education, and large enterprise. This guide covers what each
+          <em> Accessibility Conformance Report (ACR)</em>. Commonly requested in
+          US federal procurement (Section 508), sometimes in EU public tenders
+          (EN 301 549), and often in healthcare, higher education and
+          large-enterprise purchasing. This guide covers what each
           section means, what evidence to attach, and how to use axe-core scan
           output to back up your conformance claims.
         </p>
@@ -83,7 +83,7 @@ export default function VPATTemplatePage() {
         <section id="versions" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">Which version do you use</h2>
           <p className="mt-3 text-slate-700">
-            Current version is <strong>VPAT 2.5</strong> (2024). It comes in five flavours
+            Current version is <strong>VPAT 2.5Rev</strong> (April 2025). It comes in four editions
             depending on which standards your buyer references:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
@@ -104,10 +104,6 @@ export default function VPATTemplatePage() {
               <strong>VPAT 2.5 INT</strong> — international, includes all of the above.
               Most commonly requested for global SaaS.
             </li>
-            <li>
-              <strong>VPAT 2.5 R</strong> — Revised Section 508 only, for federal buyers who
-              don&apos;t need EU coverage.
-            </li>
           </ul>
           <p className="mt-3 text-slate-700">
             <strong>If you don&apos;t know which</strong>: produce the INT
@@ -125,8 +121,8 @@ export default function VPATTemplatePage() {
             <li>
               <strong>Product information</strong> — name, version, contact,
               evaluation date, evaluation methodology. Be specific:{" "}
-              &ldquo;axle web app, v2.3, evaluated 12-Mar-2026 by external IAAP-CPACC
-              certified auditor + axe-core 4.11 CI scans&rdquo; beats &ldquo;web app, internal review&rdquo;.
+              &ldquo;ExampleApp, [version], evaluated [date] by [auditor and
+              credential] + axe-core 4.11 CI scans&rdquo; beats &ldquo;web app, internal review&rdquo;.
             </li>
             <li>
               <strong>Applicable standards</strong> — tick the standards your
@@ -186,7 +182,7 @@ export default function VPATTemplatePage() {
               <strong>Continuous CI evidence</strong> — a link to your CI pipeline
               showing accessibility scans run on every PR. This is the strongest
               defence against &ldquo;but how do you know it&apos;s still
-              compliant after the audit&rdquo;. axle CI history is what we use.
+              compliant after the audit&rdquo;.
             </li>
             <li>
               <strong>Published accessibility statement</strong> with named
@@ -213,8 +209,8 @@ export default function VPATTemplatePage() {
             </li>
             <li>
               <strong>Marking everything &ldquo;Does Not Apply&rdquo;</strong>.
-              Some criteria genuinely don&apos;t apply (3.3.6 if there&apos;s no
-              error correction in your product), but more than 30% of
+              Some criteria genuinely don&apos;t apply (the audio and video
+              criteria if your product has no media), but more than 30% of
               &ldquo;N/A&rdquo; in a VPAT looks like avoidance.
             </li>
             <li>
@@ -227,9 +223,8 @@ export default function VPATTemplatePage() {
               axe-core 4.11 + manual VoiceOver test&rdquo; is better than blank.
             </li>
             <li>
-              <strong>Not signed</strong>. The completed VPAT should be signed
-              by an officer of the company. Unsigned PDFs get rejected by US
-              federal procurement automatically.
+              <strong>Not signed</strong>. Check whether your buyer expects
+              the completed report to be signed, and by whom.
             </li>
           </ul>
         </section>
@@ -254,9 +249,9 @@ export default function VPATTemplatePage() {
           <p className="mt-3 text-slate-700">
             <strong>What axle helps with</strong>: the evidence side.
             Continuous axe-core CI gives you scan reports dated to the day,
-            covering every surface, with every violation tied to a specific WCAG
-            success criterion. Drop the JSON output into your VPAT package as
-            an attachment — the format procurement reviewers prefer.
+            for the URLs you point it at, with violations carrying axe-core&apos;s
+            WCAG rule tags. You can attach the JSON or Markdown report to your
+            VPAT package.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3">
@@ -266,7 +261,7 @@ export default function VPATTemplatePage() {
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
-              Set up VPAT-grade CI →
+              Set up accessibility CI →
             </a>
             <Link
               href="/free-scan"
@@ -278,7 +273,7 @@ export default function VPATTemplatePage() {
               href="/statement"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
-              Generate accessibility statement
+              Generate a Hebrew statement draft
             </Link>
           </div>
         </section>
@@ -292,12 +287,10 @@ export default function VPATTemplatePage() {
             are baked in and the next VPAT looks materially worse.
           </p>
           <p className="mt-3 text-slate-700">
-            The continuous-CI model prevents that. Every PR is scanned, every
-            regression is caught at merge time, the next VPAT is a delta of
-            improvements rather than a list of new failures. That&apos;s also
-            what the EAA market-surveillance authorities, the FTC, and ADA
-            plaintiff firms increasingly look for as evidence of ongoing
-            diligence.
+            The continuous-CI model helps prevent that. Every PR is scanned and
+            automatically detectable regressions are flagged before merge, so
+            the next VPAT is more likely to be a delta of improvements than a
+            list of new failures.
           </p>
           <p className="mt-3 text-slate-700">
             See also:{" "}

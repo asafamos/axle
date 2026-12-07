@@ -88,7 +88,7 @@ export default function OG() {
               maxWidth: 900,
             }}
           >
-            Scan every PR for WCAG 2.1 / 2.2 AA. Real code fixes, not widgets. Lawyer-ready artifacts included.
+            Scan every PR for WCAG 2.1 / 2.2 AA. Code fixes, not widgets. JSON and Markdown reports.
           </div>
         </div>
 

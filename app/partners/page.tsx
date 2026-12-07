@@ -81,26 +81,26 @@ export default function PartnersPage() {
             <li>
               <strong>Accessibility auditors and consultancies</strong> — recommend
               axle to clients as the CI piece between your audits. You charge for
-              the audit; axle handles the continuous monitoring; both are needed.
+              the audit; axle runs the automated checks on each code change; both are needed.
             </li>
             <li>
-              <strong>Web agencies</strong> serving multiple clients. axle is the
-              piece that lets you ship accessible work consistently without
-              hiring a full-time accessibility specialist per project.
+              <strong>Web agencies</strong> serving multiple clients. axle adds an
+              automated accessibility check to every project; it does not
+              replace a specialist&apos;s review.
             </li>
             <li>
               <strong>DevRel professionals</strong> at frameworks (Next.js, React,
               Nuxt, etc.) — your stack guides cite axle alongside the other CI
-              tooling and you earn on every team that adopts.
+              tooling and you earn on every referred team that subscribes.
             </li>
             <li>
               <strong>Content creators</strong> writing about WCAG, EAA 2025, ADA,
-              or Section 508. The 50+ guide pages on this site link well; your
+              or Section 508. The guides on this site link well; your
               content explains the regulation, axle solves the implementation.
             </li>
             <li>
               <strong>Compliance / legal advisors</strong> — when clients ask
-              &ldquo;how do we operationalise this?&rdquo;, axle is the answer.
+              &ldquo;how do we operationalise this?&rdquo;, axle is one part of the answer.
             </li>
           </ul>
         </section>
@@ -207,7 +207,7 @@ export default function PartnersPage() {
               </summary>
               <p className="mt-2 text-sm text-slate-700">
                 Not currently. The Business plan covers most agency needs (unlimited
-                repos, your team manages multiple client accounts). For genuine
+                repos). For genuine
                 white-label or reseller arrangements, email and we&apos;ll discuss
                 terms.
               </p>

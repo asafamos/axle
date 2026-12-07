@@ -251,7 +251,7 @@ defineProps<{ message: string }>()
             Testing with vitest-axe + Playwright
           </h2>
           <p className="mt-3 text-slate-700">
-            Component-level with vitest and <code>@vitest-axe/vitest-axe</code>:
+            Component-level with vitest and <code>vitest-axe</code>:
           </p>
           <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
 {`// ProductCard.test.ts
@@ -339,7 +339,8 @@ jobs:
           <p className="mt-3 text-slate-700">
             For a Vercel / Netlify preview flow, install the{" "}
             <code>axle-vercel-plugin</code> or <code>axle-netlify-plugin</code>{" "}
-            directly so scans run inside the build.
+            and point it at an already-published URL: the scan runs during the build,
+            so it does not test the change being built.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">

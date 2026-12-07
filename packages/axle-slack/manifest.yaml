@@ -8,7 +8,7 @@
 #
 # Replace the placeholder URLs below with your deployment domain if you're
 # self-hosting the OAuth + command handlers. The defaults point at the axle
-# hosted endpoints (axle-iota.vercel.app).
+# hosted endpoints (axlescan.com).
 
 display_information:
   name: axle
@@ -16,20 +16,15 @@ display_information:
   background_color: "#0f766e"
   long_description: |
     axle scans any public URL for WCAG 2.1 / 2.2 AA accessibility violations
-    using axe-core 4.11 — the same engine plaintiff firms run against ADA
-    Title III defendants and the same engine the European Accessibility Act
-    conformance bundles cite. Drop a /axle scan https://example.com command
+    using axe-core 4.11. Drop a /axle scan https://example.com command
     into any channel and get the severity-grouped report posted inline,
-    with a public shareable certificate URL at /r/<id>.
+    with a shareable report link at /r/<id> (kept 30 days).
 
-    Free tier: 5 scans per day per workspace. axle Team ($49/mo) removes
-    the rate limit; axle Business ($299/mo) adds the EU multilingual
-    accessibility-statement pack covering DE, FR, IT, ES, NL, PT, SE, PL,
-    and Hebrew (Israeli תקנה 35).
+    Free to use today; limits may apply.
 
     Source: https://github.com/asafamos/axle
-    Privacy: https://axle-iota.vercel.app/privacy
-    Terms:   https://axle-iota.vercel.app/terms
+    Privacy: https://axlescan.com/privacy
+    Terms:   https://axlescan.com/terms
 
 features:
   bot_user:
@@ -37,14 +32,14 @@ features:
     always_online: true
   slash_commands:
     - command: /axle
-      url: https://axle-iota.vercel.app/api/slack/command
+      url: https://axlescan.com/api/slack/command
       description: Scan a URL for WCAG 2.1 / 2.2 AA violations (axe-core 4.11)
       usage_hint: "scan https://example.com"
       should_escape: false
 
 oauth_config:
   redirect_urls:
-    - https://axle-iota.vercel.app/api/slack/oauth
+    - https://axlescan.com/api/slack/oauth
   scopes:
     bot:
       - commands

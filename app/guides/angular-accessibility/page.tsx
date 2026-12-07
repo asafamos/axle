@@ -122,8 +122,7 @@ export class FieldComponent {
 }`}
           </pre>
           <p className="mt-3 text-slate-700">
-            Use a per-component counter or the upcoming <code>@Input()</code>{" "}
-            signal-based ID helper. Don&apos;t rely on random numbers — SSR will
+            Use a per-component counter. Don&apos;t rely on random numbers — SSR will
             produce hydration mismatches.
           </p>
         </section>

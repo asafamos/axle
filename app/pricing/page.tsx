@@ -5,7 +5,7 @@ import PricingClient from "./client";
 export const metadata: Metadata = {
   title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
   description:
-    "Open: free forever, 1 repo, bring your own Anthropic key. Site: $19/mo — hosted AI fixes for one website, no code or key needed (ideal for WordPress). Team: $49/mo, up to 10 repos. Business: $299/mo, unlimited repos + priority email support. Annual saves ~17%.",
+    "Open: free forever, 1 repo, bring your own Anthropic key. Site: $19/mo — hosted AI fixes for one website, no Anthropic key needed (ideal for WordPress). Team: $49/mo, up to 10 repos. Business: $299/mo, unlimited repos + priority email support. Annual saves up to 20%.",
   keywords: [
     "axle pricing",
     "accessibility CI pricing",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
     description:
-      "Four plans. Open is free forever for 1 repo. Site is $19/mo — hosted AI fixes for one website, no code needed. Team adds multi-repo. Business adds unlimited repos + priority email support.",
+      "Four plans. Open is free forever for 1 repo. Site is $19/mo — hosted AI fixes for one website, no Anthropic key needed. Team adds multi-repo. Business adds unlimited repos + priority email support.",
     type: "website",
     locale: "en_US",
   },
@@ -36,8 +36,8 @@ export default function PricingPage() {
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-700">
           {siteEnabled
-            ? "Four plans. Start free, or unlock hosted AI fixes for a single site from $19/mo — no code, no keys. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves about 17%."
-            : "Three plans. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves about 17% on Team and Business."}
+            ? "Four plans. Start free, or unlock hosted AI fixes for a single site from $19/mo — no CI setup, no Anthropic key. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves up to 20%."
+            : "Three plans. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves about 20% on Team and Business."}
         </p>
 
         <PricingClient siteEnabled={siteEnabled} />
@@ -47,8 +47,7 @@ export default function PricingPage() {
           <ul className="mt-4 list-disc space-y-2 ps-6 text-slate-700">
             <li>WCAG 2.1 / 2.2 AA scanning via axe-core 4.11 (the same engine Microsoft Accessibility Insights and Google Lighthouse use).</li>
             <li>GitHub Action, npm CLI, Netlify / Cloudflare Pages / Vercel / WordPress plugins. Same engine on every surface.</li>
-            <li>Sticky PR comment with violations grouped by severity, downloadable JSON + markdown report artifact.</li>
-            <li>Public compliance badge for your README (passing / issues / failing / pending).</li>
+            <li>Sticky PR comment with severity counts and an impact label on each violation, downloadable JSON + markdown report artifact.</li>
             <li>Hebrew accessibility statement generator (runs locally in your browser, no signup).</li>
             <li>EN 301 549 / EAA / ADA / Section 508 reference guides.</li>
             <li>No runtime overlay widget injection — ever.</li>
@@ -71,7 +70,7 @@ export default function PricingPage() {
             title="AI fixes — what you actually pay for"
             body={
               <>
-                <p>Open uses your own Anthropic key — Claude calls billed to you directly. Team and Business include hosted AI fixes (we manage the key + the prompt cache).</p>
+                <p>Open uses your own Anthropic key — Claude calls billed to you directly. Paid plans include hosted AI fixes (we manage the key + the prompt cache).</p>
                 <p className="mt-2">There is no fixed monthly cap on hosted fixes today. If usage is far outside what a plan is meant for, we will contact you before limiting anything.</p>
               </>
             }
@@ -102,13 +101,13 @@ export default function PricingPage() {
               q="Do you offer a free trial of paid plans?"
               a={
                 <>
-                  Yes — every paid plan starts with a 14-day full refund window.
-                  Try it, cancel within 14 days for any reason and you owe
-                  nothing.{" "}
+                  There is no free trial. Every paid plan has a 14-day full
+                  refund window: cancel within 14 days for any reason and we
+                  refund the payment.{" "}
                   <Link href="/free-scan" className="underline">
                     The free scan
                   </Link>{" "}
-                  also works without any signup if you just want to see what we
+                  also works without an account if you just want to see what we
                   detect.
                 </>
               }
@@ -146,11 +145,11 @@ export default function PricingPage() {
             />
             <Faq
               q="Is there a limit on hosted AI fixes?"
-              a="There is no fixed monthly cap today. If usage is far outside what a plan is meant for, we will contact you before limiting anything. Scans are never metered."
+              a="There is no fixed monthly cap today. If usage is far outside what a plan is meant for, we will contact you before limiting anything. The web scan form allows 3 scans a day; the GitHub Action and CLI run on your own machine with no limit."
             />
             <Faq
               q="Money-back guarantee?"
-              a="14-day no-questions-asked refund on every paid plan. After that, monthly cancellation. No annual lock-in."
+              a="14-day no-questions-asked refund on every paid plan. After that, monthly cancellation. You can cancel anytime; monthly billing has no long-term commitment."
             />
           </div>
         </section>
@@ -160,8 +159,8 @@ export default function PricingPage() {
             Still deciding?
           </h2>
           <p className="mt-2 text-sm text-slate-700">
-            Run a free scan first — no signup, no credit card. Get the full
-            WCAG 2.2 AA report by email and see what axle would catch.
+            Run a free scan first — no account, no credit card. See the
+            findings on the page and get the top issues by email.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link

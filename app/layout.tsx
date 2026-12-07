@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · axle",
   },
   description:
-    "a11y CI for the modern web: scan every PR for WCAG 2.1 / 2.2 AA violations with axe-core, generate real code fixes via Claude, produce lawyer-ready audit artifacts. Built for EAA 2025, ADA Title III, Section 508, and Israeli תקנה 35. Not an overlay widget.",
+    "a11y CI for the modern web: scan every PR for WCAG 2.1 / 2.2 AA violations with axe-core, generate code fix suggestions via Claude, keep JSON and Markdown reports. Built for EAA 2025, ADA Title III, Section 508, and Israeli תקנה 35. Not an overlay widget.",
   keywords: [
     "a11y",
     "accessibility",
@@ -61,14 +61,14 @@ export const metadata: Metadata = {
     siteName: "axle",
     title: "axle — a11y / WCAG 2.2 AA accessibility CI for every PR",
     description:
-      "Ship accessible code, automatically. Every PR scanned for a11y / WCAG violations, real source-code fixes proposed via Claude, lawyer-ready artifacts included.",
+      "Ship accessible code, automatically. Every PR scanned for a11y / WCAG violations, source-code fixes proposed via Claude, JSON and Markdown reports included.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "axle — a11y / WCAG 2.2 AA accessibility CI for every PR",
     description:
-      "Ship accessible code, automatically. Every PR scanned for a11y / WCAG violations, real source-code fixes proposed via Claude.",
+      "Ship accessible code, automatically. Every PR scanned for a11y / WCAG violations, source-code fixes proposed via Claude.",
   },
   robots: { index: true, follow: true },
   alternates: {
@@ -86,14 +86,14 @@ const structuredData = {
       operatingSystem: "Cross-platform",
       url: SITE_URL,
       description:
-        "Continuous WCAG 2.1 / 2.2 AA accessibility compliance for modern web apps. GitHub Action, npm CLI, Netlify, Cloudflare Pages and Vercel plugins scan every PR and propose source-code fixes via Claude. Built for EAA 2025, ADA, and Israeli תקנה 35.",
+        "Automated WCAG 2.1 / 2.2 AA testing for web apps. A GitHub Action scans every PR and can propose code fixes via Claude (with your own Anthropic key); an npm CLI and Netlify, Cloudflare Pages and Vercel build plugins run the same checks. For teams working toward EAA 2025, ADA, and Israeli תקנה 35.",
       offers: [
         {
           "@type": "Offer",
           name: "Open",
           price: "0",
           priceCurrency: "USD",
-          description: "Unlimited scans on 1 repo, PR comments, public badge, Hebrew statement generator, BYO Anthropic key.",
+          description: "Unlimited scans on 1 repo, PR comments, Hebrew statement generator, BYO Anthropic key.",
         },
         {
           "@type": "Offer",
@@ -151,7 +151,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Open plan is free forever: unlimited scans on one repository, PR comments, public badge, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Team plan is $49/month: hosted AI fixes, up to 10 repos, a published statement URL, email support. Business plan is $299/month: unlimited repos and priority email support. No seat counts on any plan.",
+              "Open plan is free forever: unlimited scans on one repository, PR comments, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Team plan is $49/month: hosted AI fixes, up to 10 repos, a published statement URL, email support. Business plan is $299/month: unlimited repos and priority email support. No seat counts on any plan.",
           },
         },
         {
@@ -160,7 +160,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "axle ships as a GitHub Action, an npm CLI (axle-cli), and plugins for Netlify, Cloudflare Pages, Vercel, and WordPress. For the free tier and CI pipelines, scans run on your own infrastructure (GitHub runner, Netlify build, etc.) using the open-source axe-core engine — no signup. The hosted service at axlescan.com is optional and only involved if you use the web scan form, paid AI fixes, or the published statement URL feature.",
+              "axle ships as a GitHub Action, an npm CLI (axle-cli), and plugins for Netlify, Cloudflare Pages, Vercel, and WordPress. For the free tier and CI pipelines, scans run on your own infrastructure (GitHub runner, Netlify build, etc.) using the open-source axe-core engine — no signup. The hosted service at axlescan.com is used by the web scan form, hosted AI fixes, published statement URLs, and the MCP, Slack and editor integrations; the npm CLI also sends an anonymous usage ping, which AXLE_NO_TELEMETRY=1 turns off.",
           },
         },
         {

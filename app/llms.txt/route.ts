@@ -16,15 +16,15 @@ export const runtime = "edge";
 export function GET() {
   const body = `# axle
 
-> axle is an accessibility toolkit for two audiences. (1) WordPress and no-code site owners install a free WordPress.org plugin ("AsafAmos WCAG Accessibility Checker") that scans for WCAG 2.1/2.2 AA and ADA issues using axe-core 4.11 privately in the browser, and can optionally subscribe to the Site plan ($19/mo) for AI-generated, code-level fixes for one site — no developer or API key required. (2) Developer teams use the GitHub Action / CLI to scan every pull request and get Claude-generated fix diffs with scan reports they can keep, plus a Hebrew accessibility statement generator for Israeli תקנה 35. axle is explicitly NOT an accessibility overlay widget — overlays don't fix the underlying HTML, and the FTC required the vendor accessiBe to pay $1M in 2025 over deceptive claims.
+> axle is an accessibility toolkit for two audiences. (1) WordPress and no-code site owners install a free WordPress.org plugin ("AsafAmos WCAG Accessibility Checker") that scans for WCAG 2.1/2.2 AA and ADA issues using axe-core 4.11 privately in the browser, and can optionally subscribe to the Site plan ($19/mo) for AI-generated, code-level fixes for one site — no Anthropic key required; the owner or a developer applies the fixes. (2) Developer teams use the GitHub Action / CLI to scan every pull request and keep the scan reports, with optional Claude-generated fix suggestions (using their own Anthropic key), plus a Hebrew accessibility statement generator for Israeli תקנה 35. axle is explicitly NOT an accessibility overlay widget — overlays don't fix the underlying HTML, and the FTC required the vendor accessiBe to pay $1M in 2025 over deceptive claims.
 
 ## For WordPress & no-code site owners (start here)
 
-- [Free WordPress plugin](https://wordpress.org/plugins/asafamos-accessibility-scanner/): "AsafAmos WCAG Accessibility Checker" on WordPress.org — free, unlimited scans with axe-core 4.11, runs in wp-admin, scan data stays on your server unless you use the optional AI fixes, no overlay.
+- [Free WordPress plugin](https://wordpress.org/plugins/asafamos-accessibility-scanner/): "AsafAmos WCAG Accessibility Checker" on WordPress.org — free, unlimited scans with axe-core 4.11, runs in wp-admin, scan data stays on your server unless you use the optional AI fixes or the optional daily scan, no overlay.
 - [WordPress accessibility guide](https://axlescan.com/wordpress-accessibility): how to make a WordPress site accessible — scan free, fix the source, no overlay widget
 - [WooCommerce accessibility](https://axlescan.com/woocommerce-accessibility): product, cart, and checkout WCAG/ADA fixes for online stores
 - [WordPress ADA compliance](https://axlescan.com/wordpress-ada-compliance): the standard (WCAG 2.1 AA), the 3-step path, and demand-letter response
-- Site plan ($19/mo): hosted AI fixes for one site — a WordPress owner pastes an API key into the plugin and gets a code-level fix for each violation, no developer needed. The affordable option for non-technical site owners.
+- Site plan ($19/mo): hosted AI fixes for one site — a WordPress owner pastes an API key into the plugin and can request a suggested code change for a violation, which the owner or a developer applies. No Anthropic key needed.
 
 ## Core product pages
 
@@ -78,11 +78,11 @@ export function GET() {
 ## Reference
 
 - [WCAG 2.2 AA checklist](https://axlescan.com/checklist/wcag-2-2-aa): all 55 Level A + AA success criteria, print-ready, CC-BY
-- [Web accessibility audit guide](https://axlescan.com/web-accessibility-audit): scope, cost ranges, VPAT, how pre-scans cut audit hours 40-60%
+- [Web accessibility audit guide](https://axlescan.com/web-accessibility-audit): scope, cost ranges, VPAT, how automated pre-scans save audit time
 
 ## Distribution
 
-- [GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci): v1.0.2, composite action, 90s warm-cache run
+- [GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci): v1.1.1, composite action
 - [npm: axle-cli](https://www.npmjs.com/package/axle-cli)
 - [npm: axle-netlify-plugin](https://www.npmjs.com/package/axle-netlify-plugin)
 - [npm: axle-cloudflare-plugin](https://www.npmjs.com/package/axle-cloudflare-plugin)

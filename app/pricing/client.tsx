@@ -53,7 +53,7 @@ export default function PricingClient({
         >
           Annual
           <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">
-            Save ~17%
+            Save up to 20%
           </span>
         </button>
       </div>
@@ -74,7 +74,6 @@ export default function PricingClient({
             "Unlimited PR scans",
             "axe-core 4.11 engine",
             "Sticky PR comments",
-            "Public compliance badge",
             "Hebrew statement generator",
             "Bring-your-own Anthropic key (AI fixes billed to you)",
           ]}
@@ -97,8 +96,7 @@ export default function PricingClient({
               "Hosted AI fixes — no Anthropic key needed",
               "AI Fix button on every scan result — on the web and inside the WordPress plugin",
               "Hebrew accessibility statement, publishable at a permanent URL",
-              "Public compliance badge",
-              "Unlimited scans",
+              "Unlimited scans from the WordPress plugin",
             ]}
             cta={{
               label:
@@ -116,13 +114,12 @@ export default function PricingClient({
           price={teamPrice}
           cycle={cycle}
           highlight={true}
-          tagline="Most teams. Hosted AI fixes + multi-repo."
+          tagline="Hosted AI fixes + multi-repo."
           saving={cycle === "annual" ? `Save $${teamSaving} / year` : undefined}
           features={[
             "Up to 10 repositories",
             "Hosted AI fixes in the web scan, WordPress plugin and VS Code (the GitHub Action uses your own Anthropic key)",
             "Publish your statement at a permanent public URL",
-            "Auto-managed GitHub Issues (via the Action)",
             "Email support",
             "All Open features",
           ]}
@@ -233,7 +230,7 @@ function Plan(props: {
         <h3 className="text-xl font-bold text-slate-900">{props.tier}</h3>
         {props.highlight ? (
           <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
-            Most popular
+            Recommended
           </span>
         ) : null}
       </div>

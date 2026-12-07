@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free compliance badge for your site",
+  title: "Free accessibility badge for your site",
   description:
-    "Embed a live WCAG 2.1 / 2.2 AA compliance shield on your README or footer. Updates automatically on every axle scan. Free on any tier.",
+    "Embed a shield naming the accessibility standard you work to on your README or footer. It does not read scan results yet. Free.",
   openGraph: {
-    title: "axle compliance badge",
+    title: "axle accessibility badge",
     description:
-      "Prove WCAG compliance with a live, auto-updating shield. Free forever.",
+      "A free shield naming the standard you work to. Not proof of conformance.",
     type: "article",
   },
   alternates: { canonical: "/badge" },

@@ -137,8 +137,8 @@ export default async function CheckoutSuccessPage({
                 >
                   AsafAmos WCAG Accessibility Checker
                 </a>{" "}
-                plugin (version 1.3 or newer): open Tools → AsafAmos
-                Accessibility Scanner → Settings, paste the key, then click{" "}
+                plugin (version 1.3 or newer): open Tools → Accessibility
+                Checker → Settings, paste the key, then click{" "}
                 <strong>Generate AI fix</strong> on any violation.
               </li>
             </ol>

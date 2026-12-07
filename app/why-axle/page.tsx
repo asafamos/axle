@@ -43,11 +43,11 @@ export default function WhyAxlePage() {
         <hr className="my-10 border-slate-300" />
 
         <h2 className="text-2xl font-semibold text-slate-900">
-          The four reasons people actually upgrade
+          What axle adds on top of the free scanners
         </h2>
 
         <h3 className="mt-8 text-xl font-bold text-slate-900">
-          1. Claude-generated source-code fix PRs
+          1. Claude-generated fix suggestions
         </h3>
         <p className="mt-2 text-slate-700">
           Every scanner gives you a list of violations.{" "}
@@ -56,28 +56,22 @@ export default function WhyAxlePage() {
           <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">label not associated with input</code>. Great. Now someone has to fix all of that.
         </p>
         <p className="mt-3 text-slate-700">
-          As an illustration, assume <strong>22 minutes</strong> of developer time per fix (our estimate, not a measured benchmark). At 47 violations and $100/hr loaded engineering rate, that&apos;s <strong>$1,720 of engineering work</strong> per scan. The first scan on most apps surfaces 30-120 violations. The math gets ugly fast.
+          As an illustration, assume <strong>22 minutes</strong> of developer time per fix (our estimate, not a measured benchmark). At 47 violations and $100/hr loaded engineering rate, that&apos;s <strong>$1,720 of engineering work</strong> per scan. The math adds up fast.
         </p>
         <p className="mt-3 text-slate-700">
           axle paid plans give you hosted Claude fix suggestions in the web scan,
-          the WordPress plugin and VS Code (in the GitHub Action, AI fixes use your own Anthropic key), plus the <Link className="underline hover:text-slate-900" href="https://github.com/asafamos/axle/blob/main/packages/axle-action/action.yml" target="_blank"><code>create-issues</code> mode</Link>{" "}
-          that opens / updates / closes a GitHub Issue per violation with the
-          AI-suggested diff in the body. Teams triage in their existing board
-          (using your tracker&apos;s own GitHub integration, where it has one) instead of in ephemeral
-          PR threads.
+          the WordPress plugin and VS Code (in the GitHub Action, AI fixes use your own Anthropic key).
         </p>
         <p className="mt-3 text-sm text-slate-600">
           <strong>Illustration, not a measurement:</strong> assuming remediation takes
-          ~22 minutes per violation, A 47-violation scan is ~17 hours of engineering at
+          ~22 minutes per violation, a 47-violation scan is ~17 hours of engineering at
           $100/hr = $1,700. Even if Claude&apos;s suggestion saves 30% of
-          that, it&apos;s ~$500 in eng cost recovered per scan — and the
-          team triages in their actual issue board instead of from a
-          one-off PR comment. Your own numbers will differ.
+          that, it&apos;s ~$500 in eng cost recovered per scan. Your own
+          numbers will differ.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          <em>Honest scope:</em> auto-opening real fix <em>PRs</em> (not just
-          Issues) — mapping the AI diff back to the source file — is in
-          development. See{" "}
+          <em>Honest scope:</em> auto-opening real fix <em>PRs</em> —
+          mapping the AI diff back to the source file — is not built yet. See{" "}
           <Link className="underline hover:text-slate-900" href="/roadmap">
             /roadmap
           </Link>{" "}
@@ -97,12 +91,10 @@ export default function WhyAxlePage() {
           The EAA requires service providers to explain, in their terms and conditions or an equivalent document, how the service meets the accessibility requirements. National rules add to this: Germany, for example, requires naming the market surveillance authority.
         </p>
         <p className="mt-3 text-slate-700">
-          axle Business ($299/mo) is being built out as a statement pack
-          covering German, French, Italian, Spanish, Dutch, Portuguese,
-          Swedish, Polish, and Hebrew (Israeli תקנה 35) with per-country
-          authority + escalation pre-filled. Today only a Hebrew draft exists (free,
-          with no authority or escalation section pre-filled); the EU
-          languages are in the rollout pipeline — see{" "}
+          A multilingual statement pack (German, French, Italian, Spanish,
+          Dutch, Portuguese, Swedish, Polish) with per-country authority details
+          is on the roadmap, not built. Today only a Hebrew draft exists (free,
+          with no authority or escalation section pre-filled) — see{" "}
           <Link className="underline hover:text-slate-900" href="/roadmap">
             /roadmap
           </Link>
@@ -114,32 +106,7 @@ export default function WhyAxlePage() {
         </p>
 
         <h3 className="mt-10 text-xl font-bold text-slate-900">
-          3. Auto-managed GitHub Issues per violation
-        </h3>
-        <p className="mt-2 text-slate-700">
-          A PR comment is easy to lose once the PR merges. With{" "}
-          <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
-            create-issues: true
-          </code>
-          , axle opens a deduplicated GitHub Issue per WCAG violation —
-          impact-labelled, AI-fix in the body, target selector + first
-          failing element preserved. When the next scan no longer sees the
-          violation, axle auto-closes the issue with a comment linking to the
-          fixing commit.
-        </p>
-        <p className="mt-3 text-slate-700">
-          Net effect: your team triages accessibility in the same board as
-          everything else (using your tracker&apos;s own GitHub integration, where it has one) instead of in an ephemeral PR thread. Treat it like
-          Renovate but for WCAG.
-        </p>
-        <p className="mt-3 text-sm text-slate-600">
-          <strong>Illustration, not a measurement:</strong> if someone on your team
-          spends a few hours a month copying violations from PR comments into
-          a tracker, <code>create-issues</code> removes that work.
-        </p>
-
-        <h3 className="mt-10 text-xl font-bold text-slate-900">
-          4. MCP server for Claude Desktop / Cursor / Cline
+          3. MCP server for Claude Desktop / Cursor / Cline
         </h3>
         <p className="mt-2 text-slate-700">
           New surface, shipped May 2026. <Link className="underline hover:text-slate-900" href="/mcp">axle-mcp</Link> is a Model Context Protocol server for WCAG scanning (Deque and others publish MCP servers too). Wire it into any MCP-compatible agent in two lines:
@@ -155,11 +122,11 @@ export default function WhyAxlePage() {
 }`}
         </pre>
         <p className="mt-3 text-slate-700">
-          Now Claude can scan a URL during code review, explain a violation with WCAG mapping, and propose remediation patterns — all in chat, no context-switching to a CLI. For teams using Cursor / Claude Desktop as their primary surface, this is one way to get accessibility into the loop without breaking flow.
+          Now Claude can scan a URL during code review, get each failing rule with its WCAG tags and documentation link, and suggest a fix — all in chat, no context-switching to a CLI. For teams using Cursor / Claude Desktop as their primary surface, this is one way to get accessibility into the loop without breaking flow.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          Setup takes one line in your MCP config. The free tier works without an
-          API key (the hosted web scanner allows 3 scans a day); an API key removes the limit.
+          Setup is a few lines in your MCP config. No API key is needed. The
+          3-a-day limit applies to the web scan form; we may add limits to other use.
         </p>
 
         <hr className="my-12 border-slate-300" />
@@ -182,7 +149,7 @@ export default function WhyAxlePage() {
           </li>
           <li>
             <strong>You believe an overlay widget fixes accessibility.</strong>{" "}
-            It doesn&apos;t. <Link className="underline hover:text-slate-900" href="/why-not-overlay">Here&apos;s the FTC settlement</Link>.
+            An overlay script cannot repair your source code. <Link className="underline hover:text-slate-900" href="/why-not-overlay">See the FTC&apos;s accessiBe settlement</Link>.
           </li>
         </ul>
 
@@ -192,10 +159,10 @@ export default function WhyAxlePage() {
           The honest social-proof signal
         </h2>
         <p className="mt-3 text-slate-700">
-          axle launched in <strong>April 2026</strong>. As of writing: 12 distribution surfaces shipped (GitHub Action, npm CLI, 3 hosting plugins, WordPress plugin, VSCode extension, Storybook addon, MCP server, ChatGPT GPT, integrations recipes). <strong>0 paid customers yet</strong>. We&apos;re telling you that because if you&apos;re looking for &ldquo;1,000 teams trust us,&rdquo; we don&apos;t have that signal yet.
+          axle launched in <strong>April 2026</strong>. As of writing it ships as a GitHub Action, an npm CLI, 3 hosting plugins, a WordPress plugin, a VS Code extension, a Storybook addon, an MCP server and integration recipes. <strong>0 paid customers yet</strong>. We&apos;re telling you that because if you&apos;re looking for &ldquo;1,000 teams trust us,&rdquo; we don&apos;t have that signal yet.
         </p>
         <p className="mt-3 text-slate-700">
-          What we do have: the FTC settled against accessiBe for $1M in January 2025; EAA 2025 enforcement kicked in June 2025; UsableNet counted more than 5,000 ADA digital accessibility lawsuits in 2025 (3,195 federal). The tooling that exists for handling these regulatory pressures is either overlay widgets that don&apos;t fix your source code, manual audits, or free-and-DIY (Pa11y, axe-core CLI, no support, no statements, no AI). axle is the middle tier for teams that need to ship and not get sued.
+          What we do have: the FTC settled against accessiBe for $1M in January 2025; EAA 2025 enforcement kicked in June 2025; UsableNet counted more than 5,000 ADA digital accessibility lawsuits in 2025 (3,195 federal). Other options include overlay widgets that don&apos;t change your source code, manual audits, commercial platforms, and free DIY tools such as Pa11y and the axe-core CLI. axle is aimed at small teams that want fix suggestions in their workflow.
         </p>
 
         <hr className="my-12 border-slate-300" />
@@ -203,7 +170,7 @@ export default function WhyAxlePage() {
         <div className="rounded-lg border border-slate-300 bg-white p-6">
           <h2 className="text-2xl font-semibold text-slate-900">Try the free tier first</h2>
           <p className="mt-3 text-slate-700">
-            One repo, unlimited scans, all the same axe-core 4.11 engine. No signup, no credit card. Install the{" "}
+            One repo, unlimited scans, all the same axe-core 4.11 engine. No account, no credit card. Install the{" "}
             <Link className="underline hover:text-slate-900" href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci" target="_blank">
               GitHub Action
             </Link>{" "}
@@ -224,7 +191,7 @@ export default function WhyAxlePage() {
               href="/case-studies"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-900 hover:bg-slate-100"
             >
-              See real adopter signals
+              See early adoption signals
             </Link>
           </div>
           <p className="mt-4 text-sm text-slate-600">

@@ -78,7 +78,7 @@ share the /r/<id> permalink so the user can open the full report.`}
             Claude tool-use setup (Anthropic API)
           </h2>
           <p className="mt-3 text-slate-700">
-            Claude&apos;s tool-use API takes the OpenAPI spec inline. Minimal
+            Claude&apos;s tool-use API takes a JSON tool definition. Minimal
             example using <code>@anthropic-ai/sdk</code>:
           </p>
           <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
@@ -148,14 +148,13 @@ async function runAxleScan(url: string) {
             Anti-abuse + rate limits
           </h2>
           <p className="mt-3 text-slate-700">
-            Anonymous use can be rate limited (the web form allows <strong>3 scans / day / IP</strong>).
-            For higher volume, get a paid plan and pass the API key as{" "}
-            <code>Authorization: Bearer &lt;key&gt;</code>{" "}
-            with each request — the rate limit is removed.
+            The web scan form allows <strong>3 scans / day / IP</strong>. Limits
+            on direct API calls may apply or change. Paid-plan keys are passed as{" "}
+            <code>Authorization: Bearer &lt;key&gt;</code>.
           </p>
           <p className="mt-3 text-slate-700">
-            Internal hostnames (localhost, *.local, *.test, IP addresses)
-            are rejected. Public URLs only.
+            Use public URLs only. Results for localhost and private-network
+            addresses are not stored.
           </p>
         </section>
 
@@ -169,7 +168,7 @@ async function runAxleScan(url: string) {
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>{" "}
-            and we&apos;ll feature it in our docs / certified directory. The
+            and we&apos;ll feature it on the site. The
             partner program ({" "}
             <Link href="/partners" className="underline">
               /partners

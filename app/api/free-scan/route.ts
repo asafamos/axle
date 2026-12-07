@@ -185,7 +185,7 @@ export async function POST(req: Request) {
   // Run the scan now.
   let result;
   try {
-    result = await scanUrl(parsed.toString());
+    result = await scanUrl(parsed.toString(), { publicOnly: true });
   } catch (err) {
     console.warn(
       `[free-scan] scan failed for ${parsed.hostname}: ${err instanceof Error ? err.message : String(err)}`,

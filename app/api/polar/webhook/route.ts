@@ -11,8 +11,10 @@ export const runtime = "nodejs";
 /**
  * Polar webhook. Events we act on:
  * - subscription.created → provision API key + email customer.
- * - subscription.active / updated → sync status.
- * - subscription.canceled / revoked → mark canceled.
+ * - subscription.active / updated / canceled → sync status. A cancelled
+ *   subscription stays "active" until the paid period ends, as the terms
+ *   promise.
+ * - subscription.revoked → mark canceled; access ends now.
  *
  * Signature verification uses the shared secret stored in
  * POLAR_WEBHOOK_SECRET. Polar uses the Standard Webhooks spec, so we pass
@@ -54,7 +56,8 @@ export async function POST(req: Request) {
         break;
       }
       case "subscription.active":
-      case "subscription.updated": {
+      case "subscription.updated":
+      case "subscription.canceled": {
         const sub = event.data as PolarSubscription;
         const customerId = sub.customerId || sub.customer?.id;
         if (customerId) {
@@ -62,7 +65,6 @@ export async function POST(req: Request) {
         }
         break;
       }
-      case "subscription.canceled":
       case "subscription.revoked": {
         const sub = event.data as PolarSubscription;
         const customerId = sub.customerId || sub.customer?.id;

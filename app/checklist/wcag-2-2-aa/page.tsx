@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WCAG 2.2 AA checklist — 55 success criteria, print-ready",
     description:
-      "The complete Level A + AA success criteria list with plain-English test steps. Free, always updated.",
+      "The complete Level A + AA success criteria list with plain-English test steps. Free.",
     type: "article",
     locale: "en_US",
   },
@@ -56,7 +56,7 @@ const CRITERIA: Criterion[] = [
   // 2. Operable
   { id: "2.1.1", title: "Keyboard", level: "A", test: "All functionality is operable with the keyboard alone." },
   { id: "2.1.2", title: "No Keyboard Trap", level: "A", test: "Keyboard focus never gets stuck in a component." },
-  { id: "2.1.4", title: "Character Key Shortcuts", level: "A", test: "Single-key shortcuts (e.g., \"s\" to save) are either off by default or remappable." },
+  { id: "2.1.4", title: "Character Key Shortcuts", level: "A", test: "Single-key shortcuts (e.g., \"s\" to save) can be turned off or remapped, or work only while their component has focus." },
   { id: "2.2.1", title: "Timing Adjustable", level: "A", test: "Time limits are adjustable, extendable, or can be turned off (exceptions for real-time events)." },
   { id: "2.2.2", title: "Pause, Stop, Hide", level: "A", test: "Moving, blinking, auto-updating content can be paused." },
   { id: "2.3.1", title: "Three Flashes or Below Threshold", level: "A", test: "No content flashes more than 3 times per second." },
@@ -106,7 +106,7 @@ export default function WcagChecklistPage() {
       <div className="mx-auto max-w-4xl px-6 py-12 print:py-4">
         <header className="mb-8 print:mb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Free resource · CC-BY · Always updated
+            Free resource · CC-BY
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             WCAG 2.2 Level AA checklist

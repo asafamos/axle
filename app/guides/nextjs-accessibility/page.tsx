@@ -187,9 +187,9 @@ export default async function LocaleLayout({ children, params }) {
             the page. For screen-reader users this is a disorientation.
           </p>
           <p className="mt-3 text-slate-700">
-            Next.js 14+ partially handles this via the <code>focus-visible</code> hints on
-            route changes, but for visually-hidden skip links and heading-focus patterns
-            you still need manual focus management. A common pattern:
+            Next.js has a built-in route announcer that announces the new page to
+            screen readers, but for skip links and heading-focus patterns you still
+            need to manage focus yourself. A common pattern:
           </p>
           <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-xs leading-snug text-slate-100"><code>{`// app/layout.tsx — skip link that jumps to main content
 <body>
@@ -212,9 +212,10 @@ useEffect(() => {
             Heading hierarchy across the App Router tree
           </h2>
           <p className="mt-3 text-slate-700">
-            WCAG 2.4.6 requires headings reflect the information hierarchy. A page must
-            have exactly one <code>h1</code> and heading levels must not skip (no{" "}
-            <code>h1</code> → <code>h3</code>).
+            Headings should reflect the information hierarchy. WCAG does not strictly
+            require exactly one <code>h1</code> or forbid skipped levels, but one{" "}
+            <code>h1</code> and no skips (no <code>h1</code> → <code>h3</code>) is the
+            recommended convention.
           </p>
           <p className="mt-3 text-slate-700">
             The App Router nested layout model makes this tricky. If your root{" "}
@@ -234,7 +235,7 @@ useEffect(() => {
             Dialogs and overlays — the 5 requirements
           </h2>
           <p className="mt-3 text-slate-700">
-            Modal dialogs are where most WCAG violations cluster. If you ship a modal, it
+            Modal dialogs are a common source of accessibility bugs. If you ship a modal, it
             must:
           </p>
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
@@ -246,8 +247,8 @@ useEffect(() => {
           </ol>
           <p className="mt-3 text-slate-700">
             The native <code>&lt;dialog&gt;</code> element handles focus trap and Escape
-            automatically. Use it unless you have a reason not to — most component libraries
-            still hand-roll this and get it wrong.
+            automatically. Use it unless you have a reason not to — hand-rolled versions
+            are easy to get wrong.
           </p>
         </section>
 
@@ -281,7 +282,7 @@ jobs:
           with-ai-fixes: "true"
           anthropic-api-key: \${{ secrets.ANTHROPIC_API_KEY }}`}</code></pre>
           <p className="mt-3 text-slate-700">
-            What you get: a sticky PR comment with every violation grouped by severity, a
+            What you get: a sticky PR comment listing the violations with their impact level, a
             downloadable JSON + Markdown report, and a non-zero exit code when violations
             cross the <code>fail-on</code> threshold — which blocks merge if you require
             the check.

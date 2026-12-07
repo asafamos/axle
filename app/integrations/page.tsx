@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "axle integrations — Slack, Linear, Jira, GitHub, GitLab",
   description:
-    "Wire axle WCAG scan results into the tools your team already uses. Slack notifications on scan completion, Linear / Jira issues auto-created from violations, GitHub / GitLab PR comments. Webhook-based, OpenAPI-documented.",
+    "Recipes for getting axle WCAG scan results into the tools your team already uses: GitHub PR comments built in, plus copy-paste examples for Slack, Linear, Jira and GitLab CI.",
   keywords: [
     "axle Slack integration",
     "axle Linear integration",
@@ -62,7 +62,7 @@ export default function IntegrationsPage() {
                   >
                     axle GitHub Action
                   </a>{" "}
-                  posts a sticky comment on every pull request with the full
+                  posts a sticky comment on every pull request with a
                   violation breakdown. AI-fix diffs (with{" "}
                   <code>with-ai-fixes: true</code>) appear inline in the same
                   comment. No setup beyond adding the workflow file.
@@ -78,9 +78,9 @@ export default function IntegrationsPage() {
               <p>
                 Each hosting provider has a dedicated plugin (
                 <code>axle-vercel-plugin</code>, <code>axle-netlify-plugin</code>,{" "}
-                <code>axle-cloudflare-plugin</code>) that runs against the
-                preview URL on every deploy and fails the build on
-                serious-severity regressions. See the{" "}
+                <code>axle-cloudflare-plugin</code>) that scans an
+                already-published URL during the build, before the new deploy is
+                live, and fails the build at your severity threshold. See the{" "}
                 <Link href="/docs" className="underline">
                   docs
                 </Link>{" "}
@@ -113,7 +113,7 @@ export default function IntegrationsPage() {
     fail-on: serious
 
 - if: \${{ failure() && steps.axle.outputs.failing == 'true' }}
-  uses: slackapi/slack-github-action@v2
+  uses: slackapi/slack-github-action@v1
   with:
     channel-id: 'C0XXXXXXX'
     payload: |
@@ -142,29 +142,38 @@ export default function IntegrationsPage() {
             body={
               <>
                 <p>
-                  Parse the JSON output and POST to Linear&apos;s GraphQL API.
+                  Parse the JSON report and POST to Linear&apos;s GraphQL API.
                   Each <strong>serious or critical</strong> violation becomes
-                  a Linear issue tagged <code>a11y</code>. Use the issue title
-                  pattern <code>[a11y] {`<rule_id>`} on{" "}
-                  {`<page_path>`}</code> so duplicates are auto-merged when
-                  the rule appears on the same path next scan:
+                  a Linear issue with your <code>a11y</code> label. This simple
+                  version does not de-duplicate, so decide when to run it:
                 </p>
                 <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-md bg-slate-900 p-3 text-xs text-slate-100">
 {`- uses: asafamos/axle-action@v1
   id: axle
   with:
     url: \${{ secrets.PREVIEW_URL }}
-    json-out: axle-report.json
 
-- if: \${{ steps.axle.outputs.failing == 'true' }}
+- if: \${{ failure() && steps.axle.outputs.failing == 'true' }}
+  env:
+    LINEAR_API_KEY: \${{ secrets.LINEAR_API_KEY }}
+    LINEAR_TEAM_ID: \${{ secrets.LINEAR_TEAM_ID }}
+    LINEAR_A11Y_LABEL: \${{ secrets.LINEAR_A11Y_LABEL }}
   run: |
-    cat axle-report.json | jq -c '.violations[] | select(.impact == "serious" or .impact == "critical")' | while read v; do
-      title="[a11y] $(echo "$v" | jq -r '.id') on /\${{ github.head_ref }}"
-      body=$(echo "$v" | jq -r '"WCAG: " + (.tags | join(", ")) + "\\n\\n" + .help + "\\n\\nFix: " + .helpUrl')
-      curl -s -X POST "https://api.linear.app/graphql" \\
-        -H "Authorization: \${{ secrets.LINEAR_API_KEY }}" \\
+    jq -c '.result.violations[] | select(.impact == "serious" or .impact == "critical")' axle-report.json |
+    while read -r v; do
+      jq -n --argjson v "$v" --arg team "$LINEAR_TEAM_ID" --arg label "$LINEAR_A11Y_LABEL" '{
+        query: "mutation($input: IssueCreateInput!) { issueCreate(input: $input) { success } }",
+        variables: { input: {
+          teamId: $team,
+          labelIds: [$label],
+          title: ("[a11y] " + $v.id),
+          description: ("WCAG: " + ($v.tags | join(", ")) + "\\n\\n" + $v.help + "\\n\\n" + $v.helpUrl)
+        } }
+      }' |
+      curl -s -X POST https://api.linear.app/graphql \\
+        -H "Authorization: $LINEAR_API_KEY" \\
         -H "Content-Type: application/json" \\
-        -d "{\\"query\\":\\"mutation { issueCreate(input: { teamId: \\\\\\"\${{ secrets.LINEAR_TEAM_ID }}\\\\\\", title: \\\\\\"$title\\\\\\", description: \\\\\\"$body\\\\\\", labelIds: [\\\\\\"\${{ secrets.LINEAR_A11Y_LABEL }}\\\\\\"] }) { success } }\\"}"
+        -d @-
     done`}
                 </pre>
               </>
@@ -201,15 +210,13 @@ export default function IntegrationsPage() {
                 </p>
                 <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-md bg-slate-900 p-3 text-xs text-slate-100">
 {`a11y:
-  image: node:20
+  image: node:22
   stage: test
   script:
-    - npx axle-cli scan $PREVIEW_URL --fail-on serious
-    - mv axle-report.json gitlab-a11y-report.json
+    - npx -y playwright@latest install --with-deps chromium
+    - npx -y axle-cli scan "$PREVIEW_URL" --fail-on serious --json-out gitlab-a11y-report.json
   artifacts:
     when: always
-    reports:
-      junit: gitlab-a11y-report.json
     paths:
       - gitlab-a11y-report.json`}
                 </pre>
@@ -227,7 +234,6 @@ export default function IntegrationsPage() {
             <li>Native Linear / Jira / Asana app — same idea, no copy-paste</li>
             <li>Webhook endpoint per axle account — POST scan results to your own URL</li>
             <li>Datadog / Honeycomb / Sentry export — accessibility regressions as observability events</li>
-            <li>Storybook addon — scan stories during dev</li>
           </ul>
           <p className="mt-3 text-sm text-slate-700">
             Vote / request priority by emailing{" "}

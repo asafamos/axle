@@ -58,8 +58,9 @@ export default function McpPage() {
               </code>
             </strong>{" "}
             — Renders the URL in headless Chromium, runs axe-core 4.11, returns
-            violations grouped by severity (critical / serious / moderate /
-            minor) plus a public shareable certificate URL at{" "}
+            violations sorted by severity (critical / serious / moderate /
+            minor) plus, for public pages, a shareable report link (kept 30
+            days) at{" "}
             <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
               /r/&lt;id&gt;
             </code>
@@ -75,8 +76,8 @@ export default function McpPage() {
             <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
               color-contrast
             </code>
-            ), returns the WCAG criteria, ADA / EAA framing, and the Deque
-            University remediation patterns.
+            ), returns a link to the Deque University page for that rule, with a
+            short note on scope.
           </li>
         </ul>
 
@@ -155,18 +156,18 @@ export default function McpPage() {
           Once installed, in any MCP-connected chat just ask:
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-slate-800">
-          <li>Is <code>https://example.com</code> ADA compliant?</li>
-          <li>Scan <code>https://stripe.com/pricing</code> for WCAG 2.2 AA violations.</li>
+          <li>What accessibility issues does <code>https://example.com</code> have?</li>
+          <li>Scan <code>https://your-site.com/pricing</code> for WCAG 2.2 AA violations.</li>
           <li>Audit <code>https://staging.acme.com</code> and explain the top 3 issues.</li>
         </ul>
 
         <h2 className="mt-10 text-2xl font-semibold text-slate-900">
-          Removing the rate limit
+          Limits and API keys
         </h2>
         <p className="mt-2 text-slate-700">
-          Anonymous use of the hosted scanner can be rate limited (the web form allows 3 scans a day). To remove the limit, get an API key
+          The web scan form allows 3 scans a day. The MCP server needs no API key today, though we may add limits. If you have a key
           from <Link className="underline hover:text-slate-900" href="/pricing">/pricing</Link>{" "}
-          and add it to the MCP config:
+          you can add it to the MCP config:
         </p>
         <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
 {`{
@@ -175,7 +176,7 @@ export default function McpPage() {
       "command": "npx",
       "args": ["-y", "axle-mcp"],
       "env": {
-        "AXLE_API_KEY": "sk_axle_..."
+        "AXLE_API_KEY": "axle_live_..."
       }
     }
   }
@@ -187,17 +188,17 @@ export default function McpPage() {
         </h2>
         <ul className="mt-3 space-y-2 text-slate-800">
           <li>
-            <strong>Same engine as the GitHub Action.</strong> What you see in
-            chat is exactly what the CI will block on PR — no surprises when a
-            scan in chat passes but a scan in CI fails.
+            <strong>Same engine as the GitHub Action.</strong> Both use
+            axe-core, though results can differ with the environment and the
+            state of the page being scanned.
           </li>
           <li>
-            <strong>Public shareable certificate URLs.</strong>{" "}
+            <strong>Shareable report links.</strong>{" "}
             <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
               /r/&lt;id&gt;
             </code>{" "}
-            is a permanent public report you can paste into a Jira ticket, a
-            sales-engineering doc, or an EAA conformance bundle.
+            is a public report you can paste into a ticket. It is deleted after
+            30 days and is not a certificate.
           </li>
           <li>
             <strong>No local Chromium.</strong> Runs against the hosted scanner
@@ -209,7 +210,8 @@ export default function McpPage() {
             <Link className="underline hover:text-slate-900" href="https://www.npmjs.com/package/axle-cli" target="_blank">
               axle-cli
             </Link>
-            {" "}— same project, same engine, no network.
+            {" "}— same project, same engine, scans on your machine (it sends one
+            anonymous usage ping, which <code>AXLE_NO_TELEMETRY=1</code> turns off).
           </li>
         </ul>
 

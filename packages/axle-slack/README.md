@@ -6,7 +6,7 @@ Run accessibility scans from any Slack channel. Drop:
 /axle scan https://example.com
 ```
 
-into a channel and axle posts the WCAG 2.1 / 2.2 AA violations grouped by severity, plus a public shareable certificate URL at `/r/<id>`.
+into a channel and axle posts the WCAG 2.1 / 2.2 AA violations grouped by severity, plus a shareable report link at `/r/<id>`.
 
 ## Install
 
@@ -14,13 +14,13 @@ There are two paths.
 
 ### Path A — install the hosted app (recommended)
 
-Once the Slack-listed version is live, click **Add to Slack** at <https://axle-iota.vercel.app/slack>. Authorize against your workspace. Done.
+Once the Slack-listed version is live, click **Add to Slack** at <https://axlescan.com/slack>. Authorize against your workspace. Done.
 
-(That listing is in the pipeline — see [adopter signals](https://axle-iota.vercel.app/case-studies) for status.)
+(That listing is not available yet.)
 
 ### Path B — self-host
 
-If you'd rather run your own Slack App instance (e.g. for enterprise-mode deployments, single-tenant data residency, or to avoid axle's free-tier rate limits without buying a plan):
+If you'd rather run your own Slack App instance (e.g. for enterprise-mode deployments or single-tenant data residency):
 
 1. Open <https://api.slack.com/apps> → **Create New App** → **From an app manifest**.
 2. Pick your workspace.
@@ -45,13 +45,13 @@ If you'd rather run your own Slack App instance (e.g. for enterprise-mode deploy
 | `chat:write` | Post scan results back to the channel |
 | `chat:write.public` | Post in channels axle hasn't been invited to (so a one-off `/axle scan` works without an admin step) |
 
-axle does **not** request `channels:history`, `users:read`, or anything that would let it read messages or DMs. The only data leaving Slack is the URL you explicitly type after `/axle scan`.
+axle does **not** request `channels:history`, `users:read`, or anything that would let it read messages or DMs. When you run the command, Slack sends axle the text you typed plus workspace, channel and user identifiers. Installing stores the workspace ID and name, a bot token and the installer's user ID.
 
 ## Data flow
 
 ```
 You: /axle scan https://example.com   (in #design or any channel)
-   ↓ POST https://axle-iota.vercel.app/api/slack/command
+   ↓ POST https://axlescan.com/api/slack/command
    ↓ axle responds with ephemeral "scanning..." within 3s (Slack timeout)
    ↓ async: axle launches headless Chromium, runs axe-core 4.11
    ↓ when scan completes, axle POSTs the result back via response_url
@@ -59,11 +59,11 @@ You: /axle scan https://example.com   (in #design or any channel)
        + button "Full report at /r/<id>"
 ```
 
-Scan results are persisted at `/r/<id>` for 30 days. Free tier limits and pricing apply as elsewhere in axle.
+Scan results are persisted at `/r/<id>` for 30 days. The command is free today; limits may apply.
 
 ## Pricing
 
-Same as the rest of axle: 5 scans/day per workspace on free; Team ($49/mo) and Business ($299/mo) plans remove the limit and add multi-repo features. See <https://axle-iota.vercel.app/pricing>.
+The Slack command is not billed separately. See <https://axlescan.com/pricing>.
 
 ## Honest scope
 

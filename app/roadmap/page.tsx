@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Roadmap — what axle has shipped, what's next, what we're not doing",
   description:
-    "Honest roadmap. Three columns: shipped (and proven), in development, and explicitly out of scope. Updated as things ship.",
+    "Honest roadmap. Three columns: shipped, in development, and explicitly out of scope. Updated as things ship.",
   alternates: { canonical: "/roadmap" },
 };
 
@@ -23,12 +23,8 @@ const SHIPPED: Item[] = [
     body: "Composite action on the Marketplace as asafamos/axle-action. Posts a sticky PR comment with violations, fails the check at configurable severity.",
   },
   {
-    title: "create-issues mode",
-    body: "Opt-in axle-action mode that opens / updates / closes GitHub Issues per violation, deduped by axe rule + first-node selector. Treat it like Renovate, for accessibility.",
-  },
-  {
     title: "Claude fix suggestions in PR comments",
-    body: "With with-ai-fixes: true, the PR comment includes a per-violation diff suggesting how to remediate. Diffs are HTML-level (current → fixed), and apply cleanly for static markup; React/Vue/template-engine apps need a human in the loop for the source mapping.",
+    body: "With with-ai-fixes: true, the PR comment includes a per-violation diff suggesting how to remediate. Diffs are HTML-level (current → fixed); a person maps them back to the source file.",
   },
   {
     title: "axle-mcp Model Context Protocol server",
@@ -44,19 +40,19 @@ const SHIPPED: Item[] = [
   },
   {
     title: "Hosting plugins — Netlify / Cloudflare Pages / Vercel",
-    body: "Build-time integration plugins on npm. Each fails the deploy when violations cross the threshold. Low download counts so far — surface, not yet adopted.",
+    body: "Build-time integration plugins on npm. Each scans a published URL during the build and fails it when violations cross the threshold. Low download counts so far — surface, not yet adopted.",
   },
   {
     title: "WordPress plugin (AsafAmos WCAG Accessibility Checker)",
-    body: "axe-core runs entirely in the WP admin browser via a hidden iframe. Free version on the WordPress.org directory (under review at time of writing).",
+    body: "The manual scan runs in the WP admin browser via a hidden iframe. Free version on the WordPress.org directory.",
   },
   {
     title: "/api/scan + /api/fix hosted endpoints",
-    body: "Public hosted scanner. 3 scans/day/IP free, unlimited with an axle API key. Powers the web /free-scan form, the MCP server, the Slack App, and the ChatGPT GPT.",
+    body: "Public hosted scanner. The web scan form allows 3 scans/day/IP, and hosted fixes without a key 3/day. Powers the web forms, the MCP server and the Slack command.",
   },
   {
-    title: "/r/<id> shareable certificate URLs",
-    body: "Every scan produces a public permalink with custom OG image. 30-day TTL. Used as a viral primitive in cold emails, Jira tickets, EAA conformance bundles.",
+    title: "/r/<id> shareable report URLs",
+    body: "Web scans of public pages get a public permalink with custom OG image. 30-day TTL. Not a certificate.",
   },
   {
     title: "Hebrew accessibility statement generator",
@@ -64,18 +60,22 @@ const SHIPPED: Item[] = [
   },
   {
     title: "OpenAPI 3.1 spec + .well-known/ai-plugin.json",
-    body: "Public API spec at /openapi.yaml. ChatGPT GPT builders, Claude tool-use, OpenAPI→MCP bridges all import from here.",
+    body: "Public API spec at /openapi.yaml. For ChatGPT GPT builders and OpenAPI→MCP bridges.",
   },
 ];
 
 const IN_DEVELOPMENT: Item[] = [
   {
-    title: "Auto-opening fix PRs (not just Issues)",
-    body: "The marketing copy on /why-axle calls out 'Claude opens a PR per violation'. Today, the create-issues mode opens GitHub Issues with the AI fix in the body. The next phase is to map the AI diff back to the source file (HTML / JSX / Vue template) and open a real draft PR. Hard part is the selector→source mapping for templating engines. Plan: ship for static HTML first, then JSX/TSX with a heuristic, then templating engines via plugin contracts.",
+    title: "Auto-opening fix PRs",
+    body: "Not built. The idea is to map the AI diff back to the source file (HTML / JSX / Vue template) and open a draft PR. The hard part is the selector→source mapping for templating engines.",
+  },
+  {
+    title: "create-issues mode (not released)",
+    body: "Code to open and close a GitHub Issue per violation exists in the monorepo copy of the action, but it has not been released in asafamos/axle-action.",
   },
   {
     title: "Slack App (hosted listing)",
-    body: "/slack landing + /axle scan slash command code is shipped (see packages/axle-slack/). The hosted Slack App Directory listing is in the pipeline. Self-host works today.",
+    body: "/slack landing + /axle scan slash command code is shipped (see packages/axle-slack/). The hosted Slack App Directory listing is not available yet. Self-host works today.",
   },
   {
     title: "EU multilingual statement pack",
@@ -87,11 +87,7 @@ const IN_DEVELOPMENT: Item[] = [
   },
   {
     title: "ChatGPT GPT publishing",
-    body: "OpenAPI spec is live (3.1.0, validated). The actual GPT publication is blocked by an OpenAI workspace-side bug on the owner account. Will retry once OpenAI resolves on their side.",
-  },
-  {
-    title: "Reddit account recovery",
-    body: "Posts from u/SwapVideoTeam were auto-filtered by Reddit (looks like a shadowban from posting cadence on a fresh account). Migration plan: post via a different channel until the account is whitelisted via Reddit appeals.",
+    body: "OpenAPI spec is live (3.1.0). The GPT is not published yet.",
   },
 ];
 
@@ -102,11 +98,11 @@ const OUT_OF_SCOPE: Item[] = [
   },
   {
     title: "An accessibility overlay widget",
-    body: "Never. Overlay widgets do not work. The FTC settled accessiBe at $1M in January 2025 specifically for deceptive claims about overlay widgets. axle scans the served HTML — the only thing regulators actually evaluate. See /why-not-overlay.",
+    body: "Never. An overlay script cannot repair your source code. In 2025 the FTC required accessiBe to pay $1M over deceptive claims about its widget. axle checks the rendered page and suggests source fixes. See /why-not-overlay.",
   },
   {
     title: "A managed dashboard with SSO, RBAC, audit logs",
-    body: "axle is a CI tool that uses GitHub / Linear / Jira as the dashboard. If you need a single-pane-of-glass managed dashboard, look at Tenon.io or axe Watcher.",
+    body: "axle is a CI tool that uses GitHub / Linear / Jira as the dashboard. If you need a single-pane-of-glass managed dashboard, look at an enterprise platform such as axe Watcher.",
   },
   {
     title: "A general-purpose AI coding tool",
@@ -126,7 +122,7 @@ export default function RoadmapPage() {
           not doing
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          The single biggest gap between a 30-day-old product and a credible
+          The single biggest gap between a young product and a credible
           one is honesty about scope. Here&apos;s exactly where axle is today.
           Updated as things ship.
         </p>
@@ -135,14 +131,14 @@ export default function RoadmapPage() {
 
         <Section
           title="Shipped"
-          subtitle="Working in production, used by real (early) adopters."
+          subtitle="Released and available today."
           items={SHIPPED}
           tone="green"
         />
 
         <Section
           title="In development"
-          subtitle="Promised in marketing copy, partly built, not 'done'. We&apos;d rather tell you here than have you discover it during a sales call."
+          subtitle="Not done yet. Some items are partly built. We&apos;d rather tell you here than have you discover it during a sales call."
           items={IN_DEVELOPMENT}
           tone="amber"
         />

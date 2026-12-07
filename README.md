@@ -1,6 +1,6 @@
 # axle
 
-Continuous accessibility compliance for the modern web. Scans every PR for WCAG 2.1 / 2.2 AA violations, generates real code fixes with Claude, and produces the legal artifacts your lawyer asks for. Never overlay widgets.
+Continuous accessibility compliance for the modern web. Scans every PR for WCAG 2.1 / 2.2 AA violations, can suggest code fixes with Claude, and writes JSON and Markdown reports you can keep. Never overlay widgets.
 
 ## Deploy
 
@@ -11,7 +11,7 @@ Continuous accessibility compliance for the modern web. Scans every PR for WCAG 
 **Web (Next.js 16):**
 - `/` — compliance-CI landing + live scan + AI fix widget
 - `/statement` — free Hebrew accessibility-statement generator, תקנה 35-aligned
-- `/badge` — free embeddable shields-style compliance badge
+- `/badge` — free embeddable shields-style badge (does not read scan results yet)
 
 **Libraries (`lib/`):**
 - `scanner.ts` — Playwright + axe-core 4.11 scanner (WCAG 2.0/2.1/2.2 A+AA)
@@ -22,14 +22,14 @@ Continuous accessibility compliance for the modern web. Scans every PR for WCAG 
 **API:**
 - `POST /api/scan` — scan a URL
 - `POST /api/fix` — generate a code-fix for a violation
-- `GET /api/badge` — SVG or shields.io-JSON compliance badge
+- `GET /api/badge` — SVG or shields.io-JSON badge (does not read scan results yet)
 
 **CI:**
-- `.github/workflows/a11y.yml` — PR-triggered scan, auto-updating inline comment, artifacts upload, severity gate
+- `.github/workflows/a11y.yml` — PR-triggered scan, auto-updating comment, artifacts upload, severity gate
 - `.github/workflows/a11y-scheduled.yml` — nightly cron over a URL list, auto-opens regression tracking issues
 - `scripts/ci-scan.ts` + `npm run a11y:ci` — local/CI CLI emitting JSON + markdown
 
-**Distribution scaffolds (ready to publish):**
+**Distribution packages:**
 - `packages/axle-action/` — composite GitHub Action for Marketplace (`asafamos/axle-action`)
 - `packages/axle-cli/` — `axle-cli` npm package
 - `packages/axle-netlify/` — `axle-netlify-plugin` Netlify Build Plugin
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: asafamos/axle-action@v1       # coming to Marketplace
+      - uses: asafamos/axle-action@v1
         with:
           url: ${{ github.event.pull_request.head.sha && format('https://preview-{0}.your-domain.dev', github.event.pull_request.number) }}
           fail-on: serious
@@ -69,7 +69,7 @@ jobs:
 
 ## Positioning
 
-axle is a compliance workflow around an axe-core scan, not just a better scanner. The legal pressure (EAA June 2025, ADA Title III lawsuits, חוק שוויון) is the buying trigger; the scanner, AI fixer, PR comment, audit trail, badge, and accessibility statement are the bundle that makes the purchase obvious.
+axle is a compliance workflow around an axe-core scan, not just a better scanner. The legal pressure (EAA June 2025, ADA Title III lawsuits, חוק שוויון) is the buying trigger; the scanner, AI fixer, PR comment, reports, and accessibility statement are the bundle that makes the purchase obvious.
 
 Explicit non-goals:
 - No overlay widgets. Ever. (the FTC required accessiBe to pay $1M over deceptive claims, Jan 2025.)

@@ -24,8 +24,8 @@ info:
   title: axle a11y / WCAG scanner
   description: |
     Scan any public URL for WCAG 2.2 AA accessibility violations using axe-core 4.11.
-    Returns a structured report grouped by severity, plus a public shareable URL
-    (/r/<id>) that anyone can open to see the result.
+    Returns a structured report of violations with their severity. Scans of public
+    pages also get a link (/r/<id>) that anyone with it can open for 30 days.
 
     Used as a tool by ChatGPT GPTs, Claude tool-use applications, and any
     agent framework that wants to answer "is this website accessible?".
@@ -45,9 +45,9 @@ paths:
       summary: Scan a URL for WCAG 2.2 AA accessibility violations
       description: |
         Runs axe-core 4.11 on the URL in headless Chromium and returns the
-        violation report. Each scan produces a public shareable URL at
-        /r/<result_id>. Free tier: 5 scans/day per IP; an axle API key
-        (Bearer) removes the rate limit.
+        violation report. Public pages get a shareable URL at
+        /r/<result_id>, kept 30 days. No API key is required; usage
+        limits may apply.
       requestBody:
         required: true
         content:
@@ -59,7 +59,7 @@ paths:
                 url:
                   type: string
                   format: uri
-                  description: The public URL to scan. Must be http or https. Internal hostnames (localhost, *.local, *.test) are rejected.
+                  description: The URL to scan. Must be a public http or https address.
                   example: "https://example.com"
                 source:
                   type: string
@@ -74,8 +74,8 @@ paths:
                 $ref: '#/components/schemas/ScanResult'
         '400':
           description: Invalid URL or scan failed
-        '429':
-          description: Rate-limited (free tier exceeded)
+        '402':
+          description: Daily limit for calls without a paid key reached
 components:
   schemas:
     ScanResult:
@@ -83,12 +83,15 @@ components:
       properties:
         url:
           type: string
-        scanned_at:
+        scannedAt:
           type: string
           format: date-time
-        engine:
+        title:
           type: string
-          example: "axe-core@4.11.3"
+        passes:
+          type: integer
+        incomplete:
+          type: integer
         result_id:
           type: string
           description: Opaque identifier for the public scan result page
@@ -100,8 +103,6 @@ components:
         summary:
           type: object
           properties:
-            violations:
-              type: integer
             critical:
               type: integer
             serious:

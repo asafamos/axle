@@ -34,11 +34,10 @@ export default function LawyersPage() {
           Dated CI scan reports for the ongoing-compliance part of a settlement
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          When a website-accessibility ADA case settles, the consent decree
-          almost always specifies remediation timelines and ongoing-compliance
-          obligations. The defendant&apos;s side has to demonstrate, six and
-          twelve months later, that they actually did the work and stayed
-          compliant. A CI scanner such as axle produces dated, repeatable scan
+          When a website-accessibility ADA case settles, the settlement or consent
+          decree often sets remediation timelines and ongoing-compliance
+          obligations. Where it does, the defendant&apos;s side may have to
+          demonstrate months later that they actually did the work. A CI scanner such as axle produces dated, repeatable scan
           reports that can support that demonstration; it does not replace an
           audit.
         </p>
@@ -77,8 +76,9 @@ export default function LawyersPage() {
           <p className="mt-3 text-slate-700">
             axle can help with item 3. The client installs axle&apos;s GitHub
             Action; every PR is scanned automatically and produces a dated JSON
-            and Markdown report the client can archive and attach to the
-            periodic reports. It does not replace the third-party audit in
+            and Markdown report the client can download, archive and attach to
+            the periodic reports (GitHub deletes workflow artifacts after the
+            repository&apos;s retention period). It does not replace the third-party audit in
             item 2, and the statement generator produces a Hebrew statement
             (Israeli regulation 35) only; an English one is not built yet. The
             Action is free; hosted AI fixes start at $19/mo.

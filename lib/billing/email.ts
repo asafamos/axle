@@ -211,14 +211,15 @@ export async function sendApiKeyEmail(opts: {
         "How to use it:",
         `• Open ${accountUrl} and paste this key once. It is stored in your browser.`,
         `• On ${site}, scan your site's URL. Every issue gets a Fix button that writes an AI-generated code change.`,
-        "• On WordPress? In the free AsafAmos Accessibility Scanner plugin (version 1.3 or newer), open Tools → AsafAmos Accessibility Scanner → Settings, paste this key, then click \"Generate AI fix\" on any violation.",
+        "• On WordPress? In the free AsafAmos WCAG Accessibility Checker plugin (version 1.3 or newer), open Tools → Accessibility Checker → Settings, paste this key, then click \"Generate AI fix\" on any violation.",
         "• The fixes are code changes for your theme or content, so someone needs to apply them. Reply to this email if you want a hand.",
       ]
     : [
         "How to use it:",
-        "• GitHub Action: add it as the 'AXLE_API_KEY' repo secret, then pass `axle-api-key: ${{ secrets.AXLE_API_KEY }}` to asafamos/axle-action@v1.",
-        "• CLI: `export AXLE_API_KEY=<key>` before running `npx axle-cli scan ...`.",
         `• Web: visit ${accountUrl} and paste the key once to unlock unlimited fixes in the browser.`,
+        "• VS Code: set it as the axle.apiKey setting of the axle extension.",
+        "• WordPress: open Tools → Accessibility Checker → Settings and paste it.",
+        "• The GitHub Action and CLI don't use this key; for AI fixes there, set your own ANTHROPIC_API_KEY.",
       ];
   const howToHtml = isSite
     ? [
@@ -226,16 +227,17 @@ export async function sendApiKeyEmail(opts: {
         `<ol>`,
         `<li>Open <a href="${accountUrl}">${accountUrl}</a> and paste this key once. It is stored in your browser.</li>`,
         `<li>On <a href="${site}">${site}</a>, scan your site's URL. Every issue gets a <strong>Fix</strong> button that writes an AI-generated code change.</li>`,
-        `<li>On WordPress? In the free <strong>AsafAmos Accessibility Scanner</strong> plugin (version 1.3 or newer), open Tools → AsafAmos Accessibility Scanner → Settings, paste this key, then click <strong>Generate AI fix</strong> on any violation.</li>`,
+        `<li>On WordPress? In the free <strong>AsafAmos WCAG Accessibility Checker</strong> plugin (version 1.3 or newer), open Tools → Accessibility Checker → Settings, paste this key, then click <strong>Generate AI fix</strong> on any violation.</li>`,
         `<li>The fixes are code changes for your theme or content, so someone needs to apply them. Reply to this email if you want a hand.</li>`,
         `</ol>`,
       ].join("")
     : [
         `<h3>How to use it</h3>`,
         `<ul>`,
-        `<li><strong>GitHub Action:</strong> add it as the <code>AXLE_API_KEY</code> repo secret, then pass it to <code>asafamos/axle-action@v1</code>.</li>`,
-        `<li><strong>CLI:</strong> <code>export AXLE_API_KEY=&lt;key&gt;</code> before running <code>npx axle-cli scan ...</code>.</li>`,
         `<li><strong>Web:</strong> paste at <a href="${accountUrl}">${accountUrl}</a> once to unlock unlimited fixes in the browser.</li>`,
+        `<li><strong>VS Code:</strong> set it as the <code>axle.apiKey</code> setting of the axle extension.</li>`,
+        `<li><strong>WordPress:</strong> open Tools → Accessibility Checker → Settings and paste it.</li>`,
+        `<li>The GitHub Action and CLI don't use this key; for AI fixes there, set your own <code>ANTHROPIC_API_KEY</code>.</li>`,
         `</ul>`,
       ].join("");
   const { error } = await r.emails.send({
@@ -255,7 +257,7 @@ export async function sendApiKeyEmail(opts: {
       "",
       ...howToText,
       "",
-      `Manage your subscription anytime at ${accountUrl}.`,
+      "To cancel or manage billing, use your Polar receipt or reply to this email.",
       "",
       "If anything's broken, just reply to this email — it goes to a real human. info@axlescan.com",
       "",
@@ -266,7 +268,7 @@ export async function sendApiKeyEmail(opts: {
       `<p>Your API key (copy now — we won't show it again):</p>`,
       `<pre style="background:#f5f5f5;padding:12px;border-radius:6px;font-family:monospace;user-select:all;word-break:break-all;">${opts.apiKey}</pre>`,
       howToHtml,
-      `<p><a href="${accountUrl}">Manage your subscription</a> anytime.</p>`,
+      `<p>To cancel or manage billing, use your Polar receipt or reply to this email.</p>`,
       `<p>If anything's broken, just reply to this email — it goes to a real human at <a href="mailto:info@axlescan.com">info@axlescan.com</a>.</p>`,
       `<p style="color:#888;font-size:12px;">axle provides remediation assistance, not a compliance certificate.</p>`,
     ].join(""),

@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { INTERNAL_HEADER, internalToken } from "@/lib/internal-token";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -23,7 +24,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://axlescan.com";
  *   1. Verify the request signature (HMAC-SHA256 of timestamp + body).
  *   2. Parse the command; reject malformed early with ephemeral message.
  *   3. Acknowledge with an ephemeral "scanning..." block immediately.
- *   4. Spawn the actual scan in the background and POST the rich result
+ *   4. Run the scan with after(), which keeps the function alive once the
+ *      acknowledgement is sent, and POST the rich result
  *      to response_url when it completes (up to 5 follow-up messages
  *      allowed within 30 min, per Slack rules).
  */
@@ -72,26 +74,25 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // --- 3. ack within 3s ----------------------------------------------
-  // Slack times out anything after 3 seconds. Kick off the scan in the
-  // background and return an ephemeral "scanning" placeholder. The real
-  // result lands via response_url after the scan completes (~15-30s).
-  scheduleScanAndRespond(url, responseUrl, { teamId, userId }).catch((err) => {
-    // Best-effort recovery: POST the error back to response_url so the user
-    // sees something. If response_url is dead, silent log.
-    fetch(responseUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        slackInChannel(
-          `:warning: axle scan failed: ${
-            err?.message ?? String(err)
-          }. Try the web form at ${SITE_URL}/free-scan if this keeps happening.`,
+  // Slack times out anything after 3 seconds. The scan runs after the response
+  // is sent (~15-30s) and its result is posted to response_url.
+  after(() =>
+    scanAndRespond(url, responseUrl, { teamId, userId }).catch((err) =>
+      // Best-effort recovery: POST the error back to response_url so the user
+      // sees something. If response_url is dead, there is nowhere to report.
+      fetch(responseUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          slackInChannel(
+            `:warning: axle scan failed: ${
+              err?.message ?? String(err)
+            }. Try the web form at ${SITE_URL}/free-scan if this keeps happening.`,
+          ),
         ),
-      ),
-    }).catch(() => {
-      // Swallow — we already lost the request channel.
-    });
-  });
+      }).catch(() => {}),
+    ),
+  );
 
   return NextResponse.json(
     slackEphemeral(`:mag: Scanning ${url} for WCAG 2.2 AA violations...`),
@@ -144,19 +145,20 @@ function slackInChannel(text: string) {
   };
 }
 
-async function scheduleScanAndRespond(
+async function scanAndRespond(
   url: string,
   responseUrl: string,
   meta: { teamId: string; userId: string },
 ): Promise<void> {
-  // We invoke our own hosted /api/scan endpoint so the scan runs in the
-  // same environment as web / GH Action / VS Code / MCP — same engine, same
-  // rate limits, same persistence.
+  // We invoke our own hosted /api/scan endpoint so the scan runs in the same
+  // environment as the web and editor scans, with the same persistence.
+  const token = internalToken();
   const res = await fetch(`${SITE_URL}/api/scan`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "User-Agent": `axle-slack/0.1 team=${meta.teamId}`,
+      ...(token ? { [INTERNAL_HEADER]: token } : {}),
     },
     body: JSON.stringify({ url, source: "axle-slack" }),
   });
@@ -224,7 +226,7 @@ function renderResultMessage(scannedUrl: string, data: ScanResp) {
           text: {
             type: "mrkdwn",
             text: `:white_check_mark: *${scannedUrl}* passed the axle WCAG 2.2 AA scan.\n\nNo automated violations detected. Manual review by a human auditor is still recommended for full conformance — automated tools catch ~57% of WCAG issues.${
-              permalink ? `\n\n<${permalink}|View certificate page →>` : ""
+              permalink ? `\n\n<${permalink}|View report →>` : ""
             }`,
           },
         },
@@ -272,11 +274,6 @@ function renderResultMessage(scannedUrl: string, data: ScanResp) {
                   text: { type: "plain_text", text: "Full report" },
                   url: permalink,
                   style: "primary",
-                },
-                {
-                  type: "button",
-                  text: { type: "plain_text", text: "How to fix" },
-                  url: `${SITE_URL}/why-axle`,
                 },
               ],
             },

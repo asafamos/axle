@@ -65,8 +65,8 @@ export default function WordPressPage() {
           </h2>
           <p className="mt-3 text-slate-700">
             A WP site is only as accessible as its theme. The default bundled themes
-            (Twenty Twenty-Four, Twenty Twenty-Five) are reasonably accessible — they
-            pass axe-core cleanly on a fresh install. Most commercial themes do not.
+            (Twenty Twenty-Four, Twenty Twenty-Five) are built with accessibility in
+            mind, but scan whichever theme you use.
           </p>
           <p className="mt-3 text-slate-700">
             Common theme-level issues:
@@ -142,19 +142,19 @@ export default function WordPressPage() {
             Forms: Gravity, WPForms, Contact Form 7
           </h2>
           <p className="mt-3 text-slate-700">
-            Contact-form plugins are the #1 source of WCAG violations on WP sites.
-            Accessibility rankings, roughly:
+            Contact forms are a frequent source of WCAG problems. Whichever form
+            plugin you use, check that:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li><strong>Gravity Forms</strong> — best out-of-box. Labels, descriptions, error messages all programmatically associated by default.</li>
-            <li><strong>WPForms</strong> — good for Lite, some weaker patterns in Pro (multi-step forms skip focus).</li>
-            <li><strong>Contact Form 7</strong> — default markup is weak. Needs manual fixes: explicit <code>&lt;label&gt;</code>, <code>aria-describedby</code> for errors.</li>
-            <li><strong>Formidable Forms</strong> — improves with &quot;Accessibility&quot; option turned on, off by default.</li>
+            <li>Every field has an explicit <code>&lt;label&gt;</code>.</li>
+            <li>Error messages are associated with their fields, for example with <code>aria-describedby</code>.</li>
+            <li>Focus moves sensibly between the steps of a multi-step form.</li>
+            <li>Any accessibility option the plugin offers is turned on.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            If a form has a CAPTCHA, make sure it&apos;s accessible: reCAPTCHA v3 is
-            invisible so it&apos;s fine; v2 needs an audio-challenge fallback and often
-            fails when the user is keyboard-only.
+            If a form has a CAPTCHA, make sure it&apos;s accessible: score-based checks such as
+            reCAPTCHA v3 show no challenge; challenge-based ones such as v2 should be
+            tested with a keyboard and a screen reader.
           </p>
         </section>
 
@@ -181,7 +181,7 @@ export default function WordPressPage() {
             <strong>Helpful:</strong>
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
-            <li><strong>Axle Accessibility Scanner</strong> — runs axe-core in your browser inside WP admin. Free tier unlimited. <Link href="/" className="underline">Project home</Link>.</li>
+            <li><strong>AsafAmos WCAG Accessibility Checker</strong> (axle&apos;s plugin) — runs axe-core in your browser inside WP admin. Scans are free. <a href="https://wordpress.org/plugins/asafamos-accessibility-scanner/" target="_blank" rel="noopener" className="underline">WordPress.org page</a>.</li>
             <li><strong>WP Accessibility (by Joe Dolson)</strong> — fixes small issues like adding skip links, removing duplicate IDs.</li>
             <li><strong>Sa11y</strong> — in-page auditor visible to editors while they edit.</li>
           </ul>
@@ -190,10 +190,10 @@ export default function WordPressPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li>
-              <strong>Accessibility overlay widgets</strong> (UserWay, accessiBe,
-              EqualWeb, AudioEye Lite, Equally AI). These inject JavaScript that
-              attempts to &quot;fix&quot; accessibility at runtime — they don&apos;t, and
-              they cost accessiBe a $1,000,000 FTC settlement in January 2025. WP.org
+              <strong>Accessibility overlay widgets</strong> (for example UserWay,
+              accessiBe, EqualWeb). These inject JavaScript that tries to adjust the
+              page at runtime; it does not repair your source. In 2025 the FTC
+              required accessiBe to pay $1,000,000 over deceptive claims. WP.org
               doesn&apos;t ban them, but using one does not by itself make a site meet
               EAA / ADA / תקנה 35 requirements.
             </li>
@@ -211,15 +211,15 @@ export default function WordPressPage() {
             loads the page in a browser iframe and runs axe-core in the browser.
           </p>
           <p className="mt-3 text-slate-700">
-            <strong>Axle&apos;s WordPress plugin</strong> does exactly this — Tools → axle
-            in WP admin, click Scan Now, axe-core 4.11 runs in your admin browser against
+            <strong>Axle&apos;s WordPress plugin</strong> does exactly this — Tools → Accessibility
+            Checker in WP admin, click Scan Now, axe-core 4.11 runs in your admin browser against
             your chosen URL. Zero external calls for the scan itself. Daily WP-Cron scan
             is optional (uses the hosted scanner, requires a public URL).
           </p>
           <p className="mt-3 text-slate-700">
             For dev teams: if your WP site is built with a block theme and deployed via
             Git, you can also put axle in CI just like any other site — point the scanner
-            at your staging URL and fail the build on regressions.
+            at your staging URL and fail the build when it finds violations at your threshold.
           </p>
         </section>
 
@@ -247,7 +247,7 @@ export default function WordPressPage() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://github.com/asafamos/axle/tree/main/packages/axle-wordpress"
+              href="https://wordpress.org/plugins/asafamos-accessibility-scanner/"
               target="_blank"
               rel="noopener"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"

@@ -252,7 +252,7 @@ export default async function PublicResultPage({
 
         <footer className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500">
           Public scan result. axle stores this report for 30 days. Anyone with
-          this URL can view it. No PII collected. axle is not a compliance
+          this URL can view it. axle is not a compliance
           certificate; automated checks miss many issues, so a
           qualified human review is still needed.
         </footer>

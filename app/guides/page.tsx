@@ -181,7 +181,7 @@ const reference: Guide[] = [
     href: "/checklist/wcag-2-2-aa",
     eyebrow: "Checklist",
     title: "WCAG 2.2 AA — printable checklist",
-    blurb: "All 55 success criteria with plain-language engineer-facing descriptions and quick examples.",
+    blurb: "All 55 success criteria with plain-language, engineer-facing test steps.",
   },
   {
     href: "/why-not-overlay",

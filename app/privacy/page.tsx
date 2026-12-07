@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         </p>
         <h1>Privacy policy</h1>
         <p className="text-sm text-slate-500">
-          Last updated: 1 December 2026
+          Last updated: 7 December 2026
         </p>
 
         <h2>Plain-English summary</h2>
@@ -38,17 +38,19 @@ export default function PrivacyPage() {
           </li>
           <li>
             We count usage events (scans, page views, CLI pings) without any
-            personal identifiers — only a rough source tag such as{" "}
-            <code>axle-cli</code> or <code>axle-wordpress</code>.
+            personal identifiers — a rough source tag such as{" "}
+            <code>axle-cli</code> or <code>axle-wordpress</code> and, for visits to
+            our own site, the page path, campaign tags and referring hostname.
           </li>
           <li>
             If you subscribe to a paid plan, we store your email, the hash of
-            your API key, and your subscription status so we can issue keys and
-            grant access. Payments are processed by Polar; we never see your
+            your API key (plus a readable copy for up to about three days, so it
+            can be delivered), and your subscription status so we can issue keys
+            and grant access. Payments are processed by Polar; we never see your
             card details.
           </li>
           <li>
-            If you publish a verified accessibility statement, its contents
+            If you publish an accessibility statement, its contents
             (organization name, coordinator details, etc. that <em>you</em>{" "}
             entered in the generator) are stored and rendered publicly at{" "}
             <code>/s/&lt;id&gt;</code>. That is the point of publishing.
@@ -78,7 +80,7 @@ export default function PrivacyPage() {
         <p>
           When you enter your email on the free-scan pages (including the Hebrew
           one) or in the box under a scan result, we store your email address,
-          the URL you scanned (or, for the box under a result, the counts found
+          the URL you scanned (and, for the box under a result, the counts found
           in it), the date, which page you used and, for that box, your
           browser&apos;s user-agent text. We use this to email you the report.
         </p>
@@ -104,32 +106,43 @@ export default function PrivacyPage() {
           <li>Total scans</li>
           <li>Total scans grouped by source (<code>web</code>, <code>axle-cli</code>, <code>axle-action</code>, <code>axle-netlify</code>, <code>axle-cloudflare</code>, <code>axle-vercel</code>, <code>axle-wordpress</code>, etc.)</li>
           <li>Total page views on the hosted site and the published statement pages</li>
-          <li>Per-IP daily scan count, for rate limiting only — rotates every 36 hours</li>
+          <li>For visits to our own site: the page path, campaign (utm) tags, the referring site&apos;s hostname and whether the visit looked automated</li>
+          <li>Per-IP daily counts of web-form scans, free AI fixes and report requests, for rate limiting only — they expire within about 36 hours</li>
         </ul>
         <p>
           None of this is tied to a named individual. We do not set any
-          third-party analytics cookies. The CLI sends one anonymous ping per
+          third-party analytics cookies. If you save an API key on{" "}
+          <code>/account</code> it is kept in a first-party cookie for up to a
+          year, and your browser&apos;s session storage remembers the campaign tag
+          you arrived with. The CLI sends one anonymous ping per
           scan (<code>{"{source: 'axle-cli', event: 'scan_complete'}"}</code>) which you
           can disable with <code>AXLE_NO_TELEMETRY=1</code>.
         </p>
 
         <h3>Account / billing data (paid plans only)</h3>
         <p>
-          If you subscribe to Team or Business:
+          If you subscribe to a paid plan (Site, Team or Business):
         </p>
         <ul>
           <li>Your email (captured by Polar at checkout and forwarded to us)</li>
           <li>Your Polar customer ID and subscription ID</li>
-          <li>The SHA-256 hash of your axle API key (never the plaintext)</li>
+          <li>The SHA-256 hash of your axle API key. A readable copy is also kept for up to about three days so the key can be delivered, and is emailed to us if delivery fails</li>
           <li>Your plan name and subscription status</li>
         </ul>
         <p>
           Card data is held by Polar. We never receive it.
         </p>
 
+        <h3>Slack app installs</h3>
+        <p>
+          If you install the Slack app, we store the workspace ID and name, the
+          bot token, the bot user ID and the installer&apos;s user ID for one
+          year.
+        </p>
+
         <h3>Published statement contents</h3>
         <p>
-          When you click &quot;Publish verified&quot; on the statement generator,
+          When you publish from the statement generator,
           everything you filled into the form — organization name, coordinator
           details, adjustments list, reporting channels — is stored and made
           publicly available at <code>/s/&lt;id&gt;</code>. Don&apos;t publish
@@ -157,7 +170,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Upstash (Redis)</strong> — keeps aggregated counters, hashed
-            API keys, shared scan results (30 days) and the email records
+            API keys (and the short-lived key copy), shared scan results (30
+            days), published statements, Slack install data and the email records
             described above.
           </li>
           <li>
@@ -169,7 +183,7 @@ export default function PrivacyPage() {
             key after checkout and the scan reports you ask for.
           </li>
           <li>
-            <strong>Anthropic</strong> — when you enable hosted AI fixes, the
+            <strong>Anthropic</strong> — when you request a hosted AI fix, the
             violation text and offending HTML snippet are sent to Anthropic
             Claude for diff generation. Anthropic&apos;s API is{" "}
             <a
@@ -187,14 +201,15 @@ export default function PrivacyPage() {
         <h2>Data retention</h2>
         <ul>
           <li>Per-day scan and view counters: 48 hours.</li>
-          <li>Per-source all-time counters: indefinite, no personal data.</li>
+          <li>Per-day referrer counts: 14 days. Page-path, campaign and automated-visit counts: 100 days.</li>
+          <li>All-time counters by source and by referring hostname: indefinite, no personal data.</li>
           <li>Shared scan results (<code>/r/&lt;id&gt;</code>): 30 days.</li>
           <li>
             Email records from the scan forms: until you ask us to delete them.
           </li>
           <li>Report-limit counters: about a day.</li>
           <li>
-            API key records: lifetime of subscription + 90 days after cancellation.
+            API key records: kept until you ask us to delete them (there is no automatic deletion today).
           </li>
           <li>
             Published statements: indefinite, until you ask us to remove them

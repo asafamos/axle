@@ -36,7 +36,7 @@ export default function ReactAccessibilityPage() {
           React accessibility — a practical WCAG 2.1 AA guide
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          React is a component toolkit, not an accessibility framework. Most accessibility
+          React is a component toolkit, not an accessibility framework. Many accessibility
           problems in React apps are caused by devs writing <code>&lt;div onClick&gt;</code> where
           a <code>&lt;button&gt;</code> belongs, or spreading ARIA attributes without
           understanding what they imply. This guide covers the patterns that come up in
@@ -164,9 +164,10 @@ export function PageFocusManager() {
             Dialogs, menus, and focus traps
           </h2>
           <p className="mt-3 text-slate-700">
-            Most WCAG violations cluster around modal interactions. The native{" "}
-            <code>&lt;dialog&gt;</code> element handles focus trap, Escape key, and
-            backdrop click out of the box. Use it instead of rolling your own:
+            Modal interactions are a common source of accessibility bugs. The native{" "}
+            <code>&lt;dialog&gt;</code> element, opened with <code>showModal()</code>,
+            handles focus containment and the Escape key out of the box. Use it
+            instead of rolling your own:
           </p>
           <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-xs leading-snug text-slate-100"><code>{`function ConfirmDialog({ open, onClose, title, children }) {
   const ref = useRef<HTMLDialogElement>(null);

@@ -189,8 +189,9 @@ export default function ShopifyAccessibilityPage() {
           <p className="mt-3 text-slate-700">
             Once the theme passes across those ~15 representative pages, the rest of the
             catalog tends to inherit the fixes. Add axle to the theme repo&apos;s CI (if
-            you manage it via a Git-linked theme workflow) so any template change
-            that regresses accessibility fails before ship.
+            you manage it via a Git-linked theme workflow), pointed at a preview
+            theme URL, so automatically detectable problems show up before you
+            publish.
           </p>
         </section>
 
@@ -210,18 +211,16 @@ export default function ShopifyAccessibilityPage() {
             <Link href="/statement" className="underline">
               statement generator
             </Link>{" "}
-            produces Hebrew only, for Israeli stores..
+            produces Hebrew only, for Israeli stores.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci"
-              target="_blank"
-              rel="noopener"
+            <Link
+              href="/free-scan"
               className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
             >
               Scan your store free →
-            </a>
+            </Link>
             <Link
               href="/statement"
               className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"

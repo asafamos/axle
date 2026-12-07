@@ -311,7 +311,7 @@ function ScanCounter() {
       <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
       <span>
         <strong className="text-slate-700">{fmt(stats.scans_all_time)}</strong> scans ·{" "}
-        <strong className="text-slate-700">{fmt(stats.fixes_all_time)}</strong> AI fixes shipped
+        <strong className="text-slate-700">{fmt(stats.fixes_all_time)}</strong> AI fixes generated
       </span>
     </p>
   );
@@ -345,8 +345,8 @@ function Hero({
             </h1>
             <p className="mt-5 text-lg text-slate-600">
               axle is the compliance CI for modern websites. GitHub Action scans every PR for
-              WCAG 2.1 / 2.2 AA, Claude suggests code fixes right in the PR, deduped issues land
-              in your tracker, and a free Hebrew accessibility-statement generator covers Israeli regulation 35.
+              WCAG 2.1 / 2.2 AA, Claude can suggest code fixes right in the PR (with your own Anthropic key),
+              and a free Hebrew generator drafts an accessibility statement for Israeli regulation 35.
               Also wired into Claude / Cursor / Cline via{" "}
               <a href="/mcp" className="underline hover:text-slate-900">MCP</a>{" "}
               and Slack via{" "}
@@ -382,8 +382,8 @@ function Hero({
               within 6 days; fixed in PR #16.
             */}
             <p className="mt-3 text-xs text-slate-600">
-              No signup. Real headless browser + axe-core 4.11. ~15s. 3 free scans/day · <a href="#pricing" className="underline hover:text-slate-900">unlimited with Team</a>.
-              {" "}Each scan gets a shareable <code className="rounded bg-slate-200 px-1 py-0.5 font-mono text-xs text-slate-900">/r/&lt;id&gt;</code> URL with a custom OG image.
+              No signup. Real headless browser + axe-core 4.11. ~15s. 3 free scans/day on this form; the GitHub Action and CLI run on your own machine with no scan limit.
+              {" "}Scans of public URLs get a shareable <code className="rounded bg-slate-200 px-1 py-0.5 font-mono text-xs text-slate-900">/r/&lt;id&gt;</code> link (kept 30 days) with a custom OG image.
             </p>
             <ScanCounter />
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
@@ -504,12 +504,12 @@ function FeatureGrid() {
   const features = [
     {
       title: "PR-native compliance check",
-      desc: "Every pull request gets a scan. Violations are posted inline with severity and WCAG rule references. Regressions block merge.",
+      desc: "Every pull request gets a scan. Violations are posted in a PR comment with severity and WCAG rule references. The check fails at the severity you choose, which blocks the merge if you make it required.",
       icon: "🔒",
     },
     {
       title: "Real code fixes, not widgets",
-      desc: "Claude Sonnet proposes surgical diffs per violation. Confidence + human-review flags keep you out of accessiBe territory.",
+      desc: "Claude Sonnet proposes surgical diffs per violation, each with a confidence level and a human-review flag.",
       icon: "🧠",
     },
     {
@@ -524,17 +524,12 @@ function FeatureGrid() {
     },
     {
       title: "Scheduled scans",
-      desc: "Add the ready-made scheduled workflow to scan your production URLs every night and open an Issue when something regresses.",
+      desc: "Run the Action on a cron schedule against your production URL. The run fails when it finds violations at your threshold.",
       icon: "📈",
     },
     {
-      title: "Public compliance badge",
-      desc: "Embed a shield on your site showing live WCAG 2.1 AA status — updated on every scan. Free, even on the free tier.",
-      icon: "🛡️",
-    },
-    {
       title: "Shareable scan results",
-      desc: "Every scan auto-generates a public URL like axlescan.com/r/<id> with a custom OG image. Send to a stakeholder, drop in Slack, link from your accessibility statement. 30-day TTL.",
+      desc: "Web scans of public pages get a link like axlescan.com/r/<id> with a custom OG image. Send it to a stakeholder or drop it in Slack. The link expires after 30 days.",
       icon: "🔗",
     },
   ];
@@ -626,7 +621,7 @@ function IntegrationsStrip() {
     { name: "VS Code Extension", status: "live", href: "https://marketplace.visualstudio.com/items?itemName=asafamos.axle-a11y" },
     { name: "MCP Server (Claude / Cursor / Cline)", status: "live", href: "/mcp" },
     { name: "Storybook Addon", status: "live", href: "https://www.npmjs.com/package/axle-storybook" },
-    { name: "ChatGPT GPT / OpenAPI", status: "live", href: "/gpt" },
+    { name: "OpenAPI (build your own GPT)", status: "live", href: "/gpt" },
     { name: "Slack slash command (/axle scan)", status: "beta", href: "/slack" },
     { name: "Linear / Jira / GitLab recipes", status: "live", href: "/integrations" },
     { name: "Netlify Plugin", status: "live", href: "https://www.npmjs.com/package/axle-netlify-plugin" },
@@ -719,7 +714,6 @@ function PricingPreview() {
       bullets: [
         "Unlimited scans, 1 repo",
         "PR comments + status checks",
-        "Public compliance badge",
         "Hebrew statement generator",
         "BYO Anthropic API key for AI fixes",
       ],
@@ -735,11 +729,10 @@ function PricingPreview() {
       price: "$49",
       sub: "per month",
       bullets: [
+        "Everything in Open",
         "Hosted Claude fix suggestions in the web scan, WordPress plugin and VS Code",
-        "Auto-managed GitHub Issues (Renovate-style)",
-        "MCP server for Claude / Cursor / Cline",
+        "No Anthropic key needed for those hosted fixes",
         "Up to 10 repos / domains",
-        "Scheduled nightly scans (ready-made workflow)",
       ],
       cta: "Subscribe",
       highlight: true,
@@ -873,7 +866,7 @@ function FAQ() {
   const items = [
     {
       q: "Is this just another accessibility overlay?",
-      a: "No — and we're aggressive about it. The FTC required the overlay vendor accessiBe to pay $1M over deceptive claims (January 2025). axle never injects runtime JavaScript into your page. We scan, we suggest source-code diffs, you merge.",
+      a: "No — and we're aggressive about it. The FTC required the overlay vendor accessiBe to pay $1M over deceptive claims (January 2025). axle never injects runtime JavaScript into your page. We scan, we suggest code changes, you apply them.",
     },
     {
       q: "Does it replace a human accessibility audit?",
@@ -889,7 +882,7 @@ function FAQ() {
     },
     {
       q: "Can I use it without signing up?",
-      a: "Yes. The quick scan at the top of this page and the Hebrew statement generator both run without an account. Sign up is only required for CI integration, nightly monitoring, and billing-tracked AI fixes.",
+      a: "Yes. The quick scan at the top of this page and the Hebrew statement generator both run without an account. The GitHub Action and CLI also run without an axle account. A paid plan is only needed for hosted AI fixes beyond the free daily allowance and for publishing a statement URL.",
     },
   ];
   return (
@@ -925,7 +918,7 @@ function Footer() {
               <span className="text-lg tracking-tight">axle</span>
             </div>
             <p className="mt-2 text-sm text-slate-600">
-              Continuous WCAG compliance for the modern web. Real code fixes. No widgets.
+              Continuous automated WCAG checks for the modern web. Code fix suggestions. No widgets.
             </p>
           </div>
           <div>

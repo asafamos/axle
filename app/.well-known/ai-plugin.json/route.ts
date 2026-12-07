@@ -22,7 +22,7 @@ export function GET() {
     description_for_human:
       "Scan any web page for WCAG 2.2 AA accessibility violations. Get a structured report by severity.",
     description_for_model:
-      "Use this tool to check if a website is accessible. Pass a URL; the tool returns a structured report of WCAG 2.2 AA violations grouped by severity (critical / serious / moderate / minor) using the axe-core 4.11 engine. The same engine is used by Lighthouse, Pa11y, Microsoft Accessibility Insights, and the official Deque axe DevTools. Best used when the user asks: is X accessible, does X meet WCAG, what's the WCAG score for X, audit X, scan X for accessibility, etc. Each violation includes the rule ID, the affected HTML, the WCAG success criterion, and a link to the rule documentation. The tool returns a public shareable URL (/r/<id>) for every scan.",
+      "Use this tool to check if a website is accessible. Pass a URL; the tool returns a structured report of WCAG 2.2 AA violations grouped by severity (critical / serious / moderate / minor) using the axe-core 4.11 engine. The same engine is used by Lighthouse, Microsoft Accessibility Insights, and the official Deque axe DevTools. Best used when the user asks: is X accessible, does X meet WCAG, what's the WCAG score for X, audit X, scan X for accessibility, etc. Each violation includes the rule ID, the affected HTML, the WCAG success criterion, and a link to the rule documentation. Scans of public pages also return a shareable URL (/r/<id>), kept 30 days.",
     auth: {
       type: "none",
     },

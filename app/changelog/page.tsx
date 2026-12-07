@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Every release of axle — the accessibility compliance CI for modern websites. Continuous WCAG 2.1 / 2.2 AA scanning, AI code fixes, and lawyer-ready artifacts.",
+    "Every release of axle — the accessibility compliance CI for modern websites. Continuous WCAG 2.1 / 2.2 AA scanning, AI code fix suggestions, and scan reports.",
   alternates: { canonical: "/changelog" },
 };
 
@@ -37,6 +37,7 @@ const ENTRIES: Entry[] = [
       "Issue body includes the WCAG criteria tags, the first failing element HTML and target selector, and the Claude-generated fix diff (when --with-ai-fixes is enabled). Impact tier becomes a label automatically.",
       "Net effect: a11y findings show up in the same triage flow as everything else (Linear / Jira / Notion sync via GitHub's native mirroring) instead of as an ephemeral PR thread.",
       "Shipped /case-studies — pre-launch early adopter signals (7 VSCode installs, 5★ rating, 5 GitHub stars on axle-action) framed honestly so prospects know exactly what stage we're at.",
+      "Correction (December 2026): the create-issues step described above was never released in the published asafamos/axle-action, so @v1 does not open issues.",
     ],
   },
   {
@@ -46,8 +47,8 @@ const ENTRIES: Entry[] = [
     title: "/why-axle sales asset + sharper /compare row",
     body: [
       "New /why-axle landing — the focused sales asset for cold outreach. Leads with the real buyer objection (\"axe-core is free, why pay?\") and answers with four differentiators: Claude-generated source-code fix PRs, auto-managed GitHub Issues, MCP server, and EU multilingual statement pack. ROI math under each.",
-      "Adds an \"When NOT to pay for axle\" honesty section. Costs nothing in conversions we wouldn't have lost anyway, signals trustworthiness to the Adrian Roselli / Funka / TPGi audience we're cold-emailing.",
-      "Updated the axle row on /compare with the MCP server and 10-language statement pack so the comparison page tracks reality.",
+      "Adds an \"When NOT to pay for axle\" honesty section.",
+      "Updated the axle row on /compare with the MCP server so the comparison page tracks reality.",
     ],
   },
   {
@@ -56,7 +57,7 @@ const ENTRIES: Entry[] = [
     tag: "feature",
     title: "axle-mcp — Model Context Protocol server for Claude / Cursor / Cline",
     body: [
-      "Published axle-mcp@0.1.0 to npm — the only Model Context Protocol server for WCAG scanning. Wires axle into Claude Desktop, Cursor, Cline, and Continue.dev with one MCP config block. Two tools: scan_url and explain_violation.",
+      "Published axle-mcp@0.1.0 to npm — a Model Context Protocol server for WCAG scanning. Wires axle into Claude Desktop, Cursor, Cline, and Continue.dev with one MCP config block. Two tools: scan_url and explain_violation.",
       "Launched the /mcp landing page with copy-paste configs for each MCP host. Cross-links from /gpt now point here instead of the old \"native MCP on roadmap\" placeholder.",
       "Bumped OpenAPI spec from 3.0.1 to 3.1.0 because the ChatGPT GPT builder hard-requires 3.1.x, and shortened the /api/scan operation description from 309 chars to 234 to fit the same builder's 300-char limit.",
     ],
@@ -67,7 +68,7 @@ const ENTRIES: Entry[] = [
     tag: "feature",
     title: "axle-storybook addon + VS Code extension",
     body: [
-      "Published axle-storybook@0.1.0 to npm — Storybook addon that runs axe-core 4.11 against every story and surfaces violations in a dedicated panel. Same engine as the CI, so what you see in chat matches what'll block the PR.",
+      "Published axle-storybook@0.1.0 to npm — Storybook addon that runs axe-core 4.11 against every story and surfaces violations in a dedicated panel. Same engine as the CI.",
       "Shipped the axle-a11y VS Code extension to the Microsoft Marketplace (asafamos.axle-a11y@0.1.0). Scan localhost or any URL from the command palette, view the report in a webview, share via /r/<id>.",
       "Added /integrations landing — copy-paste recipes for Slack, Linear, Jira, and GitLab CI. Bridges the gap between axle's JSON output and where your team actually triages.",
     ],
@@ -79,7 +80,7 @@ const ENTRIES: Entry[] = [
     title: "/lawyers vertical + /certified directory",
     body: [
       "Shipped /lawyers — dedicated vertical for ADA Title III defense and plaintiff law firms. Drop-in consent-decree language naming axle alongside Pa11y and Deque axe DevTools. 30% recurring partner program.",
-      "Launched /certified — public directory of WCAG 2.2 AA-verified sites. Network-effect play. Bootstrap entry: axlescan.com with permalink /r/PCFp1QGemnC184g2. 30-day re-verification cycle.",
+      "Launched /certified — a short list of sites whose automated axle scan showed no WCAG 2.2 AA violations. It is not a certification.",
       "ChatGPT GPT + Claude tool-use integration: /openapi.yaml + /.well-known/ai-plugin.json now live, /gpt landing with copy-paste recipes for both LLM ecosystems.",
     ],
   },

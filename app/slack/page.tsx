@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "axle for Slack — /axle scan https://example.com in any channel",
   description:
-    "Add axle to your Slack workspace. Run /axle scan https://example.com in any channel and get a WCAG 2.2 AA accessibility report posted inline with a shareable certificate URL.",
+    "Add axle to your Slack workspace. Run /axle scan https://example.com in any channel and get a WCAG 2.2 AA accessibility report posted inline with a shareable report link.",
   keywords: [
     "axle slack",
     "slack accessibility scanner",
@@ -56,7 +56,7 @@ export default function SlackPage({
           </code>{" "}
           into any channel and axle posts the WCAG 2.1 / 2.2 AA report inline.
           Severity-grouped violations, the top three rules, and a
-          one-click button to the public certificate page at{" "}
+          one-click button to the public report page at{" "}
           <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-sm text-slate-900">
             /r/&lt;id&gt;
           </code>
@@ -111,8 +111,8 @@ export default function SlackPage({
           ) : (
             <>
               <p className="mt-3 text-slate-700">
-                The hosted Slack listing is in the pipeline. While it&apos;s
-                under review, you can self-host:
+                The hosted Slack listing is not available yet. You can
+                self-host:
               </p>
               <ol className="mt-3 list-decimal space-y-1 pl-6 text-slate-800">
                 <li>
@@ -165,7 +165,7 @@ export default function SlackPage({
         <p className="mt-2 text-slate-700">
           Slash command response is posted in the channel where you ran it.
           Severity grid + top-three violations + a one-click button to the
-          full certificate page:
+          full report page:
         </p>
         <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
 {`@you  /axle scan https://example.com
@@ -185,12 +185,10 @@ export default function SlackPage({
         <p className="mt-2 text-slate-700">
           axle requests only the scopes needed to receive a slash command and
           post a reply. It does <strong>not</strong> have access to channel
-          history, DMs, files, or member info. The only data leaving Slack is
-          the URL you explicitly type after{" "}
-          <code className="rounded bg-slate-200 px-1 py-0.5 font-mono text-xs text-slate-900">
-            /axle scan
-          </code>
-          .
+          history, DMs, files, or member info. When you run the command,
+          Slack sends us the text you typed plus workspace, channel and user
+          identifiers. Installing the app stores your workspace ID and name, a
+          bot token and the installer&apos;s user ID.
         </p>
         <p className="mt-3 text-slate-700">
           Full privacy policy:{" "}
@@ -207,8 +205,8 @@ export default function SlackPage({
           Pricing
         </h2>
         <p className="mt-2 text-slate-700">
-          The Slack command uses the same hosted scanner as the web form, which
-          limits anonymous use (3 scans a day). A paid plan removes the limit. See{" "}
+          The Slack command is free today. The 3-a-day limit on the web scan
+          form does not apply to it, though we may add limits. See{" "}
           <Link className="underline" href="/pricing">
             /pricing
           </Link>

@@ -37,8 +37,8 @@ export default function DocsPage() {
           Everything you need to install, configure, and operate axle in CI.
           axle is one engine (axe-core 4.11) shipped through five surfaces —
           GitHub Action, npm CLI, Netlify / Cloudflare Pages / Vercel plugins,
-          and a WordPress plugin. The configuration shape is identical across
-          surfaces so you only learn it once.
+          and a WordPress plugin. Option names differ slightly between
+          surfaces; see each section.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -83,7 +83,7 @@ jobs:
           </pre>
           <p className="mt-3 text-slate-700">
             That&apos;s it. The Action will scan the URL, post a sticky PR
-            comment with violations grouped by severity, and exit non-zero if
+            comment listing the violations with their impact level, and exit non-zero if
             any violation crosses your <code>fail-on</code> threshold. AI
             fixes are off by default — see the AI section below to enable.
           </p>
@@ -98,7 +98,7 @@ jobs:
             </a>
             . Source: <code>asafamos/axle-action</code>. Pin to <code>@v1</code>{" "}
             for major-version stability or to a specific tag like{" "}
-            <code>@v1.1.0</code> for exact reproducibility.
+            <code>@v1.1.1</code> for exact reproducibility.
           </p>
 
           <h3 className="mt-5 text-lg font-bold text-slate-900">Two scan modes</h3>
@@ -164,9 +164,11 @@ axle-cli scan https://example.com`}
             Netlify / Cloudflare Pages / Vercel
           </h2>
           <p className="mt-3 text-slate-700">
-            Each hosting plugin runs the scan against the platform&apos;s
-            preview URL on every deploy and fails the deploy if the threshold
-            is crossed.
+            These plugins run during your build, before the new deploy is
+            live. Point them at an already-published URL: they check what is
+            live there, not the change being built (to scan the change itself,
+            use the Action&apos;s build-and-serve mode). The build fails if the
+            threshold is crossed.
           </p>
 
           <h3 className="mt-4 text-lg font-bold text-slate-900">Netlify</h3>
@@ -178,12 +180,13 @@ axle-cli scan https://example.com`}
 package = "axle-netlify-plugin"
 
   [plugins.inputs]
-  fail-on = "serious"`}
+  url = "https://www.your-site.com"
+  failOn = "serious"`}
           </pre>
 
           <h3 className="mt-4 text-lg font-bold text-slate-900">Cloudflare Pages</h3>
           <p className="mt-2 text-slate-700">
-            Add as a Worker bound to <code>onPostDeploy</code>. See the{" "}
+            Setup notes are in the{" "}
             <a className="underline" href="https://www.npmjs.com/package/axle-cloudflare-plugin" target="_blank" rel="noopener">
               axle-cloudflare-plugin README
             </a>
@@ -192,7 +195,7 @@ package = "axle-netlify-plugin"
 
           <h3 className="mt-4 text-lg font-bold text-slate-900">Vercel</h3>
           <p className="mt-2 text-slate-700">
-            Add a build step in <code>vercel.json</code>:
+            Set <code>AXLE_URL</code> to an already-published URL, then add a build step in <code>vercel.json</code>:
           </p>
           <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
 {`{
@@ -204,19 +207,24 @@ package = "axle-netlify-plugin"
         <section id="wordpress" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">WordPress plugin</h2>
           <p className="mt-3 text-slate-700">
-            Different model — runs in the WP admin via a hidden iframe + the
-            bundled axe-core build. No outbound calls. Install from the
-            WordPress.org plugin directory (search &ldquo;axle&rdquo; or
-            &ldquo;a11y scanner&rdquo;) once approved, or upload the ZIP from
-            the source repo.
+            Different model — the manual scan runs in the WP admin via a hidden
+            iframe + the bundled axe-core build, and sends nothing off your
+            server. The optional daily scan and &ldquo;Generate AI fix&rdquo;
+            use the hosted axle service. Install{" "}
+            <a className="underline" href="https://wordpress.org/plugins/asafamos-accessibility-scanner/" target="_blank" rel="noopener">
+              AsafAmos WCAG Accessibility Checker
+            </a>{" "}
+            from the WordPress.org plugin directory.
           </p>
         </section>
 
         <section id="config" className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">Configuration reference</h2>
           <p className="mt-3 text-slate-700">
-            All inputs accepted by the Action (CLI uses the same flags with
-            <code>--kebab-case</code>):
+            All inputs accepted by the Action. The CLI takes the URL plus{" "}
+            <code>--fail-on</code>, <code>--with-ai-fixes</code>,{" "}
+            <code>--max-ai-fixes</code>, <code>--json-out</code> and{" "}
+            <code>--markdown-out</code>:
           </p>
           <table className="mt-4 w-full border-collapse text-sm">
             <thead>
@@ -240,7 +248,7 @@ package = "axle-netlify-plugin"
               <tr>
                 <td><code>with-ai-fixes</code></td>
                 <td><code>false</code></td>
-                <td>Generate Claude fix diffs in the PR comment. Requires <code>anthropic-api-key</code>.</td>
+                <td>Add Claude fix suggestions to the PR comment. Requires <code>anthropic-api-key</code>.</td>
               </tr>
               <tr>
                 <td><code>max-ai-fixes</code></td>
@@ -299,38 +307,42 @@ package = "axle-netlify-plugin"
           </p>
           <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
 {`{
-  "url": "https://example.com",
-  "scanned_at": "2026-04-27T14:00:00.000Z",
-  "engine": "axe-core@4.11.3",
-  "summary": {
-    "violations": 7,
-    "critical": 1,
-    "serious": 3,
-    "moderate": 2,
-    "minor": 1,
-    "passes": 142
+  "result": {
+    "url": "https://example.com",
+    "scannedAt": "2026-04-27T14:00:00.000Z",
+    "title": "Example Domain",
+    "summary": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "passes": 42,
+    "incomplete": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": ["wcag2aa", "wcag143"],
+        "description": "Rule description from axe-core",
+        "help": "Elements must have sufficient color contrast",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast",
+        "nodes": [
+          {
+            "html": "<button class='cta'>...</button>",
+            "target": [".hero > .cta"],
+            "failureSummary": "Element has insufficient color contrast of 2.85"
+          }
+        ]
+      }
+    ]
   },
-  "violations": [
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "wcag": ["1.4.3"],
-      "help": "Elements must have sufficient color contrast",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast",
-      "nodes": [
-        {
-          "html": "<button class='cta'>...</button>",
-          "target": [".hero > .cta"],
-          "failureSummary": "Element has insufficient color contrast of 2.85"
-        }
-      ]
-    }
-  ]
+  "fixes": {}
 }`}
           </pre>
           <p className="mt-3 text-slate-700">
-            The schema is stable across major versions. WCAG mappings come
-            from axe-core&apos;s own metadata (we don&apos;t re-tag).
+            This is the shape written by the CLI and the Action. WCAG mappings
+            are axe-core&apos;s own rule tags.
           </p>
         </section>
 
@@ -339,9 +351,9 @@ package = "axle-netlify-plugin"
           <p className="mt-3 text-slate-700">
             With <code>with-ai-fixes: true</code> + an Anthropic API key, axle
             sends each violation&apos;s offending HTML and the rule metadata
-            to Claude Sonnet, which returns a unified diff suggestion. The
-            diff appears inline in the PR comment. <strong>axle never commits
-            anything autonomously</strong> — a human reviews and merges (or
+            to Claude Sonnet, which returns a suggested before / after change.
+            It appears in the PR comment. <strong>axle never commits
+            anything autonomously</strong> — a human reviews and applies (or
             edits) the suggestion.
           </p>
           <p className="mt-3 text-slate-700">
@@ -367,26 +379,31 @@ package = "axle-netlify-plugin"
           <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
 {`- uses: asafamos/axle-action@v1
   with:
-    url: https://\${{ github.event.pull_request.head.ref }}-\${{ secrets.VERCEL_PROJECT }}.vercel.app
+    # Vercel shortens long names and replaces characters such as "/" in branch names
+    url: https://\${{ secrets.VERCEL_PROJECT }}-git-\${{ github.head_ref }}-\${{ secrets.VERCEL_SCOPE }}.vercel.app
     fail-on: serious`}
           </pre>
 
           <h3 className="mt-4 text-lg font-bold text-slate-900">
-            Multiple URLs (one job per page)
+            Multiple URLs
           </h3>
           <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-slate-100">
 {`jobs:
   a11y:
-    strategy:
-      matrix:
-        path: [/, /pricing, /signup, /checkout]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: asafamos/axle-action@v1
+      - uses: actions/setup-node@v4
         with:
-          url: \${{ secrets.PREVIEW_BASE }}\${{ matrix.path }}
-          fail-on: serious`}
+          node-version: 22
+      - run: npx -y playwright@latest install --with-deps chromium
+      - run: |
+          status=0
+          for path in / /pricing /signup /checkout; do
+            npx -y axle-cli scan "$BASE$path" --fail-on serious || status=1
+          done
+          exit $status
+        env:
+          BASE: \${{ secrets.PREVIEW_BASE }}`}
           </pre>
 
           <h3 className="mt-4 text-lg font-bold text-slate-900">
@@ -404,10 +421,10 @@ package = "axle-netlify-plugin"
             Authenticated routes
           </h3>
           <p className="mt-2 text-slate-700">
-            For routes that require login, run the Action against a
-            test-user-authenticated preview URL (Playwright fixture) rather
-            than reproducing auth in the Action itself. We&apos;re working on
-            a lightweight cookie-pass-through option for v2.
+            The Action only takes a URL and has no way to log in. For routes
+            that require login, point it at a preview that already serves those
+            pages, or test them with Playwright and{" "}
+            <code>@axe-core/playwright</code>.
           </p>
         </section>
 
@@ -419,11 +436,9 @@ package = "axle-netlify-plugin"
               The Action runs but fails immediately with a Chromium error
             </summary>
             <p className="mt-2 text-sm text-slate-700">
-              This usually means the Playwright cache wasn&apos;t restored. The
-              first run on a runner downloads ~150MB of Chromium; subsequent
-              runs use the cache. Add <code>--with-deps</code> if running on a
-              non-Ubuntu runner — but most issues resolve by waiting through
-              the first cold run.
+              The Action installs Chromium and its system dependencies itself.
+              Use an Ubuntu runner; the first run on a runner takes longer
+              while the browser downloads.
             </p>
           </details>
 
@@ -457,11 +472,8 @@ package = "axle-netlify-plugin"
               False positives on a known-OK pattern
             </summary>
             <p className="mt-2 text-sm text-slate-700">
-              axe-core rules can be disabled per-violation via{" "}
-              <code>data-axe-ignore</code> attributes — but please don&apos;t
-              do this casually. axe-core is calibrated for zero false
-              positives at <em>serious</em>+ severity. If you genuinely have
-              a false positive, file an issue at{" "}
+              There is no per-element ignore option today. If you genuinely
+              have a false positive, file an issue at{" "}
               <a className="underline" href="https://github.com/dequelabs/axe-core/issues" target="_blank" rel="noopener">
                 axe-core
               </a>{" "}
@@ -477,12 +489,12 @@ package = "axle-netlify-plugin"
             no axle credentials. AI fixes use your own Anthropic key directly.
           </p>
           <p className="mt-3 text-slate-700">
-            Team and Business plans get an <code>AXLE_API_KEY</code> by email
-            after subscription. Use it as:
+            Paid plans (Site, Team and Business) get an API key by email after
+            subscription. The Action and CLI do not read it. Use it in:
           </p>
           <ul className="mt-3 list-disc space-y-1 ps-6 text-sm text-slate-700">
-            <li>GitHub Action: pass as <code>axle-api-key: ${`{{ secrets.AXLE_API_KEY }}`}</code>.</li>
-            <li>CLI: <code>export AXLE_API_KEY=&lt;key&gt;</code> before running.</li>
+            <li>WordPress plugin: Tools → Accessibility Checker → Settings.</li>
+            <li>VS Code extension: the <code>axle.apiKey</code> setting.</li>
             <li>Web: paste at <Link href="/account" className="underline">/account</Link> once to unlock unlimited fixes in the browser scan.</li>
           </ul>
           <p className="mt-3 text-slate-700">
