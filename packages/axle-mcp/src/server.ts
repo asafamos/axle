@@ -8,12 +8,12 @@
  * The server is a thin wrapper over the public scan endpoint at
  *   POST https://axlescan.com/api/scan
  * — same engine (axe-core 4.11) and same persistence layer that powers
- * the GitHub Action and the /r/<id> shareable certificate URLs.
+ * the GitHub Action and the /r/<id> shareable report links.
  *
  * Transport: stdio (standard for MCP servers run by the host app).
  * Configurable via env:
  *   AXLE_API_BASE   — default "https://axlescan.com"
- *   AXLE_API_KEY    — optional Bearer token; removes free-tier rate limits
+ *   AXLE_API_KEY    — optional paid-plan key; lifts the hosted daily scan limit
  *   AXLE_SOURCE     — default "axle-mcp"; passed to the API for telemetry
  */
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -55,7 +55,7 @@ type AxleScanResponse = {
 const server = new Server(
   {
     name: "axle-mcp",
-    version: "0.1.0",
+    version: "0.1.2",
   },
   {
     capabilities: {
@@ -69,7 +69,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "scan_url",
       description:
-        "Scan a public URL for WCAG 2.1 / 2.2 AA accessibility violations using axe-core 4.11. Returns prioritized issues by severity (critical / serious / moderate / minor) with the failing HTML, the WCAG criteria tags, and a public shareable certificate URL at /r/<id>. Use this when the user asks 'is X accessible?', 'does X comply with ADA / EAA / WCAG?', or asks for an a11y audit of a specific website.",
+        "Scan a public URL for WCAG 2.1 / 2.2 AA accessibility violations using axe-core 4.11. Returns prioritized issues by severity (critical / serious / moderate / minor) with the failing HTML, the WCAG criteria tags, and, for public pages, a shareable report link at /r/<id> that expires after 30 days. Automated checks on one page find only part of the problems, so a clean result does not show that a site complies with any law. Use this when the user asks what accessibility problems a web page has.",
       inputSchema: {
         type: "object",
         required: ["url"],
@@ -85,7 +85,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "explain_violation",
       description:
-        "Explain a specific axe-core rule by ID (e.g., 'color-contrast', 'image-alt', 'label'). Returns the WCAG success criteria the rule maps to, why it matters for ADA / EAA compliance, and concrete code-level fix patterns. Use this after scan_url when the user wants to understand a specific violation in depth.",
+        "Explain a specific axe-core rule by ID (e.g., 'color-contrast', 'image-alt', 'label'). Returns a link to the Deque University page for the rule, with a short note on scope. Use this after scan_url when the user wants to understand a specific violation in depth.",
       inputSchema: {
         type: "object",
         required: ["rule_id"],
@@ -128,7 +128,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 async function handleScan(url: string) {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "User-Agent": `axle-mcp/0.1.0 (+${API_BASE})`,
+    "User-Agent": `axle-mcp/0.1.2 (+${API_BASE})`,
   };
   if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
 
@@ -167,7 +167,7 @@ async function handleScan(url: string) {
   );
   lines.push("");
   if (permalink) {
-    lines.push(`Shareable certificate: ${permalink}`);
+    lines.push(`Report link (expires after 30 days): ${permalink}`);
     lines.push("");
   }
 

@@ -66,7 +66,7 @@ export const onPostBuild = async ({ utils, inputs, constants }) => {
 
   const upsell =
     code === 1
-      ? "\n\n💡 Get AI-generated code fixes for these issues, plus unlimited scans + trend history: https://axlescan.com/pricing?utm_source=axle-netlify"
+      ? "\n\n💡 Hosted AI fix suggestions (web, WordPress, VS Code) come with a paid plan: https://axlescan.com/pricing?utm_source=axle-netlify"
       : "";
   utils.status.show({
     title: "axle",

@@ -2,7 +2,7 @@
 
 > WCAG 2.2 AA / ADA / EAA accessibility scanner as an **MCP (Model Context Protocol) server**. Lets Claude Desktop, Cursor, Cline, Continue, and any MCP-compatible agent scan websites for accessibility violations.
 
-Same engine ([axe-core 4.11](https://github.com/dequelabs/axe-core)) and same persistence layer that powers the [axle GitHub Action](https://github.com/marketplace/actions/axle-accessibility-ci) and the [hosted scanner](https://axlescan.com).
+Same engine ([axe-core 4.11](https://github.com/dequelabs/axe-core)) and same persistence layer that powers the [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) and the [hosted scanner](https://axlescan.com).
 
 ## What this gives your agent
 
@@ -10,8 +10,8 @@ Two tools:
 
 | Tool | What it does |
 |---|---|
-| `scan_url` | Runs axe-core 4.11 against a public URL in headless Chromium and returns violations grouped by severity, plus a public shareable certificate URL at `/r/<id>`. |
-| `explain_violation` | Given an axe-core rule ID (e.g. `color-contrast`), returns the WCAG criteria mapping, ADA / EAA implications, and remediation patterns. |
+| `scan_url` | Runs axe-core 4.11 against a public URL in headless Chromium and returns violations sorted by severity, plus, for public pages, a shareable report link at `/r/<id>` (kept 30 days). |
+| `explain_violation` | Given an axe-core rule ID (e.g. `color-contrast`), returns a link to the Deque University page for that rule. |
 
 ## Install
 
@@ -82,15 +82,15 @@ In any MCP-connected chat, just ask:
 
 > Is `https://example.com` ADA compliant?
 
-> Scan `https://stripe.com/pricing` for WCAG 2.2 AA violations.
+> Scan `https://your-site.com/pricing` for WCAG 2.2 AA violations.
 
 > Audit my staging site at `https://staging.acme.com` and explain the top 3 issues.
 
-The agent will call `scan_url`, get the structured violation report, summarize by severity, and link to the `/r/<id>` shareable certificate URL.
+The agent will call `scan_url`, get the structured violation report, summarize by severity, and link to the `/r/<id>` report.
 
-## Removing the rate limit
+## Limits and API keys
 
-The free tier is 5 scans / day per IP. To remove the limit, get an API key from <https://axlescan.com/pricing> and add it to the env:
+No API key is needed. The hosted scanner limits calls without a paid key per IP address per day. If you have a paid-plan key (<https://axlescan.com/pricing>), add it to the env to lift that limit:
 
 ```json
 {
@@ -99,7 +99,7 @@ The free tier is 5 scans / day per IP. To remove the limit, get an API key from 
       "command": "npx",
       "args": ["-y", "axle-mcp"],
       "env": {
-        "AXLE_API_KEY": "sk_axle_..."
+        "AXLE_API_KEY": "axle_live_..."
       }
     }
   }
@@ -108,16 +108,16 @@ The free tier is 5 scans / day per IP. To remove the limit, get an API key from 
 
 ## Privacy & data flow
 
-When the agent calls `scan_url`, the URL you pass is sent to `https://axlescan.com/api/scan`. The axle hosted scanner loads that URL in headless Chromium and runs axe-core 4.11 against it. The scan result (violations, passes, the page title) is persisted to the axle KV store with a public `/r/<id>` permalink so you can share it; the scan _input_ (your URL) is logged for rate-limiting and abuse prevention but is not exposed publicly.
+When the agent calls `scan_url`, the URL you pass is sent to `https://axlescan.com/api/scan`. The axle hosted scanner loads that URL in headless Chromium and runs axe-core 4.11 against it. The scan result (violations, passes, the page title) is stored for 30 days under a public `/r/<id>` link so you can share it. Anyone who has the link can open it. Calls are counted per IP address for rate limiting.
 
-If you don't want the public permalink, scan locally with the [axle CLI](https://www.npmjs.com/package/axle-cli) instead — it runs entirely on your machine.
+If you don't want a stored report, scan locally with the [axle CLI](https://www.npmjs.com/package/axle-cli) instead. It scans on your machine and sends only an anonymous usage ping, which `AXLE_NO_TELEMETRY=1` turns off.
 
 ## Why use axle vs the existing axe-core MCP servers?
 
-- **Same engine as the GitHub Action** — what you see in chat is exactly what the CI will block on PR.
-- **Public shareable certificate URLs** — `/r/<id>` is a permanent public report you can paste into a Jira ticket, a sales-engineering doc, or an EAA conformance bundle.
+- **Same engine as the GitHub Action** (axe-core), though results can differ with the environment and the state of the page.
+- **Shareable report links** — `/r/<id>` is a public report you can paste into a ticket. It is deleted after 30 days and is not a certificate.
 - **No local Chromium** — runs against the hosted scanner, so it works even when you don't have Playwright / Chromium installed.
-- **Local-first option** — if you _do_ want fully local scanning, swap to [`axle-cli`](https://www.npmjs.com/package/axle-cli) (same project, same engine, no network calls).
+- **Local-first option** — if you _do_ want fully local scanning, swap to [`axle-cli`](https://www.npmjs.com/package/axle-cli) (same project, same engine).
 
 ## Honest scope
 

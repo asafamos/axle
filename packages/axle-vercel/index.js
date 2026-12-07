@@ -84,7 +84,7 @@ child.on("exit", (code) => {
   }
   if (code === 1) {
     console.log(
-      "[axle] 💡 Get AI-generated code fixes for these issues, plus unlimited scans + trend history: https://axlescan.com/pricing?utm_source=axle-vercel"
+      "[axle] 💡 Hosted AI fix suggestions (web, WordPress, VS Code) come with a paid plan: https://axlescan.com/pricing?utm_source=axle-vercel"
     );
   }
   process.exit(code ?? 0);
