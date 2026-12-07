@@ -370,6 +370,11 @@ export type ScanReportOpts = {
   permalink?: string | null;
   /** "he" sends the report in Hebrew (RTL); anything else is English. */
   locale?: "en" | "he";
+  /**
+   * Mention the paid plan only to someone who ticked the box allowing offers
+   * (see the privacy page). Leave unset otherwise.
+   */
+  offers?: boolean;
 };
 
 export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean> {
@@ -425,9 +430,14 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
       : []),
     opts.permalink ? `Full shareable report: ${opts.permalink}` : "",
     "",
-    "Fix these on WordPress:",
+    "On WordPress?",
     `- Free plugin (re-scan anytime): ${pluginUrl}`,
-    `- Site plan ($19/mo) generates the code-level fix for each issue: ${site}/pricing`,
+    opts.offers
+      ? `- Site plan ($19/mo) suggests a code fix for each issue: ${site}/pricing`
+      : "",
+    opts.offers
+      ? "We mention the paid plan because you allowed offers. Reply \"stop\" to opt out."
+      : "",
     "",
     "Reply to this email if you'd like help — it reaches a real person.",
     "",
@@ -452,8 +462,15 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
     opts.permalink
       ? `<p><a href="${esc(opts.permalink)}">View the full shareable report →</a></p>`
       : "",
-    `<p><strong>Fix these on WordPress:</strong></p>`,
-    `<ul><li><a href="${pluginUrl}">Free plugin</a> — re-scan anytime.</li><li><a href="${site}/pricing">Site plan ($19/mo)</a> — generates the code-level fix for each issue.</li></ul>`,
+    `<p><strong>On WordPress?</strong></p>`,
+    `<ul><li><a href="${pluginUrl}">Free plugin</a> — re-scan anytime.</li>${
+      opts.offers
+        ? `<li><a href="${site}/pricing">Site plan ($19/mo)</a> — suggests a code fix for each issue.</li>`
+        : ""
+    }</ul>`,
+    opts.offers
+      ? `<p style="color:#888;font-size:12px;">We mention the paid plan because you allowed offers. Reply &quot;stop&quot; to opt out.</p>`
+      : "",
     `<p>Reply to this email if you'd like help — it reaches a real person.</p>`,
     `<p style="color:#888;font-size:12px;">axle provides remediation assistance, not a compliance certificate.</p>`,
   ].join("");
@@ -529,8 +546,8 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
 
   const headline =
     total === 0
-      ? "לא זוהו הפרות WCAG 2.1 / 2.2 AA שניתן לזהות אוטומטית."
-      : `נמצאו ${total} סוגי בעיות: ${s.critical} קריטיות · ${s.serious} חמורות · ${s.moderate} בינוניות · ${s.minor} קלות.`;
+      ? "בדף שנבדק לא זוהו הפרות WCAG 2.1 / 2.2 AA שניתן לזהות אוטומטית."
+      : `בדף שנבדק נמצאו ${total} סוגי בעיות: ${s.critical} קריטיות · ${s.serious} חמורות · ${s.moderate} בינוניות · ${s.minor} קלות.`;
 
   const text = [
     `בדיקת הנגישות עבור ${host}`,
@@ -554,7 +571,12 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
     "מה הלאה:",
     `- הצהרת נגישות בעברית (טיוטה לבדיקת יועץ משפטי), חינם: ${statementUrl}`,
     `- התוסף החינמי לוורדפרס: ${pluginUrl}`,
-    `- תיקונים בקוד לכל בעיה, מסלול Site ($19 לחודש): ${pricingUrl}`,
+    opts.offers
+      ? `- הצעות תיקון בקוד (לבדיקה לפני יישום), מסלול Site ($19 לחודש): ${pricingUrl}`
+      : "",
+    opts.offers
+      ? "המסלול בתשלום מוזכר כי אישרתם לקבל הצעות. להסרה השיבו \"הסר\"."
+      : "",
     "",
     "אפשר להשיב למייל הזה, והוא מגיע לאדם אמיתי.",
     "",
@@ -581,7 +603,14 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
       ? `<p><a href="${esc(opts.permalink)}">לדוח המלא לשיתוף ←</a></p>`
       : "",
     `<p><strong>מה הלאה:</strong></p>`,
-    `<ul><li><a href="${statementUrl}">הצהרת נגישות בעברית</a> (טיוטה לבדיקת יועץ משפטי), חינם.</li><li><a href="${pluginUrl}">התוסף החינמי לוורדפרס</a>.</li><li><a href="${pricingUrl}">מסלול Site ($19 לחודש)</a>: תיקון בקוד לכל בעיה.</li></ul>`,
+    `<ul><li><a href="${statementUrl}">הצהרת נגישות בעברית</a> (טיוטה לבדיקת יועץ משפטי), חינם.</li><li><a href="${pluginUrl}">התוסף החינמי לוורדפרס</a>.</li>${
+      opts.offers
+        ? `<li><a href="${pricingUrl}">מסלול Site ($19 לחודש)</a>: הצעות תיקון בקוד, לבדיקה לפני יישום.</li>`
+        : ""
+    }</ul>`,
+    opts.offers
+      ? `<p style="color:#888;font-size:12px;">המסלול בתשלום מוזכר כי אישרתם לקבל הצעות. להסרה השיבו &quot;הסר&quot;.</p>`
+      : "",
     `<p>אפשר להשיב למייל הזה, והוא מגיע לאדם אמיתי.</p>`,
     `<p style="color:#888;font-size:12px;">זו בדיקה אוטומטית ואינה ייעוץ משפטי או אישור תאימות.</p>`,
     `</div>`,

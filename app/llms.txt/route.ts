@@ -30,7 +30,7 @@ export function GET() {
 
 - [Homepage](https://axlescan.com/): what axle is, live scan form, pricing tiers (Open / Team / Business)
 - [Pricing](https://axlescan.com/pricing): Open (free, 1 repo, BYO key), Site ($19/mo, hosted AI fixes for one website — ideal for WordPress owners), Team ($49/mo, up to 10 repos), Business ($299/mo, unlimited repos + priority email support)
-- [Hebrew statement generator](https://axlescan.com/statement): free, runs locally in the browser, aligned with Israeli תקנה 35
+- [Hebrew statement generator](https://axlescan.com/statement): free, runs locally in the browser, drafts a statement for Israeli תקנה 35
 - [FAQ](https://axlescan.com/faq): compliance scope, pricing, deployment, privacy, AI fixes
 - [Guides hub](https://axlescan.com/guides): all regional + stack guides in one index
 - [Changelog](https://axlescan.com/changelog): release notes
@@ -50,7 +50,7 @@ export function GET() {
 - [Decreto-Lei 82/2022 (Portugal)](https://axlescan.com/guides/eaa-portugal): Portuguese transposition, sector supervision, company fines to €44,891.81
 - [Ustawa o dostępności (Poland)](https://axlescan.com/guides/eaa-poland): Polish transposition, PFRON and sector authorities, fines to ten times the average monthly wage
 - [Lov om tilgængelighed (Denmark)](https://axlescan.com/guides/eaa-denmark): Danish transposition, Erhvervsstyrelsen, no fine amount set in the Act
-- [תקנה 35 (Israel, Hebrew)](https://axlescan.com/he/takana-35): Israeli regulation 35, statement requirements, enforcement
+- [תקנה 35 (Israel, Hebrew)](https://axlescan.com/he/takana-35): Israeli regulation 35, what to check, statement requirements
 - [בדיקת נגישות לאתר וורדפרס (Hebrew)](https://axlescan.com/he/nagishut-wordpress): how to check and fix accessibility on a WordPress site, free plugin and typical fixes
 - [תוסף נגישות — מה הוא עושה ומה לא (Hebrew)](https://axlescan.com/he/tosef-negishut): what an accessibility toolbar/overlay does and does not fix
 - [בדיקת נגישות ידנית (Hebrew)](https://axlescan.com/he/bdikat-negishut-yadanit): a short manual test with keyboard, zoom and a screen reader
@@ -87,7 +87,7 @@ export function GET() {
 - [npm: axle-netlify-plugin](https://www.npmjs.com/package/axle-netlify-plugin)
 - [npm: axle-cloudflare-plugin](https://www.npmjs.com/package/axle-cloudflare-plugin)
 - [npm: axle-vercel-plugin](https://www.npmjs.com/package/axle-vercel-plugin)
-- [Source](https://github.com/asafamos/axle): monorepo, MIT
+- [Source](https://github.com/asafamos/axle): public monorepo; the npm packages under packages/ are MIT
 
 ## Legal
 

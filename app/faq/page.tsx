@@ -130,7 +130,7 @@ const sections: { title: string; items: QA[] }[] = [
                 axlescan.com/statement
               </Link>{" "}
               produces a draft <em>הצהרת נגישות</em> for regulation 35 —
-              accessibility coordinator contact, how to report a problem, how the site was checked, and the date, in Hebrew RTL layout. The form runs entirely in your
+              an accessibility contact, the adjustments and known limitations you enter, how to report a problem, and the date, in Hebrew RTL layout. The form runs entirely in your
               browser; nothing is uploaded.
             </p>
             <p className="mt-3">

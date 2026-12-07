@@ -100,7 +100,8 @@ export default function WhyAxlePage() {
           axle Business ($299/mo) is being built out as a statement pack
           covering German, French, Italian, Spanish, Dutch, Portuguese,
           Swedish, Polish, and Hebrew (Israeli תקנה 35) with per-country
-          authority + escalation pre-filled. Hebrew ships today; the EU
+          authority + escalation pre-filled. Today only a Hebrew draft exists (free,
+          with no authority or escalation section pre-filled); the EU
           languages are in the rollout pipeline — see{" "}
           <Link className="underline hover:text-slate-900" href="/roadmap">
             /roadmap

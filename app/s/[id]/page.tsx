@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (!p) return { title: "Statement not found" };
   return {
     title: `הצהרת נגישות — ${p.organizationName}`,
-    description: `Verified accessibility statement for ${p.organizationName}, published via axle on ${new Date(p.createdAt).toISOString().slice(0, 10)}.`,
+    description: `Accessibility statement of ${p.organizationName}, published via axle on ${new Date(p.createdAt).toISOString().slice(0, 10)}.`,
     robots: { index: true, follow: true },
   };
 }
@@ -67,26 +67,15 @@ export default async function StatementPage({
         <header className="mb-8 flex flex-wrap items-start justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
           <div>
             <div className="flex items-center gap-2">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-5 w-5 text-emerald-700"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
               <span className="text-sm font-semibold uppercase tracking-wider text-emerald-800">
-                Verified accessibility statement
+                Published accessibility statement
               </span>
             </div>
             <p className="mt-1 text-sm text-emerald-900">
               Published via axle on{" "}
               <time dateTime={isoDate}>{displayDate}</time>. Document ID{" "}
               <code className="rounded bg-white/60 px-1 text-xs">{published.id}</code>.
+              The publisher is responsible for the content; axle has not verified it.
             </p>
           </div>
           <a

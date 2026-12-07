@@ -56,10 +56,10 @@ export default function AccessibilityStatementPage() {
         <h2 className={h2}>How we test</h2>
         <ul className={ul}>
           <li>
-            <strong>Every night</strong>, and on pull requests, we scan the
-            pages of our sitemap with axle itself (axe-core against WCAG 2.0,
-            2.1 and 2.2 A and AA rules). A page with a serious or critical
-            finding fails the check.
+            <strong>Every night</strong> we scan the pages of our sitemap with
+            axle itself (axe-core against WCAG 2.0, 2.1 and 2.2 A and AA rules),
+            and on pull requests we scan a shorter list of key pages. A page
+            with a serious or critical finding fails the check.
           </li>
           <li>
             Automated tools detect only around half of WCAG issues. A clean

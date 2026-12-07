@@ -84,7 +84,7 @@ const COPY = {
       tail: " (check spam). Automated testing catches ~57% of WCAG issues — a human review is still recommended for full conformance.",
     }),
     ctaPlugin: "Get the free WordPress plugin →",
-    ctaPaid: "Fix these for me — $19/mo →",
+    ctaPaid: "Get code-fix suggestions — $19/mo →",
     ctaStatement: null as string | null,
     utm: "scan-result-en",
   },
@@ -102,13 +102,13 @@ const COPY = {
     couldNotScan: (host: string) => `לא הצלחנו לבדוק את ${host}`,
     tryAnother: "נסו כתובת אחרת",
     scanAnother: "בדיקת אתר נוסף",
-    clean: (host: string) => `לא נמצאו בעיות אוטומטיות ב-${host}`,
+    clean: (host: string) => `לא נמצאו בעיות אוטומטיות בדף שנבדק ב-${host}`,
     cleanBody: (email: string) => ({
       before:
         "מצוין: axe-core לא זיהה הפרות WCAG 2.1 / 2.2 AA שאפשר לזהות אוטומטית. בדיקה אוטומטית תופסת כ-57% מהבעיות, ולכן עדיין כדאי גם סקירה אנושית. עותק נשלח אל ",
       email,
     }),
-    found: (n: number, host: string) => `נמצאו ${n} סוגי בעיות ב-${host}`,
+    found: (n: number, host: string) => `נמצאו ${n} סוגי בעיות בדף שנבדק ב-${host}`,
     impact: {
       critical: "קריטי",
       serious: "חמור",
@@ -123,7 +123,7 @@ const COPY = {
       tail: " (כדאי לבדוק גם בספאם). שם הכלל והתיאור מופיעים באנגלית, כפי שהם ב-axe-core, ומקושרים להסבר המלא. בדיקה אוטומטית תופסת כ-57% מבעיות WCAG, ולכן מומלצת גם בדיקה אנושית לעמידה מלאה.",
     }),
     ctaPlugin: "התוסף החינמי לוורדפרס ←",
-    ctaPaid: "תקנו לי את זה — $19 לחודש ←",
+    ctaPaid: "הצעות תיקון בקוד, $19 לחודש ←",
     ctaStatement: "יצירת הצהרת נגישות חינם ←",
     utm: "scan-result-he",
   },

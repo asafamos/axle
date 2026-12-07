@@ -217,6 +217,7 @@ export async function POST(req: Request) {
     summary: result.summary,
     permalink: result.permalink ?? null,
     locale,
+    offers: consent.contact_ok,
   });
 
   return NextResponse.json({

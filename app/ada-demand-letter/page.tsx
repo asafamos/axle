@@ -305,7 +305,7 @@ export default function ADADemandLetterPage() {
             <li>Scans the cited pages and returns a rule-by-rule inventory matched to the letter&apos;s allegations.</li>
             <li>Proposes Claude-generated source-code fixes as PR suggestions — your team reviews and merges.</li>
             <li>Installs as a GitHub Action that gates every future PR against regressions (a dated record you can give counsel).</li>
-            <li>Generates a Hebrew accessibility statement (Israeli regulation 35) with a named contact and escalation path; an English one is not built yet.</li>
+            <li>Drafts a Hebrew accessibility statement (Israeli regulation 35) with a contact person and ways to report a problem; an English one is not built yet.</li>
             <li>Publishes your statement at a permanent public URL (paid plans) that you can reference in a settlement. It is an ordinary web page, not a signed or third-party-timestamped record.</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-3">

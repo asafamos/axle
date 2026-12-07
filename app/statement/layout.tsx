@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   // Hebrew, and the old English title never matched those queries.
   title: "מחולל הצהרת נגישות חינם לאתר (תקנה 35)",
   description:
-    "מחולל הצהרת נגישות חינם בעברית לאתר שלך, לפי תקנה 35. ממלאים פרטים ומקבלים הצהרה מוכנה להדבקה, תוך דקה, בלי הרשמה. הכל רץ בדפדפן. Free Hebrew accessibility-statement generator for Israeli sites (regulation 35).",
+    "מחולל חינמי בעברית לטיוטת הצהרת נגישות לאתר (תקנה 35). ממלאים פרטים ומקבלים טיוטה להשלמה ולבדיקה, בלי הרשמה. Free Hebrew accessibility-statement draft generator for Israeli sites (regulation 35).",
   keywords: [
     "הצהרת נגישות",
     "מחולל הצהרת נגישות",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "מחולל הצהרת נגישות חינם לאתר — תקנה 35",
     description:
-      "הצהרת נגישות מוכנה בעברית תוך דקה, בלי הרשמה. Free Hebrew accessibility statement, regulation 35.",
+      "טיוטת הצהרת נגישות בעברית, בלי הרשמה. Free Hebrew accessibility statement draft, regulation 35.",
     type: "article",
     locale: "he_IL",
   },

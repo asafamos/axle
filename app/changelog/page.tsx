@@ -101,9 +101,9 @@ const ENTRIES: Entry[] = [
     title: "First public release",
     body: [
       "Full accessibility-compliance CI ships with the initial release: every PR is scanned by axe-core 4.11 across WCAG 2.1 / 2.2 AA rule sets, and AI-generated code fixes are posted inline via Claude Sonnet 4.6.",
-      "Compliance artifacts shipped from day one: Hebrew accessibility statement generator aligned with תקנה 35, embeddable compliance badge, and audit-trail JSON + markdown reports uploaded to every workflow run.",
-      "Billing rail activated via Polar.sh — Israeli founders can accept USD payments globally without setting up a US LLC. First real subscription processed end-to-end on launch day.",
-      "Free distribution across GitHub Marketplace (asafamos/axle-action), npm (axle-cli + axle-netlify-plugin), and the hosted web UI at axlescan.com. Paid Team tier unlocks hosted AI fixes, nightly monitoring, and audit PDFs.",
+      "Shipped from day one: a Hebrew accessibility-statement draft generator (תקנה 35), an embeddable badge, and JSON + markdown reports uploaded to every workflow run.",
+      "Billing runs through Polar.sh.",
+      "Free distribution across GitHub Marketplace (asafamos/axle-action), npm (axle-cli + axle-netlify-plugin), and the hosted web UI at axlescan.com. The paid Team tier unlocks hosted AI fixes.",
     ],
   },
 ];

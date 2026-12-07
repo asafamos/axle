@@ -469,8 +469,8 @@ function PressureSection() {
     {
       flag: "🇮🇱",
       law: "חוק שוויון זכויות לאנשים עם מוגבלות",
-      date: "תקנות 5568",
-      text: "הצהרת נגישות בעברית חובה לכל אתר ישראלי. נציבות שוויון זכויות אוכפת.",
+      date: "ת״י 5568 ברמה AA",
+      text: "אתרים שנותנים שירות לציבור בישראל נדרשים להתאמות נגישות ולהצהרת נגישות. יש פטורים, למשל לעסקים קטנים מאוד.",
     },
   ];
   return (
@@ -519,7 +519,7 @@ function FeatureGrid() {
     },
     {
       title: "Hebrew accessibility statement",
-      desc: "A free statement aligned with תקנה 35, generated in your browser. Other EU languages are on the roadmap, not built yet.",
+      desc: "A free draft statement for Israel's תקנה 35, generated in your browser. Other EU languages are on the roadmap, not built yet.",
       icon: "🌍",
     },
     {
@@ -580,12 +580,12 @@ function ArtifactsSection() {
               Free tool
             </p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-              Hebrew accessibility statement — generated in your browser, in 60 seconds.
+              Hebrew accessibility statement draft — generated in your browser.
             </h2>
             <p className="mt-4 text-slate-300">
-              Aligned with תקנות שוויון זכויות לאנשים עם מוגבלות (תקנה 35). Outputs
-              clean, styled HTML you can drop straight on your site. No signup, no upload,
-              nothing leaves your browser.
+              A draft based on תקנות שוויון זכויות לאנשים עם מוגבלות (תקנה 35ה), for you
+              to complete and check. Outputs clean, styled HTML for your site. No signup,
+              and nothing leaves your browser unless you choose to publish.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a

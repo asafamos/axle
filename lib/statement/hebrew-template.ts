@@ -1,7 +1,7 @@
 /**
  * Hebrew accessibility statement template, aligned with Israeli regulation
  * תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), תשע"ג-2013,
- * פרק ו' (נגישות השירות באינטרנט), תקנה 35 (הצהרת נגישות).
+ * סימן ג' (שירותי האינטרנט), תקנה 35ה (הצהרת נגישות).
  *
  * This generator produces a draft suitable for legal review. It is NOT a
  * compliance certificate. The organisation is responsible for the accuracy
@@ -82,21 +82,29 @@ export function renderHebrewStatementMarkdown(input: StatementInput): string {
   const standard = STANDARD_LABELS[input.standard];
   const auditDate = formatIsraeliDate(input.lastAuditDate);
   const updatedDate = formatIsraeliDate(input.lastUpdated);
-  const auditorLine = input.auditorIsExternal
-    ? `על ידי גורם חיצוני: **${input.auditor || "(טרם הוגדר)"}**`
-    : `בבדיקה עצמית על ידי **${input.auditor || "(טרם הוגדר)"}**`;
+  // Mention a check only when the user entered its date.
+  const auditorLine = !input.auditor?.trim()
+    ? ""
+    : input.auditorIsExternal
+      ? `, על ידי גורם חיצוני: **${input.auditor}**`
+      : `, בבדיקה עצמית על ידי **${input.auditor}**`;
+  const auditSentence = auditDate
+    ? `בדיקת הנגישות האחרונה בוצעה בתאריך **${auditDate}**${auditorLine}.`
+    : "";
 
   return `# הצהרת נגישות — ${input.organisationName || "[שם הארגון]"}
 
-**${input.organisationLegalName || input.organisationName || "[שם מלא של הגוף המשפטי]"}** מחויבת לאפשר לכל אדם, לרבות אנשים עם מוגבלות, גישה מלאה ושוויונית לאתר ${input.websiteUrl || "[כתובת האתר]"}. הנגישות באתר נבחנה ומתוחזקת בהתאם להוראות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.
+הצהרה זו מתארת את הנגישות של האתר ${input.websiteUrl || "[כתובת האתר]"}, המופעל על ידי **${input.organisationLegalName || input.organisationName || "[שם מלא של הגוף המשפטי]"}**.
 
 ## תיאור השירות
 
 ${input.serviceDescription || "[תיאור קצר של השירות והשימושים המרכזיים באתר]"}
 
-## תקן הנגישות החל
+## תקן הנגישות
 
-האתר נבדק ותוחזק לעמידה ב-**${standard}**. הסקירה האחרונה בוצעה בתאריך **${auditDate || "[תאריך]"}**, ${auditorLine}.
+תקן היעד להנגשת האתר: **${standard}**.
+
+${auditSentence}
 
 ## הפלטפורמה הטכנולוגית
 
@@ -104,15 +112,13 @@ ${input.serviceDescription || "[תיאור קצר של השירות והשימו
 
 ## התאמות נגישות שבוצעו
 
-${bulletList(input.adjustments)}
+${input.adjustments.some((s) => s.trim()) ? bulletList(input.adjustments) : "[פרטו כאן את ההתאמות שבוצעו בפועל באתר]"}
 
 ## חריגים והגבלות ידועות
 
 ${bulletList(input.limitations)}
 
-החברה פועלת לצמצום החריגים לעיל ולתיקון התקלות הידועות בהקדם האפשרי.
-
-## רכז הנגישות
+## איש קשר לנגישות
 
 - **שם:** ${input.coordinatorName || "[שם מלא]"}
 - **תפקיד:** ${input.coordinatorRole || "[תפקיד]"}
@@ -121,7 +127,7 @@ ${bulletList(input.limitations)}
 
 ## דיווח על בעיות נגישות
 
-נתקלתם בבעיית נגישות באתר? נשמח לשמוע. אנו מתחייבים לטפל בפנייה ולהשיב בתוך זמן סביר.
+נתקלתם בבעיית נגישות באתר, או שאתם זקוקים להתאמה? אפשר לפנות אלינו:
 
 ${reportingChannelsBlock(input)}
 
@@ -242,11 +248,22 @@ function markdownToHtml(md: string): string {
   return out.join("\n");
 }
 
+/** Every line passes through here, and the lines carry whatever the user typed,
+ *  so escape first and only then add our own markup. Published statements are
+ *  rendered on axlescan.com for other visitors.
+ */
 function inline(s: string): string {
-  return s
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return (
+    escapeHtml(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      // Italic only when it wraps the whole line, so that underscores inside an
+      // email address or a URL are left alone.
+      .replace(/^_(.+)_$/, "<em>$1</em>")
+      .replace(
+        /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      )
+  );
 }
 
 export function defaultStatementInput(): StatementInput {
@@ -258,19 +275,15 @@ export function defaultStatementInput(): StatementInput {
     websiteUrl: "",
     serviceDescription: "",
     coordinatorName: "",
-    coordinatorRole: "רכז נגישות",
+    coordinatorRole: "",
     coordinatorEmail: "",
     coordinatorPhone: "",
     platform: "",
-    standard: "wcag-2-1-aa",
-    lastAuditDate: today,
+    standard: "is-5568-aa",
+    lastAuditDate: "",
     auditor: "",
     auditorIsExternal: false,
-    adjustments: [
-      "ניווט מלא באמצעות מקלדת",
-      "תיוג שדות טפסים בעברית לקוראי מסך",
-      "יחסי ניגודיות מינימליים בהתאם לתקן",
-    ],
+    adjustments: [],
     limitations: [],
     reportingEmail: "",
     reportingPhone: "",

@@ -60,7 +60,7 @@ const SHIPPED: Item[] = [
   },
   {
     title: "Hebrew accessibility statement generator",
-    body: "/statement runs locally in the browser, generates a תקנה 35-aligned Hebrew statement. No upload, no signup.",
+    body: "/statement runs locally in the browser, drafts a Hebrew statement for תקנה 35. No signup; nothing is uploaded unless you publish.",
   },
   {
     title: "OpenAPI 3.1 spec + .well-known/ai-plugin.json",

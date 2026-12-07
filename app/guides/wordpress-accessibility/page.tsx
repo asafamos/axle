@@ -36,11 +36,11 @@ export default function WordPressPage() {
           WordPress accessibility — a practical WCAG 2.1 AA guide
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          WordPress powers roughly 40% of the public web — and a disproportionate share of
-          small-and-medium-business sites hit by EAA 2025, ADA, and Israeli תקנה 35
-          enforcement. This guide is the engineering checklist for WP specifically:
-          themes, Gutenberg blocks, alt text at scale, forms, and the plugin setup that
-          keeps you compliant without a dev team.
+          WordPress powers roughly 40% of the public web, including many small-business
+          sites that need to consider EAA 2025, ADA, and Israeli תקנה 35. This guide is
+          the engineering checklist for WP specifically: themes, Gutenberg blocks, alt
+          text at scale, forms, and the plugin setup that helps you catch problems without
+          a dev team.
         </p>
 
         <nav className="mt-8 rounded-lg border border-slate-200 bg-white p-4 text-sm">
@@ -194,8 +194,8 @@ export default function WordPressPage() {
               EqualWeb, AudioEye Lite, Equally AI). These inject JavaScript that
               attempts to &quot;fix&quot; accessibility at runtime — they don&apos;t, and
               they cost accessiBe a $1,000,000 FTC settlement in January 2025. WP.org
-              doesn&apos;t ban them, but using one does not provide legal defence under
-              EAA / ADA / תקנה 35.
+              doesn&apos;t ban them, but using one does not by itself make a site meet
+              EAA / ADA / תקנה 35 requirements.
             </li>
           </ul>
         </section>
@@ -237,8 +237,8 @@ export default function WordPressPage() {
             <li>For multi-language WP (Polylang, WPML), publish a statement in every language the site serves.</li>
           </ul>
           <p className="mt-3 text-slate-700">
-            axle generates a Hebrew statement aligned with Israeli תקנה 35 that you can
-            paste straight into a WP Page:{" "}
+            axle drafts a Hebrew statement for Israeli תקנה 35 that you can complete,
+            check and paste into a WP Page:{" "}
             <Link href="/statement" className="underline">
               /statement
             </Link>

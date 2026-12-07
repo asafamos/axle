@@ -79,7 +79,7 @@ export default function StatementPage() {
       setPublish({
         kind: "error",
         message:
-          "Paste your axle API key on /account first. Key ships after you subscribe to Team.",
+          "Paste your axle API key on /account first. The key ships with any paid plan.",
       });
       return;
     }
@@ -130,7 +130,7 @@ export default function StatementPage() {
                 מחולל הצהרת נגישות
               </h1>
               <p className="mt-2 text-slate-600">
-                טיוטת הצהרה בעברית לפי תקנות שוויון זכויות לאנשים עם מוגבלות, תקנה 35. חינם, ללא הרשמה, הכל רץ בדפדפן.
+                טיוטת הצהרת נגישות בעברית, בהתבסס על תקנה 35ה לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות). חינם, ללא הרשמה, והטיוטה נוצרת בדפדפן.
               </p>
             </div>
             <a
@@ -142,7 +142,8 @@ export default function StatementPage() {
           </div>
           <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
             הצהרה זו היא טיוטה לבדיקת יועץ משפטי. אינה מהווה אישור תאימות ואינה
-            מחליפה בדיקת נגישות מקצועית או רישום רכז נגישות.
+            מחליפה בדיקת נגישות מקצועית או מינוי רכז נגישות, כשיש חובה כזו.
+            כתבו רק מה שנכון לגבי האתר שלכם, ופרסמו את ההצהרה במקום בולט באתר.
           </p>
         </header>
 
@@ -200,7 +201,7 @@ export default function StatementPage() {
               </Field>
             </Fieldset>
 
-            <Fieldset title="רכז נגישות">
+            <Fieldset title="רכז נגישות או איש קשר">
               <Field label="שם מלא">
                 <input
                   type="text"
@@ -209,7 +210,7 @@ export default function StatementPage() {
                   className="rounded-md border border-slate-300 px-3 py-2"
                 />
               </Field>
-              <Field label="תפקיד">
+              <Field label="תפקיד" hint="אם מיניתם רכז נגישות, כתבו זאת כאן">
                 <input
                   type="text"
                   value={input.coordinatorRole}
@@ -266,7 +267,7 @@ export default function StatementPage() {
                   ))}
                 </select>
               </Field>
-              <Field label="תאריך בדיקה אחרונה">
+              <Field label="תאריך בדיקה אחרונה" hint="השאירו ריק אם לא נערכה בדיקה">
                 <input
                   type="date"
                   value={input.lastAuditDate}
@@ -298,6 +299,10 @@ export default function StatementPage() {
             </Fieldset>
 
             <Fieldset title="התאמות שבוצעו">
+              <p className="text-xs text-slate-500">
+                כתבו רק התאמות שבוצעו בפועל. אם השירות ניתן גם במקום פיזי, צריך
+                לפרסם באתר גם את התאמות הנגישות שם (תקנה 34).
+              </p>
               <TextareaList
                 value={input.adjustments}
                 onChange={(next) =>
@@ -313,7 +318,7 @@ export default function StatementPage() {
                 onChange={(next) =>
                   setInput((p) => ({ ...p, limitations: next }))
                 }
-                placeholder={"שורה לכל חריג. לדוגמה:\nעמוד /archive/* טרם עבר התאמה מלאה"}
+                placeholder={"שורה לכל חריג או פטור, עם דרך חלופית לקבלת המידע. לדוגמה:\nמסמכי הארכיון טרם הונגשו, ואפשר לבקש אותם בדואר אלקטרוני"}
               />
             </Fieldset>
 
@@ -369,17 +374,17 @@ export default function StatementPage() {
                 onClick={publishVerified}
                 disabled={publish.kind === "loading"}
                 className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
-                title="Team plan · requires axle API key saved on /account"
+                title="Paid plan · requires axle API key saved on /account"
               >
                 {publish.kind === "loading"
                   ? "מפרסם…"
-                  : "פרסום מאומת ✓ (Team)"}
+                  : "פרסום בכתובת קבועה (בתשלום)"}
               </button>
             </div>
 
             {publish.kind === "success" && (
               <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
-                פורסם. <strong>URL ציבורי לאימות:</strong>{" "}
+                פורסם. <strong>כתובת ציבורית:</strong>{" "}
                 <a
                   href={publish.url}
                   target="_blank"
@@ -389,8 +394,9 @@ export default function StatementPage() {
                   {publish.url}
                 </a>
                 <div className="mt-1 text-xs text-emerald-800">
-                  הוסף קישור לכתובת זו ב-footer של האתר כדי שעורך דין / גורם
-                  אכיפה יוכל לאמת את ההצהרה.
+                  זה דף אינטרנט רגיל, ו-axle לא בדקה ולא אימתה את תוכנו. התקנות
+                  מדברות על הצהרה במקום בולט באתר שלכם, ולכן כדאי להציג אותה גם
+                  שם.
                 </div>
               </div>
             )}
@@ -425,7 +431,7 @@ export default function StatementPage() {
                     href="/pricing?utm_source=statement-bridge"
                     className="rounded-md border border-emerald-300 bg-white px-3 py-1.5 font-medium text-emerald-900 hover:bg-emerald-100"
                   >
-                    תיקונים בקוד לוורדפרס, $19 לחודש ←
+                    הצעות תיקון בקוד לוורדפרס, $19 לחודש ←
                   </a>
                 ) : null}
               </div>

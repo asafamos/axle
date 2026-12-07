@@ -114,8 +114,8 @@ export default function BdikatNegishutYadanitPage() {
           שלב 3: קורא מסך
         </h2>
         <p className="mt-3 text-slate-700">
-          מפעילים NVDA (חינמי, ל-Windows) או VoiceOver ב-Mac (Cmd+F5), מכבים את
-          המסך בראש, ועוברים על הדף.
+          מפעילים NVDA (חינמי, ל-Windows) או VoiceOver ב-Mac (Cmd+F5), ועוברים על
+          הדף בלי להסתכל על המסך.
         </p>
         <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
           <li>

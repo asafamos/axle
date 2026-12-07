@@ -51,8 +51,9 @@ export default function BadgePage() {
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Compliance badge</h1>
             <p className="mt-2 text-slate-600">
-              A live shield proving your site meets WCAG 2.1 / 2.2 AA. Embeds in any README,
-              footer, or landing page. Free forever, even on the free tier.
+              A shield naming the accessibility standard you work to. It currently shows
+              &quot;pending scan&quot;: it does not read your scan results and is not proof of
+              conformance. Embeds in any README, footer, or landing page. Free.
             </p>
           </div>
           <a
@@ -108,7 +109,7 @@ export default function BadgePage() {
               >
                 <option>WCAG 2.1 AA</option>
                 <option>WCAG 2.2 AA</option>
-                <option>IS 5568 AA</option>
+                
                 <option>WCAG 2.1 AAA</option>
               </select>
             </label>

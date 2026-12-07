@@ -74,8 +74,8 @@ export default function NagishutWordpressPage() {
         </h2>
         <ol className="mt-4 list-decimal space-y-3 ps-6 text-slate-700">
           <li>
-            <strong>בדיקה מהירה בדף הזה.</strong> מכניסים כתובת ומקבלים דוח לפי
-            חומרה. לא צריך להתקין כלום, אבל האתר צריך להיות פתוח לציבור.
+            <strong>בדיקה מהירה בדף הזה.</strong> מכניסים כתובת ומקבלים דוח על
+            הדף שבה, לפי חומרה. לא צריך להתקין כלום, אבל האתר צריך להיות פתוח לציבור.
           </li>
           <li>
             <strong>התוסף החינמי.</strong>{" "}
@@ -195,7 +195,7 @@ export default function NagishutWordpressPage() {
         <ul className="mt-4 list-disc space-y-3 ps-6 text-slate-700">
           <li>
             <strong>הצהרת נגישות.</strong> אתר שנותן שירות לציבור בישראל אמור
-            לכלול הצהרת נגישות. יש לנו{" "}
+            לכלול הצהרת נגישות (יש פטורים). יש לנו{" "}
             <Link href="/statement?utm_source=he-wp-page" className="underline">
               מחולל חינמי בעברית
             </Link>{" "}
@@ -210,7 +210,7 @@ export default function NagishutWordpressPage() {
           </li>
           {siteEnabled ? (
             <li>
-              <strong>תיקון בקוד לכל בעיה.</strong> במסלול{" "}
+              <strong>הצעת תיקון לכל בעיה.</strong> במסלול{" "}
               <Link
                 href="/pricing?utm_source=he-wp-page"
                 className="underline"

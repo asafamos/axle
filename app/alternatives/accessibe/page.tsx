@@ -113,7 +113,7 @@ export default function AccessibeAlternativePage() {
                 <Row
                   dim="Hebrew compliance (חוק שוויון)"
                   theirs="Publishes an IS 5568 guide; check its statement against תקנה 35 yourself"
-                  ours="Free Hebrew accessibility-statement generator aligned to תקנה 35"
+                  ours="Free Hebrew generator for a draft תקנה 35 statement that you complete and check"
                 />
                 <Row
                   dim="Compliance badge"

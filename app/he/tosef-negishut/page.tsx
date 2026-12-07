@@ -135,7 +135,7 @@ export default function TosefNegishutPage() {
       <section className="mt-10 rounded-lg border-s-4 border-amber-400 bg-amber-50 p-5">
         <h3 className="font-semibold text-amber-900">למה מדברים על זה</h3>
         <p className="mt-2 text-sm text-amber-900">
-          בינואר 2025 הגיעה רשות הצרכנות האמריקאית (FTC) להסדר של מיליון דולר עם
+          בינואר 2025 הגיעה ועדת הסחר הפדרלית האמריקאית (FTC) להסדר של מיליון דולר עם
           חברת accessiBe, אחת מיצרניות הכפתורים הגדולות. לפי ה-FTC, הפרסום של
           החברה על כך שהכלי שלה הופך אתרים לעומדים בתקן היה מטעה. זה לא אומר
           שכל כפתור כזה חסר ערך, אלא שכדאי לא להאמין להבטחה שכפתור לבדו פותר
@@ -149,8 +149,8 @@ export default function TosefNegishutPage() {
         </h2>
         <ol className="mt-4 list-decimal space-y-3 ps-6 text-slate-700">
           <li>
-            <strong>בודקים.</strong> בדיקה אוטומטית מראה אילו בעיות קיימות לפי
-            חומרה. אפשר להריץ אותה כאן בחינם:
+            <strong>בודקים.</strong> בדיקה אוטומטית מראה, לפי חומרה, את הבעיות
+            שאפשר לזהות אוטומטית. אפשר להריץ אותה כאן בחינם, על דף אחד בכל פעם:
           </li>
         </ol>
         <div className="mt-4 rounded-lg border border-emerald-200 bg-white p-6 shadow-sm">
