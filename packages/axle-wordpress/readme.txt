@@ -4,34 +4,34 @@ Tags: accessibility, accessibility checker, wcag, ada, a11y
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Free WordPress accessibility checker: scan for WCAG 2.1/2.2 AA & ADA issues with axe-core — private, in-admin, no overlay widget. EAA 2025 ready.
+Free WordPress accessibility checker: scan for WCAG 2.1/2.2 AA & ADA issues with axe-core — private, in-admin, no overlay widget.
 
 == Description ==
 
-**AsafAmos WCAG Accessibility Checker** is a free **WordPress accessibility checker** that finds WCAG 2.1 / 2.2 AA and ADA accessibility violations on your site — the standards behind the EAA 2025, ADA Title III, and Israeli תקנה 35. The scan engine — axe-core 4.11 — is bundled with the plugin and runs **entirely in your WP admin browser tab**. The target page is loaded in a hidden iframe inside the admin area and evaluated there. The default scan flow does not transmit your URL, your HTML, or any scan contents to any external service.
+**AsafAmos WCAG Accessibility Checker** is a free **WordPress accessibility checker** that finds machine-detectable WCAG 2.1 / 2.2 AA problems on your pages. WCAG is the usual technical reference for the European Accessibility Act, ADA website claims and Israel's תקנה 35. The scan engine — axe-core 4.11 — is bundled with the plugin and runs **entirely in your WP admin browser tab**. The target page is loaded in a hidden iframe inside the admin area and evaluated there. The default scan flow does not transmit your URL, your HTML, or any scan contents to any external service.
 
 **What it does**
 
 * Loads the target page in a hidden iframe inside your WP admin and evaluates it with bundled axe-core 4.11. Nothing leaves your server during a normal scan.
-* Reports every violation grouped by severity (critical / serious / moderate / minor).
+* Reports the violations it detects, grouped by severity (critical / serious / moderate / minor).
 * Links to axe-core documentation for each rule so you can fix it in your theme or content.
 * **New in 1.3:** a **Generate AI fix** button on every violation. Click it and Claude suggests the exact before / after code change for that element. Nothing is sent until you click — see &ldquo;Optional features&rdquo; below for exactly what is transmitted. Fixes are suggested code changes; you (or your developer) apply them in your theme or content.
 * Optional daily cron re-scans (off by default — see &ldquo;Optional features&rdquo; below for what it does and does not transmit).
-* Works with any theme, any page builder, any caching plugin.
+* Tests the rendered page, so it does not depend on a particular theme or page builder. A page that refuses to load in a frame cannot be scanned.
 
 **Why not an accessibility overlay?**
 
-Overlay widgets (the &ldquo;robot button&rdquo; you've seen on other sites) inject runtime JavaScript over broken HTML. They do not fix anything; the FTC required the vendor accessiBe to pay $1M over deceptive claims (January 2025). Real compliance means fixing the source HTML / CSS. This plugin shows you what to fix — it does not hide problems and it does not ship any JavaScript to your visitors.
+Overlay widgets (the &ldquo;robot button&rdquo; you've seen on other sites) inject runtime JavaScript over broken HTML. They do not change your source code, and the FTC required the vendor accessiBe to pay $1M over deceptive claims (January 2025). Lasting fixes belong in the source HTML / CSS. This plugin shows you what to fix — it does not hide problems and it does not ship any JavaScript to your visitors.
 
-**Built for new accessibility regulations**
+**Where WCAG comes up**
 
-* **EAA 2025** — European Accessibility Act, enforceable since June 2025
-* **ADA** — U.S. courts apply WCAG 2.1 AA as the de facto standard
-* **Israeli תקנה 35** — updated October 2024 with stricter enforcement
+* **EAA** — the European Accessibility Act, applying since 28 June 2025, covers e-commerce and certain other services for EU consumers; microenterprises providing services are exempt
+* **ADA** — WCAG 2.1 AA is the common benchmark for U.S. website claims; no federal regulation sets a standard for private businesses
+* **Israeli תקנה 35** — accessibility requirements for websites; some exemptions apply
 
 **Free. Optional paid tier (separate hosted service)**
 
@@ -41,7 +41,7 @@ A separate hosted service at https://axlescan.com generates the AI fix suggestio
 
 **Not a compliance certificate**
 
-Automated tools (including axe-core 4.11, the engine used here) catch roughly 57% of WCAG issues. Manual review by a qualified human auditor is still recommended for full conformance.
+Automated tools (including axe-core 4.11, the engine used here) cannot find everything: Deque's study put coverage at about 57% of issues by volume. Manual review by a qualified human auditor is still recommended for full conformance.
 
 == Installation ==
 
@@ -66,6 +66,7 @@ This is the full and accurate transmission story for every feature. The default 
 * WP-Cron runs without a browser, so the daily cron cannot use the in-browser iframe scanner. Instead it uses the hosted scanner at `POST https://axlescan.com/api/scan` with body `{ "url": "<your configured target URL>", "source": "axle-wordpress" }` (and `Authorization: Bearer <key>` if you've entered an axle API key).
 * **Requires your target URL to be publicly reachable** — the hosted scanner cannot reach LocalWP, staging behind basic auth, or VPN-only environments.
 * No visitor data, form data, or admin content is sent. Only the configured target URL.
+* The hosted service keeps that scan result for 30 days under a hard-to-guess link.
 * Disabled by default. Setting can be turned off again at any time.
 
 **3. &ldquo;Generate AI fix&rdquo; button — only when an administrator clicks it**
@@ -104,7 +105,7 @@ No. A fix is a suggested code change shown to you as before / after text. You (o
 
 = Does this replace a professional accessibility audit? =
 
-No. Automated scanning catches roughly 57% of WCAG issues. For full compliance, a human auditor is still recommended.
+No. Automated scanning cannot find everything (about 57% of issues by volume in Deque's study). For full compliance, a human auditor is still recommended.
 
 = What about GDPR / privacy? =
 
@@ -125,6 +126,9 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 3. Settings page with daily auto-scan toggle.
 
 == Changelog ==
+
+= 1.3.3 =
+* Wording only, no functional changes: corrected legal references and descriptions of what the plugin checks and what it sends.
 
 = 1.3.2 =
 * Renamed the plugin to &ldquo;AsafAmos WCAG Accessibility Checker&rdquo; and its Tools menu entry to &ldquo;Accessibility Checker&rdquo;. No functional changes; settings and scan results are kept.
@@ -169,6 +173,9 @@ The author's WordPress.org username is `asafamos1`. The plugin is part of the `a
 * Settings for target URL, severity threshold, optional API key.
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+Corrected wording only; nothing else changes.
 
 = 1.3.2 =
 New name only; nothing else changes.
