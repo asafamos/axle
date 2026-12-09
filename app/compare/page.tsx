@@ -47,7 +47,7 @@ const tools: Tool[] = [
     ai: "Claude Sonnet code-fix diffs in PR comments + axle-mcp explain_violation",
     reports: "Sticky PR comment + JSON + Markdown + public /r/<id> shareable URL + Claude-generated remediation patterns",
     artifacts: "Per-PR JSON + Markdown reports, Hebrew statement generator (תקנה 35), VPAT template guide",
-    price: "Free 1 repo · $49/mo Team · $299/mo Business",
+    price: "Free · $19/mo Site (one website, hosted AI fixes)",
     bestFor: "Continuous compliance for teams that ship to EAA / ADA / Section 508 markets — see /why-axle for the honest ROI math",
   },
   {
@@ -206,8 +206,8 @@ export default function ComparePage() {
 
           <Pick
             tool="axle"
-            scenario="You want CI scans on every PR + AI fix diffs + reports you can archive and a Hebrew statement generator for under $300/mo"
-            note="The use case axle was designed for. Free for one repo, $49/mo for hosted AI fixes + multi-repo, $299/mo for unlimited repos + priority support. Same axe-core engine as Lighthouse, Deque axe DevTools and Pa11y's axe runner, just packaged for the compliance workflow rather than as a developer-experience tool."
+            scenario="You want CI scans on every PR + AI fix diffs + reports you can archive and a Hebrew statement generator, free to start"
+            note="The use case axle was designed for. The CI scan is free; $19/mo adds hosted AI fixes for one website (web scan, WordPress plugin, VS Code) and a published statement URL. Same axe-core engine as Lighthouse, Deque axe DevTools and Pa11y's axe runner, just packaged for the compliance workflow rather than as a developer-experience tool."
           />
         </section>
 

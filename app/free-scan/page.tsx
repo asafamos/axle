@@ -93,16 +93,16 @@ export default function FreeScanPage() {
           <ol className="mt-3 list-decimal space-y-2 ps-6 text-slate-700">
             <li>
               <strong>Install the GitHub Action</strong> on your main repo. It scans
-              every PR and blocks merges on serious-severity regressions. Free tier
-              covers 1 repo.
+              every PR and blocks merges on serious-severity regressions. It is
+              free.
             </li>
             <li>
               <strong>Israeli site?</strong> The free generator drafts a Hebrew
               accessibility statement for תקנה 35.
             </li>
             <li>
-              <strong>Upgrade to Team ($49/mo)</strong> if you want hosted AI fixes,
-              up to 10 repos and a published statement URL.
+              <strong>Get the Site plan ($19/mo)</strong> if you want hosted AI fixes
+              and a published statement URL for one website.
             </li>
           </ol>
 

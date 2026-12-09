@@ -120,7 +120,7 @@ export default function UserWayAlternativePage() {
                   <td className="px-4 py-3 font-medium">Cost</td>
                   <td className="px-4 py-3 text-slate-700">Free widget; Pro from $490/yr (up to 100k page views/month)</td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
-                    $0 free tier · $49/mo Team
+                    $0 free tier · $19/mo Site (one website)
                   </td>
                 </tr>
                 <tr>
@@ -164,9 +164,9 @@ export default function UserWayAlternativePage() {
             Try axle free for as long as you want.
           </h2>
           <p className="mt-4 text-slate-700">
-            Unlimited scans on 1 repo, GitHub Action, Hebrew statement generator, and AI
-            fixes with your own Anthropic key — all free. Paid plans unlock hosted AI fixes
-            and the published statement URL.
+            Unlimited scans, GitHub Action, Hebrew statement generator, and AI
+            fixes with your own Anthropic key — all free. The Site plan ($19/mo) adds
+            hosted AI fixes and a published statement URL for one website.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link

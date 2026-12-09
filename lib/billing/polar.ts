@@ -35,6 +35,10 @@ export type PolarCycle = "monthly" | "annual";
 /** Where a customer should turn when they cannot complete a purchase. */
 export const SALES_CONTACT_EMAIL = "info@axlescan.com";
 
+/** Shown to anyone who asks to buy a plan other than Site. */
+export const PLAN_NOT_ON_SALE =
+  "That plan is not on sale. The Site plan is $19 a month: https://axlescan.com/pricing";
+
 /**
  * A plan the customer asked for that we cannot sell them right now.
  *

@@ -28,7 +28,7 @@ Results are grouped by severity (critical / serious / moderate / minor) with the
 
 ## Pricing
 
-The extension and scanning are free; no account is needed. AI fixes: the first few each day are free, then you need an axle API key — see [pricing](https://axlescan.com/pricing?utm_source=axle-vscode&utm_medium=extension&utm_campaign=readme). To run the same checks on every pull request, the [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) is free for one repository.
+The extension and scanning are free; no account is needed. AI fixes: the first few each day are free, then you need an axle API key — see [pricing](https://axlescan.com/pricing?utm_source=axle-vscode&utm_medium=extension&utm_campaign=readme). To run the same checks on every pull request, the [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) is free.
 
 ## Privacy — exactly what leaves your machine
 

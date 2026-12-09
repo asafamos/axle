@@ -83,7 +83,7 @@ export default function WCAGCheckerPage() {
             The sustainable model is <strong>continuous</strong>: a CI pipeline
             that runs WCAG checks on every PR and blocks merges on serious-severity
             regressions. axle ships exactly that — same checker, just running on
-            every commit instead of once a quarter. Free for one repository.
+            every commit instead of once a quarter. The GitHub Action is free.
           </p>
         </section>
 

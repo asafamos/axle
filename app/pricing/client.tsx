@@ -1,34 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
 type Cycle = "monthly" | "annual";
 
+// Site is the only paid plan on sale (see app/api/polar/checkout).
 const SITE_MONTHLY = 19;
-const SITE_ANNUAL_TOTAL = 190; // ~17% off — 12 months for the price of ~10
-const TEAM_MONTHLY = 49;
-const TEAM_ANNUAL_TOTAL = 470; // ~17% off — 12 months for the price of ~9.6
-const BUSINESS_MONTHLY = 299;
-const BUSINESS_ANNUAL_TOTAL = 2870; // ~17% off
+const SITE_ANNUAL_TOTAL = 190; // ~17% off: 12 months for the price of 10
 
-export default function PricingClient({
-  siteEnabled = false,
-}: {
-  // The Site tier only renders once its Polar product is configured, so a
-  // visitor never clicks "Subscribe" on a plan whose checkout isn't wired yet.
-  siteEnabled?: boolean;
-}) {
+export default function PricingClient() {
   const [cycle, setCycle] = useState<Cycle>("monthly");
 
   const sitePrice = cycle === "annual" ? SITE_ANNUAL_TOTAL / 12 : SITE_MONTHLY;
-  const teamPrice = cycle === "annual" ? TEAM_ANNUAL_TOTAL / 12 : TEAM_MONTHLY;
-  const businessPrice =
-    cycle === "annual" ? BUSINESS_ANNUAL_TOTAL / 12 : BUSINESS_MONTHLY;
-
   const siteSaving = SITE_MONTHLY * 12 - SITE_ANNUAL_TOTAL;
-  const teamSaving = TEAM_MONTHLY * 12 - TEAM_ANNUAL_TOTAL;
-  const businessSaving = BUSINESS_MONTHLY * 12 - BUSINESS_ANNUAL_TOTAL;
 
   return (
     <>
@@ -53,16 +37,12 @@ export default function PricingClient({
         >
           Annual
           <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">
-            Save up to 20%
+            Save ~17%
           </span>
         </button>
       </div>
 
-      <div
-        className={`mt-8 grid gap-6 ${
-          siteEnabled ? "md:grid-cols-2 lg:grid-cols-4" : "lg:grid-cols-3"
-        }`}
-      >
+      <div className="mt-8 grid max-w-3xl gap-6 md:grid-cols-2">
         <Plan
           tier="Open"
           price={0}
@@ -70,7 +50,7 @@ export default function PricingClient({
           highlight={false}
           tagline="Free forever for solo developers and OSS"
           features={[
-            "1 repository",
+            "No repository limit",
             "Unlimited PR scans",
             "axe-core 4.11 engine",
             "Sticky PR comments",
@@ -83,82 +63,31 @@ export default function PricingClient({
             external: true,
           }}
         />
-        {siteEnabled ? (
-          <Plan
-            tier="Site"
-            price={sitePrice}
-            cycle={cycle}
-            highlight={false}
-            tagline="One website. Hosted AI fixes — no Anthropic key needed."
-            saving={cycle === "annual" ? `Save $${siteSaving} / year` : undefined}
-            features={[
-              "1 website",
-              "Hosted AI fixes — no Anthropic key needed",
-              "AI Fix button on every scan result — on the web and inside the WordPress plugin",
-              "Hebrew accessibility statement, publishable at a permanent URL",
-              "Unlimited scans from the WordPress plugin",
-            ]}
-            cta={{
-              label:
-                cycle === "annual"
-                  ? "Subscribe annually →"
-                  : "Subscribe monthly →",
-              href: `/api/polar/checkout?plan=site&cycle=${cycle}`,
-              external: false,
-              startCheckout: { plan: "site", cycle },
-            }}
-          />
-        ) : null}
         <Plan
-          tier="Team"
-          price={teamPrice}
+          tier="Site"
+          price={sitePrice}
           cycle={cycle}
           highlight={true}
-          tagline="Hosted AI fixes + multi-repo."
-          saving={cycle === "annual" ? `Save $${teamSaving} / year` : undefined}
+          tagline="One website. Hosted AI fixes, no Anthropic key needed."
+          saving={cycle === "annual" ? `Save $${siteSaving} / year` : undefined}
           features={[
-            "Up to 10 repositories",
-            "Hosted AI fixes in the web scan, WordPress plugin and VS Code (the GitHub Action uses your own Anthropic key)",
-            "Publish your statement at a permanent public URL",
-            "Email support",
-            "All Open features",
+            "1 website",
+            "Hosted AI fixes: on the web, in the WordPress plugin and in VS Code",
+            "No daily limit on scans or AI fixes",
+            "Hebrew accessibility statement, publishable at a permanent URL",
           ]}
           cta={{
-            label: cycle === "annual" ? "Subscribe annually →" : "Subscribe monthly →",
-            // The /api/polar/checkout endpoint accepts plan + cycle in body. The
-            // /pricing page POSTs directly so we don't have to leave the page.
-            href: `/api/polar/checkout?plan=team&cycle=${cycle}`,
+            label:
+              cycle === "annual" ? "Subscribe annually →" : "Subscribe monthly →",
+            href: `/api/polar/checkout?plan=site&cycle=${cycle}`,
             external: false,
-            startCheckout: { plan: "team", cycle },
-          }}
-        />
-        <Plan
-          tier="Business"
-          price={businessPrice}
-          cycle={cycle}
-          highlight={false}
-          tagline="Agencies and multi-product teams"
-          saving={cycle === "annual" ? `Save $${businessSaving} / year` : undefined}
-          features={[
-            "Unlimited repositories",
-            "Priority email support",
-            "All Team features",
-            "On the roadmap, not built yet: SSO, audit log, dashboard, more statement languages",
-          ]}
-          cta={{
-            label: cycle === "annual" ? "Subscribe annually →" : "Subscribe monthly →",
-            href: `/api/polar/checkout?plan=business&cycle=${cycle}`,
-            external: false,
-            startCheckout: { plan: "business", cycle },
+            startCheckout: { plan: "site", cycle },
           }}
         />
       </div>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        14-day money-back guarantee on every paid plan. Cancel anytime.{" "}
-        <Link href="/partners" className="underline">
-          Affiliate program: 30% recurring →
-        </Link>
+        14-day money-back guarantee. Cancel anytime.
       </p>
     </>
   );
@@ -168,7 +97,7 @@ type CTA = {
   label: string;
   href: string;
   external: boolean;
-  startCheckout?: { plan: "site" | "team" | "business"; cycle: Cycle };
+  startCheckout?: { plan: "site"; cycle: Cycle };
 };
 
 function Plan(props: {

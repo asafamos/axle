@@ -111,7 +111,7 @@ export default function AudioEyeAlternativePage() {
                     No prices on its pricing page (checked December 2026)
                   </td>
                   <td className="px-4 py-3 bg-emerald-50/50 text-emerald-900">
-                    Free tier · $49/mo Team · $299/mo Business
+                    Free tier · $19/mo Site (one website)
                   </td>
                 </tr>
                 <tr>

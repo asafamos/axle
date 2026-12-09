@@ -40,7 +40,7 @@ export default function TermsPage() {
           already-paying customers within their billing cycle.
         </p>
 
-        <h2>3. Paid tier (Site / Team / Business)</h2>
+        <h2>3. Paid plan (Site)</h2>
         <p>
           Paid subscriptions are processed by Polar (Polar Labs, Inc.) under
           their terms. On successful payment we issue an axle API key by

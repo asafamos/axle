@@ -260,7 +260,7 @@ async function maybeShowCiTip(result: ScanResult, context: vscode.ExtensionConte
 
   await context.globalState.update(STATE_CI_TIP_SHOWN, Date.now());
   const choice = await vscode.window.showInformationMessage(
-    "Catch accessibility regressions before they ship: the axle GitHub Action runs this check on every pull request (free for one repository).",
+    "Catch accessibility regressions before they ship: the axle GitHub Action runs this check on every pull request (free).",
     "Set up CI",
     "Not now",
     "Don't show again",
@@ -525,7 +525,7 @@ function renderHtml(result: ScanResult, failOn: FailOn): string {
   }
   <p class="callout">
     ${passing ? "Keep it passing:" : "Stop these coming back:"} run the same checks on every pull request with the
-    <a href="${escapeHtml(ciUrl)}">axle GitHub Action</a> (free for one repository).
+    <a href="${escapeHtml(ciUrl)}">axle GitHub Action</a> (free).
     AI fixes: the first few each day are free.
   </p>
 </main>

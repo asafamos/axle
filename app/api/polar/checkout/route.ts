@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   CheckoutUnavailableError,
+  PLAN_NOT_ON_SALE,
   polar,
   polarProductIdForPlan,
   polarSuccessUrl,
@@ -18,12 +19,16 @@ export async function POST(req: Request) {
       cycle?: PolarCycle;
       email?: string;
     };
-    const plan: PolarPlan =
-      body.plan === "business"
-        ? "business"
-        : body.plan === "site"
-          ? "site"
-          : "team";
+    // Only the Site plan is on sale. Team and Business stay in the types so
+    // that keys and webhooks for them would still work. A request for one is
+    // refused, never quietly turned into a different purchase.
+    if (body.plan && body.plan !== "site") {
+      return NextResponse.json(
+        { error: PLAN_NOT_ON_SALE, contact: SALES_CONTACT_EMAIL },
+        { status: 410 },
+      );
+    }
+    const plan: PolarPlan = "site";
     const cycle: PolarCycle = body.cycle === "annual" ? "annual" : "monthly";
 
     // Throws CheckoutUnavailableError if the SKU for this plan+cycle isn't

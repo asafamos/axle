@@ -103,12 +103,12 @@ export default function AccessibeAlternativePage() {
                 <Row
                   dim="Pricing (small site)"
                   theirs="$490 / year starting tier"
-                  ours="Free — 1 repo, unlimited scans, bring your own API key for AI fixes"
+                  ours="Free — unlimited scans, bring your own API key for AI fixes"
                 />
                 <Row
-                  dim="Pricing (growing team)"
+                  dim="Pricing (paid plan)"
                   theirs="$1,490 / year (Growth, up to 30,000 visits/month), self-serve"
-                  ours="$49 / month, self-serve, cancel anytime"
+                  ours="$19 / month for one website, self-serve, cancel anytime"
                 />
                 <Row
                   dim="Hebrew compliance (חוק שוויון)"

@@ -121,7 +121,7 @@ export default function PrivacyPage() {
 
         <h3>Account / billing data (paid plans only)</h3>
         <p>
-          If you subscribe to a paid plan (Site, Team or Business):
+          If you subscribe to the paid plan:
         </p>
         <ul>
           <li>Your email (captured by Polar at checkout and forwarded to us)</li>

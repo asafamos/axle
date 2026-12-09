@@ -102,8 +102,8 @@ export default function CaseStudiesPage() {
         </h2>
         <ul className="mt-3 space-y-2 text-slate-800">
           <li>
-            <strong>3-5 paying customers</strong> on the Team or Business
-            tier — to validate the pricing thesis and to put real names + use
+            <strong>3-5 paying customers</strong> on the Site plan —
+            to validate the pricing thesis and to put real names + use
             cases here.
           </li>
           <li>

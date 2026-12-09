@@ -3,9 +3,9 @@ import Link from "next/link";
 import PricingClient from "./client";
 
 export const metadata: Metadata = {
-  title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
+  title: "axle pricing: free, or $19/mo for one website",
   description:
-    "Open: free forever, 1 repo, bring your own Anthropic key. Site: $19/mo — hosted AI fixes for one website, no Anthropic key needed (ideal for WordPress). Team: $49/mo, up to 10 repos. Business: $299/mo, unlimited repos + priority email support. Annual saves up to 20%.",
+    "Open: free forever, bring your own Anthropic key. Site: $19/mo or $190/year, hosted AI fixes for one website, no Anthropic key needed (ideal for WordPress).",
   keywords: [
     "axle pricing",
     "accessibility CI pricing",
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     "axle plans",
   ],
   openGraph: {
-    title: "axle pricing — free · $19/mo Site · $49/mo Team · $299/mo Business",
+    title: "axle pricing: free, or $19/mo for one website",
     description:
-      "Four plans. Open is free forever for 1 repo. Site is $19/mo — hosted AI fixes for one website, no Anthropic key needed. Team adds multi-repo. Business adds unlimited repos + priority email support.",
+      "Open is free forever. Site is $19/mo: hosted AI fixes for one website, no Anthropic key needed.",
     type: "website",
     locale: "en_US",
   },
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
-  const siteEnabled = Boolean(process.env.POLAR_PRODUCT_ID_SITE);
   return (
     <main className="min-h-screen bg-slate-50">
       <article className="mx-auto max-w-5xl px-6 py-12">
@@ -35,15 +34,14 @@ export default function PricingPage() {
           Simple, no-seat pricing
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-700">
-          {siteEnabled
-            ? "Four plans. Start free, or unlock hosted AI fixes for a single site from $19/mo — no CI setup, no Anthropic key. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves up to 20%."
-            : "Three plans. No per-developer fees, no artificial PR limits, cancel anytime. Annual billing saves about 20% on Team and Business."}
+          Two plans. Start free, or get hosted AI fixes for one website at
+          $19/mo, with no CI setup and no Anthropic key. Cancel anytime.
         </p>
 
-        <PricingClient siteEnabled={siteEnabled} />
+        <PricingClient />
 
         <section className="mt-16">
-          <h2 className="text-2xl font-bold text-slate-900">What&apos;s included in every plan</h2>
+          <h2 className="text-2xl font-bold text-slate-900">What&apos;s included in both plans</h2>
           <ul className="mt-4 list-disc space-y-2 ps-6 text-slate-700">
             <li>WCAG 2.1 / 2.2 AA scanning via axe-core 4.11 (the same engine Microsoft Accessibility Insights and Google Lighthouse use).</li>
             <li>GitHub Action, npm CLI, Netlify / Cloudflare Pages / Vercel / WordPress plugins. Same engine on every surface.</li>
@@ -59,10 +57,9 @@ export default function PricingPage() {
             title="Plan limits explained"
             body={
               <ul className="list-disc space-y-1 ps-5">
-                <li><strong>1 repo</strong> on Open is per GitHub user / org.</li>
-                <li><strong>Up to 10 repos</strong> on Team.</li>
-                <li><strong>Unlimited repos</strong> on Business covers all your orgs.</li>
-                <li>Each plan includes unlimited PR scans, no per-scan fee.</li>
+                <li><strong>No repository limit</strong> on Open: the GitHub Action is open source (MIT).</li>
+                <li><strong>1 website</strong> on Site.</li>
+                <li>Both include unlimited PR scans, no per-scan fee.</li>
               </ul>
             }
           />
@@ -70,7 +67,7 @@ export default function PricingPage() {
             title="AI fixes — what you actually pay for"
             body={
               <>
-                <p>Open uses your own Anthropic key — Claude calls billed to you directly. Paid plans include hosted AI fixes (we manage the key + the prompt cache).</p>
+                <p>Open uses your own Anthropic key — Claude calls billed to you directly. The Site plan includes hosted AI fixes (we manage the key + the prompt cache).</p>
                 <p className="mt-2">There is no fixed monthly cap on hosted fixes today. If usage is far outside what a plan is meant for, we will contact you before limiting anything.</p>
               </>
             }
@@ -79,7 +76,7 @@ export default function PricingPage() {
             title="Statement languages"
             body={
               <>
-                <p>The statement generator is Hebrew today (free, in your browser), and any paid plan can publish the result at a permanent public URL.</p>
+                <p>The statement generator is Hebrew today (free, in your browser), and the Site plan can publish the result at a permanent public URL.</p>
                 <p className="mt-2">German, French, Italian and Spanish statements, with each country&apos;s regulator references, are on the <Link href="/roadmap" className="underline">roadmap</Link> and are not built yet.</p>
               </>
             }
@@ -90,18 +87,14 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold text-slate-900">FAQ</h2>
           <div className="mt-6 space-y-4">
             <Faq
-              q="Can I switch plans later?"
-              a="Yes. Upgrades are immediate, downgrades take effect at the end of the current billing period. No proration penalty."
-            />
-            <Faq
               q="What payment methods do you accept?"
-              a="Credit cards via Polar (our merchant of record). Polar handles VAT for EU buyers automatically. SEPA / wire on Business plan upon request."
+              a="Credit cards via Polar (our merchant of record). Polar handles VAT for EU buyers automatically."
             />
             <Faq
-              q="Do you offer a free trial of paid plans?"
+              q="Is there a free trial?"
               a={
                 <>
-                  There is no free trial. Every paid plan has a 14-day full
+                  There is no free trial. The Site plan has a 14-day full
                   refund window: cancel within 14 days for any reason and we
                   refund the payment.{" "}
                   <Link href="/free-scan" className="underline">
@@ -130,7 +123,7 @@ export default function PricingPage() {
               q="Affiliate / partner program?"
               a={
                 <>
-                  Yes — 30% recurring on every Team / Business plan you refer.
+                  Yes — 30% recurring on every Site plan you refer.
                   See{" "}
                   <Link href="/partners" className="underline">
                     /partners
@@ -149,7 +142,7 @@ export default function PricingPage() {
             />
             <Faq
               q="Money-back guarantee?"
-              a="14-day no-questions-asked refund on every paid plan. After that, monthly cancellation. You can cancel anytime; monthly billing has no long-term commitment."
+              a="14-day no-questions-asked refund on the Site plan. After that, monthly cancellation. You can cancel anytime; monthly billing has no long-term commitment."
             />
           </div>
         </section>
@@ -187,7 +180,7 @@ export default function PricingPage() {
         </section>
 
         <footer className="mt-12 border-t border-slate-200 pt-6 text-sm text-slate-500">
-          Updated: 27 April 2026. Prices in USD. Polar.sh is the merchant of
+          Updated: 7 December 2026. Prices in USD. Polar.sh is the merchant of
           record and handles VAT, sales-tax compliance, and reverse-charge for
           EU buyers automatically.
         </footer>

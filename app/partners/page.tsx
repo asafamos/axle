@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "axle partners — 30% recurring affiliate program",
   description:
-    "Partner with axle. Earn 30% recurring on every Team and Business plan you refer, for the lifetime of the subscription. Built for agencies, devrel, accessibility auditors, and content creators in the WCAG / EAA / ADA space.",
+    "Partner with axle. Earn 30% recurring on every Site plan you refer, for the lifetime of the subscription. Built for agencies, devrel, accessibility auditors, and content creators in the WCAG / EAA / ADA space.",
   keywords: [
     "axle partners",
     "axle affiliate",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "axle partners — 30% recurring affiliate program",
     description:
-      "Earn 30% recurring on every Team / Business plan referred. For agencies, devrel, auditors.",
+      "Earn 30% recurring on every Site plan referred. For agencies, devrel, auditors.",
     type: "website",
     locale: "en_US",
   },
@@ -34,8 +34,8 @@ export default function PartnersPage() {
           Partner with axle
         </h1>
         <p className="mt-4 text-lg text-slate-700">
-          Earn <strong>30% recurring</strong> on every Team ($49/mo) and Business
-          ($299/mo) plan you refer, for the lifetime of the subscription. No cap,
+          Earn <strong>30% recurring</strong> on every Site plan ($19/mo or
+          $190/year) you refer, for the lifetime of the subscription. No cap,
           no clawback after 90 days, monthly payouts (we agree the payout method with you).
           Built for accessibility auditors, agencies serving multiple clients,
           DevRel professionals, and content creators in the WCAG / EAA / ADA
@@ -55,23 +55,21 @@ export default function PartnersPage() {
             </thead>
             <tbody className="text-slate-700">
               <tr className="border-b border-slate-100">
-                <td className="py-2">Team</td>
-                <td className="py-2 text-right">$49</td>
-                <td className="py-2 text-right font-semibold">$14.70</td>
-                <td className="py-2 text-right">$176.40</td>
+                <td className="py-2">Site, monthly</td>
+                <td className="py-2 text-right">$19</td>
+                <td className="py-2 text-right font-semibold">$5.70</td>
+                <td className="py-2 text-right">$68.40</td>
               </tr>
               <tr className="border-b border-slate-100">
-                <td className="py-2">Business</td>
-                <td className="py-2 text-right">$299</td>
-                <td className="py-2 text-right font-semibold">$89.70</td>
-                <td className="py-2 text-right">$1,076.40</td>
+                <td className="py-2">Site, annual</td>
+                <td className="py-2 text-right">$190 / year</td>
+                <td className="py-2 text-right font-semibold">$4.75</td>
+                <td className="py-2 text-right">$57.00</td>
               </tr>
             </tbody>
           </table>
           <p className="mt-4 text-sm text-slate-600">
-            Refer 10 Team accounts that stay 12 months: $1,764 to you. Refer 3
-            Business accounts that stay 12 months: $3,229. Same audience that
-            already needs WCAG / EAA tooling.
+            Refer 10 monthly Site subscriptions that stay 12 months: $684 to you.
           </p>
         </div>
 
@@ -186,7 +184,7 @@ export default function PartnersPage() {
                 What if a customer signs up Open (free) plan?
               </summary>
               <p className="mt-2 text-sm text-slate-700">
-                No commission on free plans. If they upgrade to Team or Business
+                No commission on free plans. If they upgrade to Site
                 later within the 90-day attribution window, your cut starts then.
               </p>
             </details>
@@ -206,10 +204,9 @@ export default function PartnersPage() {
                 Can my agency white-label axle?
               </summary>
               <p className="mt-2 text-sm text-slate-700">
-                Not currently. The Business plan covers most agency needs (unlimited
-                repos). For genuine
-                white-label or reseller arrangements, email and we&apos;ll discuss
-                terms.
+                Not currently, and there is no multi-site plan: each Site subscription
+                covers one website. For white-label or reseller arrangements, email
+                and we&apos;ll discuss terms.
               </p>
             </details>
           </div>

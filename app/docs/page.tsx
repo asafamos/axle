@@ -489,8 +489,8 @@ package = "axle-netlify-plugin"
             no axle credentials. AI fixes use your own Anthropic key directly.
           </p>
           <p className="mt-3 text-slate-700">
-            Paid plans (Site, Team and Business) get an API key by email after
-            subscription. The Action and CLI do not read it. Use it in:
+            The Site plan comes with an API key, sent by email after you
+            subscribe. The Action and CLI do not read it. Use it in:
           </p>
           <ul className="mt-3 list-disc space-y-1 ps-6 text-sm text-slate-700">
             <li>WordPress plugin: Tools → Accessibility Checker → Settings.</li>

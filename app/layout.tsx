@@ -93,21 +93,14 @@ const structuredData = {
           name: "Open",
           price: "0",
           priceCurrency: "USD",
-          description: "Unlimited scans on 1 repo, PR comments, Hebrew statement generator, BYO Anthropic key.",
+          description: "Unlimited scans, PR comments, Hebrew statement generator, BYO Anthropic key.",
         },
         {
           "@type": "Offer",
-          name: "Team",
-          price: "49",
+          name: "Site",
+          price: "19",
           priceCurrency: "USD",
-          description: "Hosted AI fixes, up to 10 repos, a published statement URL, email support.",
-        },
-        {
-          "@type": "Offer",
-          name: "Business",
-          price: "299",
-          priceCurrency: "USD",
-          description: "Unlimited repos and priority email support.",
+          description: "Monthly, one website: hosted AI fixes, a published statement URL, email support.",
         },
       ],
       featureList: [
@@ -151,7 +144,7 @@ const structuredData = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Open plan is free forever: unlimited scans on one repository, PR comments, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Team plan is $49/month: hosted AI fixes, up to 10 repos, a published statement URL, email support. Business plan is $299/month: unlimited repos and priority email support. No seat counts on any plan.",
+              "Open plan is free forever: unlimited scans, PR comments, Hebrew statement generator, and bring-your-own Anthropic API key for AI fixes. Site plan is $19/month or $190/year for one website: hosted AI fixes without your own Anthropic key, a published statement URL, email support. No seat counts.",
           },
         },
         {

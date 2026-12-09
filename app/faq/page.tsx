@@ -134,7 +134,7 @@ const sections: { title: string; items: QA[] }[] = [
               browser; nothing is uploaded.
             </p>
             <p className="mt-3">
-              Any paid plan can publish the statement at a permanent public URL
+              The Site plan can publish the statement at a permanent public URL
               (<code>/s/&lt;id&gt;</code>) that shows its publication date, so it can be
               linked from your site and from disclosure documents. It is an ordinary
               web page: it is not signed and no third party timestamps it.
@@ -165,25 +165,20 @@ const sections: { title: string; items: QA[] }[] = [
           <>
             <ul className="list-disc space-y-2 ps-6">
               <li>
-                <strong>Open — free forever</strong>: unlimited scans on one repo,
+                <strong>Open — free forever</strong>: unlimited scans,
                 PR comments, public badge, Hebrew statement generator, bring-your-own
                 Anthropic API key for AI-generated fixes.
               </li>
               <li>
-                <strong>Team — $49/month</strong>: hosted AI fixes in the web scan,
-                WordPress plugin and VS Code (no BYO key needed there; the GitHub
-                Action uses your own Anthropic key), up to 10 repos, a published
-                statement URL, email support.
-              </li>
-              <li>
-                <strong>Business — $299/month</strong>: unlimited repos and priority
-                email support. SSO, audit logs, a dashboard and more statement
-                languages are on the roadmap and not built yet.
+                <strong>Site — $19/month or $190/year</strong>, for one website: hosted
+                AI fixes in the web scan, WordPress plugin and VS Code (no key of your
+                own needed there; the GitHub Action uses your own Anthropic key), no
+                daily limit, a published statement URL, email support.
               </li>
             </ul>
             <p className="mt-3">
-              No seat counts on any plan. Annual billing available (approximately 2
-              months free). Cancel anytime — billing handled through Polar.sh.
+              No seat counts. Annual billing is about 2 months free. Cancel anytime —
+              billing is handled through Polar.sh.
             </p>
           </>
         ),
@@ -193,11 +188,10 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Is the free tier really free forever, or a trial?",
         a: (
           <p>
-            Really free forever, for one repo. The reasoning: the marginal cost of
-            running axe-core in your own GitHub runner is zero to me. Paid tiers
-            cover hosted AI fixes (Claude API calls add up), multiple repos (support
-            load), and the verified-URL feature (which runs on my infrastructure).
-            If those don&apos;t apply, the free tier is the right fit indefinitely.
+            Really free forever. The reasoning: running axe-core in your own GitHub
+            runner costs me nothing. The Site plan covers what does cost me to run:
+            hosted AI fixes (Claude API calls add up) and published statement URLs.
+            If you don&apos;t need those, the free tier is the right fit indefinitely.
           </p>
         ),
       },
@@ -206,11 +200,10 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Do you offer an enterprise / self-hosted tier?",
         a: (
           <p>
-            The Business plan covers most enterprise needs at $299/mo. For true
-            self-hosted deployments (air-gapped, VPC-only, no outbound to Anthropic),
-            email info@axlescan.com with the requirement. The GitHub Action itself is
-            already self-hosted-runner-compatible; the piece that needs negotiation
-            is the AI-fix backend.
+            No. There is no enterprise or self-hosted plan today. The GitHub Action
+            already runs on self-hosted runners; if you need more than that (for
+            example AI fixes with no calls to Anthropic), email info@axlescan.com
+            with the requirement.
           </p>
         ),
       },

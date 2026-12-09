@@ -173,7 +173,7 @@ async function runAxleScan(url: string) {
             <Link href="/partners" className="underline">
               /partners
             </Link>
-            ) pays 30% recurring on every Team / Business plan referred via
+            ) pays 30% recurring on every Site plan referred via
             your tool.
           </p>
         </section>

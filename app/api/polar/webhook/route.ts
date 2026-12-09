@@ -99,9 +99,10 @@ async function provisionFromSubscription(sub: PolarSubscription): Promise<void> 
   if (!customerId) throw new Error("subscription.created without customerId");
   if (!email) throw new Error("subscription.created without customer email");
 
-  const planMeta = typeof sub.metadata?.plan === "string" ? sub.metadata.plan : "team";
+  // Our checkout always records the plan; without it, assume the one on sale.
+  const planMeta = sub.metadata?.plan;
   const plan: KeyRecord["plan"] =
-    planMeta === "business" ? "business" : planMeta === "site" ? "site" : "team";
+    planMeta === "business" || planMeta === "team" ? planMeta : "site";
 
   const record: KeyRecord = {
     email,

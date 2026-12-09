@@ -37,11 +37,6 @@ const confidenceColor: Record<string, string> = {
   low: "text-red-700 bg-red-100",
 };
 
-// Site plan kill switch. Mirrors /pricing (which gates on POLAR_PRODUCT_ID_SITE
-// server-side); set NEXT_PUBLIC_POLAR_SITE_ENABLED=1 in the same environments so
-// the homepage callout and the pricing card appear/disappear together.
-const SITE_ENABLED = process.env.NEXT_PUBLIC_POLAR_SITE_ENABLED === "1";
-
 export default function Home() {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
@@ -673,19 +668,17 @@ function IntegrationsStrip() {
 }
 
 function PricingPreview() {
-  const [checkoutPlan, setCheckoutPlan] = useState<null | "team" | "business">(
-    null
-  );
+  const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  async function subscribe(plan: "team" | "business") {
-    setCheckoutPlan(plan);
+  async function subscribe() {
+    setRedirecting(true);
     setCheckoutError(null);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ plan: "site" }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) {
@@ -694,7 +687,7 @@ function PricingPreview() {
       window.location.href = data.url;
     } catch (err) {
       setCheckoutError(err instanceof Error ? err.message : "Unknown error");
-      setCheckoutPlan(null);
+      setRedirecting(false);
     }
   }
 
@@ -712,7 +705,7 @@ function PricingPreview() {
       price: "$0",
       sub: "forever",
       bullets: [
-        "Unlimited scans, 1 repo",
+        "Unlimited scans, any number of repos",
         "PR comments + status checks",
         "Hebrew statement generator",
         "BYO Anthropic API key for AI fixes",
@@ -725,34 +718,18 @@ function PricingPreview() {
           ?.scrollIntoView({ behavior: "smooth" }),
     },
     {
-      name: "Team",
-      price: "$49",
+      name: "Site",
+      price: "$19",
       sub: "per month",
       bullets: [
-        "Everything in Open",
-        "Hosted Claude fix suggestions in the web scan, WordPress plugin and VS Code",
-        "No Anthropic key needed for those hosted fixes",
-        "Up to 10 repos / domains",
+        "One website, WordPress or no-code included",
+        "Hosted Claude fix suggestions on the web, in the WordPress plugin and in VS Code",
+        "No Anthropic key, no CI setup",
+        "Publish your Hebrew statement at a permanent URL",
       ],
       cta: "Subscribe",
       highlight: true,
-      onClick: () => subscribe("team"),
-    },
-    {
-      name: "Business",
-      price: "$299",
-      sub: "per month",
-      bullets: [
-        "Unlimited repos / domains",
-        "Everything in Team",
-        "Priority email support",
-        "Roadmap, not built yet: SSO, audit log, dashboard, more statement languages",
-      ],
-      cta: "Contact sales",
-      highlight: false,
-      onClick: () =>
-        (window.location.href =
-          "mailto:info@axlescan.com?subject=axle%20Business%20plan"),
+      onClick: subscribe,
     },
   ];
   return (
@@ -777,7 +754,7 @@ function PricingPreview() {
             if your team needs the long version.
           </p>
         </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-3xl gap-5 md:grid-cols-2">
           {tiers.map((t) => (
             <div
               key={t.name}
@@ -815,43 +792,23 @@ function PricingPreview() {
               <button
                 type="button"
                 onClick={t.onClick}
-                disabled={checkoutPlan !== null}
+                disabled={redirecting}
                 className={`mt-6 w-full rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
                   t.highlight
                     ? "bg-white text-slate-900 hover:bg-slate-100"
                     : "bg-slate-900 text-white hover:bg-slate-700"
                 }`}
               >
-                {checkoutPlan === t.name.toLowerCase()
-                  ? "Redirecting…"
-                  : t.cta}
+                {redirecting && t.name === "Site" ? "Redirecting…" : t.cta}
               </button>
             </div>
           ))}
         </div>
-        {SITE_ENABLED && (
-          <div className="mx-auto mt-8 max-w-4xl rounded-xl border border-emerald-200 bg-emerald-50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Not a developer? No repo, no CI?
-              </div>
-              <h3 className="mt-1 text-xl font-bold text-slate-900">
-                Run a WordPress or no-code site? axle Site is $19/mo.
-              </h3>
-              <p className="mt-1 max-w-2xl text-sm text-slate-700">
-                We host the AI fixes — no GitHub, no pipeline, no Anthropic key.
-                Install the free WordPress plugin, paste your key, and get
-                code-level WCAG fixes for one live site.
-              </p>
-            </div>
-            <a
-              href="/pricing"
-              className="mt-4 inline-block shrink-0 rounded-md bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 sm:mt-0"
-            >
-              See axle Site →
-            </a>
-          </div>
-        )}
+        <p className="mt-4 text-center text-sm text-slate-600">
+          <a href="/pricing" className="underline hover:text-slate-900">
+            Annual billing and details →
+          </a>
+        </p>
         {checkoutError && (
           <div className="mx-auto mt-6 max-w-xl rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
             Checkout failed: {checkoutError}

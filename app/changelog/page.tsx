@@ -17,6 +17,16 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
+    date: "2026-12-07",
+    version: "pricing",
+    tag: "feature",
+    title: "One paid plan: Site, $19 a month",
+    body: [
+      "Team ($49/mo) and Business ($299/mo) are no longer sold. The paid plan is Site: hosted AI fixes and a published statement URL for one website, at $19 a month or $190 a year.",
+      "The Open plan stays free and no longer mentions a one-repository limit.",
+    ],
+  },
+  {
     date: "2026-12-01",
     version: "corrections",
     tag: "fix",

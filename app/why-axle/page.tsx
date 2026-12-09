@@ -59,7 +59,7 @@ export default function WhyAxlePage() {
           As an illustration, assume <strong>22 minutes</strong> of developer time per fix (our estimate, not a measured benchmark). At 47 violations and $100/hr loaded engineering rate, that&apos;s <strong>$1,720 of engineering work</strong> per scan. The math adds up fast.
         </p>
         <p className="mt-3 text-slate-700">
-          axle paid plans give you hosted Claude fix suggestions in the web scan,
+          The axle Site plan gives you hosted Claude fix suggestions in the web scan,
           the WordPress plugin and VS Code (in the GitHub Action, AI fixes use your own Anthropic key).
         </p>
         <p className="mt-3 text-sm text-slate-600">
@@ -136,7 +136,7 @@ export default function WhyAxlePage() {
         </h2>
         <ul className="mt-3 space-y-2 text-slate-800">
           <li>
-            <strong>You ship to one repo, US-only, and don&apos;t need AI-generated fixes.</strong>{" "}
+            <strong>You don&apos;t need hosted AI fixes or a published statement.</strong>{" "}
             The free tier covers you. Use it forever. No upsell pressure, no degradation.
           </li>
           <li>
@@ -170,7 +170,7 @@ export default function WhyAxlePage() {
         <div className="rounded-lg border border-slate-300 bg-white p-6">
           <h2 className="text-2xl font-semibold text-slate-900">Try the free tier first</h2>
           <p className="mt-3 text-slate-700">
-            One repo, unlimited scans, all the same axe-core 4.11 engine. No account, no credit card. Install the{" "}
+            Unlimited scans, all the same axe-core 4.11 engine. No account, no credit card. Install the{" "}
             <Link className="underline hover:text-slate-900" href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci" target="_blank">
               GitHub Action
             </Link>{" "}

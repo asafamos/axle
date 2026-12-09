@@ -111,8 +111,8 @@ export default function DemoPage() {
         </h2>
         <p className="mt-2 text-slate-700">
           Half the time, the answer is just &ldquo;install the GitHub Action
-          and see what it catches.&rdquo; The free tier covers one repo
-          forever:
+          and see what it catches.&rdquo; The free tier does not
+          expire:
         </p>
         <ul className="mt-3 space-y-2 text-slate-800">
           <li>

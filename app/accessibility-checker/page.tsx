@@ -123,7 +123,7 @@ export default function AccessibilityCheckerPage() {
             A passing checker today doesn&apos;t mean a passing checker next
             quarter. The sustainable model is a CI pipeline that runs the same
             checks on every PR and blocks merges on serious-severity regressions.
-            axle&apos;s GitHub Action does that, free for one repository.
+            axle&apos;s GitHub Action does that, for free.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3">

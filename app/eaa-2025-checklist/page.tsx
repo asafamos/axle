@@ -155,7 +155,7 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
       <p>
         A CI gate helps stop regressions.
         Install <a className="underline" href="https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci" target="_blank" rel="noopener">axle&apos;s GitHub Action</a>{" "}
-        on your main repo (free for one repo) — it scans every PR and fails
+        on your main repo (free) — it scans every PR and fails
         merges on serious-severity regressions. Keep its reports
         as a record of what was found and fixed.
       </p>
