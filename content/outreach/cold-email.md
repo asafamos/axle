@@ -16,7 +16,7 @@ Hi {{first name}},
 
 I read your {{specific blog post / talk / whitepaper}} on {{specific topic}} — particularly your point about {{specific quote or claim}}. Built something I think your clients would benefit from between your audits.
 
-axle is a free open-source GitHub Action that runs `axe-core` on every PR and posts a sticky comment with the violations. Free for one repo, $49/mo for multi-repo + AI-generated fix diffs.
+axle is a free open-source GitHub Action that runs `axe-core` on every PR and posts a sticky comment with the violations. Free. If you want hosted AI fix suggestions for one website, that is $19/mo.
 
 It's specifically designed to NOT replace human auditors — it covers the ~57% of WCAG criteria that are objectively machine-detectable, and outputs reports auditors actually want to read (per-violation WCAG mapping, severity, node selectors).
 
@@ -26,7 +26,7 @@ Worth 10 minutes on a call?
 
 — Asaf
 asaf@amoss.co.il
-https://axle-iota.vercel.app
+https://axlescan.com
 
 ---
 
@@ -40,7 +40,7 @@ Saw {{specific signal — they posted about a11y, raised series A, hiring DevSec
 
 Some context if useful: ~70% of the ~4,000 ADA website-accessibility lawsuits filed in US federal courts in 2024 were against e-commerce sites. Plaintiff firms run automated scans across the long tail, settle for $8K-$40K. The common defensible posture is continuous CI + an annual audit.
 
-I built an open-source GitHub Action that runs the same `axe-core` engine plaintiff firms use, posts a sticky PR comment with violations, fails merges on serious-severity regressions. Free for one repo.
+I built an open-source GitHub Action that runs the same `axe-core` engine plaintiff firms use, posts a sticky PR comment with violations, fails merges on serious-severity regressions. Free.
 
 I scanned {{their domain}} as a baseline — happy to send the report if useful. Or just install directly: https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci
 
@@ -57,11 +57,11 @@ Hi {{first name}},
 
 You folks {{specific work — e-commerce shops, SaaS dashboards, public-sector portals}} ship code into accessibility-sensitive contexts. EAA 2025 enforcement kicked in 28 June; ADA filings in the US are at 4K/year and rising.
 
-I built axle: a GitHub Action that runs `axe-core` on every PR, posts a sticky comment, and (on the paid tier) generates Claude-suggested source-code fix diffs. Built specifically NOT to be an overlay — the FTC just fined accessiBe $1M for that.
+I built axle: a GitHub Action that runs `axe-core` on every PR, posts a sticky comment, and can suggest source-code fixes with Claude (your own Anthropic key in the Action; hosted fixes on the $19/mo Site plan, for the web scan, WordPress and VS Code). Built specifically NOT to be an overlay — the FTC just fined accessiBe $1M for that.
 
-Business plan ($299/mo) covers unlimited client repos with white-label-ready EU statement pack — includes German, French, Italian, Spanish, Dutch, Portuguese, Swedish, Polish, etc.
+It is free to run on as many client repos as you like. There is no multi-site or white-label plan; the hosted AI fixes are $19/mo per website.
 
-Affiliate program if you'd rather refer than resell: 30% recurring on every plan you bring in. https://axle-iota.vercel.app/partners
+Affiliate program if you'd rather refer than resell: 30% recurring on every Site plan you bring in. https://axlescan.com/partners
 
 Worth a 15-min call to see if there's a fit?
 
@@ -92,7 +92,7 @@ Below: 20 specific high-leverage targets. Each is real-ish but **verify** the sp
 13. **The Paciello Group / TPGi** — global. info@tpgi.com.
 
 ## Engineering leads at high-pain-point companies
-14. **Shopify-based DTC brands** in $20-100M revenue range — high lawsuit risk, big enough to have an engineering team, small enough that a $49/mo decision is fast. (Find via DataIQ / Built With Shopify.)
+14. **Shopify-based DTC brands** in $20-100M revenue range — high lawsuit risk, big enough to have an engineering team, small enough that a $19/mo decision is fast. (Find via DataIQ / Built With Shopify.)
 15. **WooCommerce shops** — same logic.
 16. **Healthcare / EdTech / Fintech SaaS** — Section 508 + state-law exposure.
 
@@ -126,4 +126,4 @@ Reply rate I'd model:
 - Cold to engineering leads: 5-15%
 - Cold to devrel: 30-40% (they get fewer cold pitches)
 
-Of replies, ~30% turn into a conversation. Of conversations, ~20% turn into a paying customer. Math: 30 emails → 5-8 replies → 1-2 conversations → 0-1 paying customer. **At Team plan ($49/mo) that's a CAC of ~30 minutes/customer.** Good unit economics.
+Of replies, ~30% turn into a conversation. Of conversations, ~20% turn into a paying customer. Math: 30 emails → 5-8 replies → 1-2 conversations → 0-1 paying customer. **At the Site plan ($19/mo) that is about 30 minutes of work per customer.** Cheap to win, but the revenue per customer is small too.

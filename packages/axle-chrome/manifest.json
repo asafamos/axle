@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Scan the current tab for WCAG 2.1 / 2.2 AA violations with axe-core. Free, no signup, results in 2 seconds.",
   "author": "axle",
-  "homepage_url": "https://axle-iota.vercel.app",
+  "homepage_url": "https://axlescan.com",
   "action": {
     "default_title": "axle — Scan this page",
     "default_popup": "popup.html",

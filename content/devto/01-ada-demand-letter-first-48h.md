@@ -3,7 +3,7 @@ title: "I just got an ADA accessibility demand letter. What do I do in the first
 published: false
 description: "Engineering-side playbook for US businesses hit with an ADA Title III website-accessibility demand letter. What to do, what NOT to do, what your lawyer will want from you."
 tags: accessibility, a11y, webdev, legal
-canonical_url: https://axle-iota.vercel.app/ada-demand-letter
+canonical_url: https://axlescan.com/ada-demand-letter
 cover_image:
 ---
 
@@ -41,7 +41,7 @@ This post is the engineering-side playbook for the first 48 hours. **It is not l
 
 Plaintiff's firms typically run one of two tools: axe-core (open source) or WAVE. **Reproduce their scan locally.** Anchor every claim in the letter to a specific rule in your scan output. Sometimes letters cite issues that are already fixed, or false positives. You need to know which.
 
-A simple way to run axe-core against a URL is `npx axle-cli scan https://your-site.com` or [the homepage scan form on axle](https://axle-iota.vercel.app). Keep the JSON output — it's evidence.
+A simple way to run axe-core against a URL is `npx axle-cli scan https://your-site.com` or [the homepage scan form on axle](https://axlescan.com). Keep the JSON output — it's evidence.
 
 ## Hour 8 — engage counsel
 
@@ -90,4 +90,4 @@ What this all rewards: visible, dated, continuous compliance. Not perfect compli
 
 ---
 
-I run an open-source CI tool for exactly this — [axle](https://axle-iota.vercel.app). Free for one repo. The full version of this post with detailed checklists is on the canonical URL above. Happy to answer questions in the comments — particularly if you're going through this right now.
+I run an open-source CI tool for exactly this — [axle](https://axlescan.com). Free. The full version of this post with detailed checklists is on the canonical URL above. Happy to answer questions in the comments — particularly if you're going through this right now.

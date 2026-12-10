@@ -57,13 +57,13 @@ Some users actively disable overlays as a first step on every site they visit, b
 - $5-20K/year overlay widgets (don't work)
 - $40K+/year audit firms (good but expensive, point-in-time)
 
-Free for one repo. axle-iota.vercel.app
+Free. axlescan.com
 ```
 
 ```
 7/ Long version with the full FTC complaint analysis + Princeton study + what to do if you currently run an overlay:
 
-axle-iota.vercel.app/why-not-overlay
+axlescan.com/why-not-overlay
 
 Happy to engage on the technical or regulatory claims — drop questions.
 ```
@@ -116,7 +116,7 @@ If you need headless behaviour: Radix Dialog or Headless UI. Don't hand-roll foc
 ```
 
 ```
-5/ Full guide with code examples and a CI yaml: axle-iota.vercel.app/guides/react-accessibility
+5/ Full guide with code examples and a CI yaml: axlescan.com/guides/react-accessibility
 
 I built a free GitHub Action that runs axe-core on every PR — github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci. Reply with what's biting your team.
 ```
@@ -165,7 +165,7 @@ Publish at /accessibility, link from footer.
 ```
 5/ Multi-language statements: each market in its own language. The named contact + escalation differ per country. One English statement is not sufficient.
 
-Per-country guides covering the local law + authority + language conventions: axle-iota.vercel.app/guides
+Per-country guides covering the local law + authority + language conventions: axlescan.com/guides
 ```
 
 ```
@@ -178,7 +178,7 @@ Per-country guides covering the local law + authority + language conventions: ax
 5. Publish localised statements
 6. Retain CI evidence (best ongoing-diligence record)
 
-axle-iota.vercel.app
+axlescan.com
 ```
 
 ---

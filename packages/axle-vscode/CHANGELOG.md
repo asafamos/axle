@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 10 Dec 2026
+
+- Wording only: the CI tip and the README said the GitHub Action is "free for one repository". There is no such limit; it is just free.
+- The changelog now names axlescan.com as the host the extension talks to.
+
 ## 0.2.0 — 29 Oct 2026
 
 - **Fixed: "Scan localhost dev server" never worked.** The hosted scanner cannot reach `localhost`, so every local scan failed with a connection error. Local and private-network URLs are now scanned on your machine by running `npx axle-cli` in a visible terminal (telemetry off), and the report opens in the same panel.
@@ -22,4 +27,4 @@ Initial release.
 - Webview panel with severity badges, per-violation HTML snippets, and shareable `/r/<id>` link when the optional axle API key is configured.
 - Settings: `axle.defaultUrl`, `axle.failOn`, `axle.apiKey`.
 
-No telemetry. One outbound HTTP request per scan to `axle-iota.vercel.app/api/scan` with the URL being scanned + a `vscode` source identifier.
+No telemetry. One outbound HTTP request per scan to `axlescan.com/api/scan` with the URL being scanned + a `vscode` source identifier.

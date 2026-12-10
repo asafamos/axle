@@ -44,7 +44,7 @@ That's ~3 hours per week for 4 weeks = ~12 hours of work. Result: meaningful Dom
 
 ## Things to do once
 
-- **Set up your dev.to profile** if you haven't. Add bio, link to axle-iota.vercel.app, set "I'm available for" to "speaking" so podcasters find you.
+- **Set up your dev.to profile** if you haven't. Add bio, link to axlescan.com, set "I'm available for" to "speaking" so podcasters find you.
 - **Set up Bluesky** as `@asafamos.bsky.social` or `@axledev.bsky.social`. Follow the a11y community. Don't post the day you create the account — Bluesky's spam filter is picky.
 - **Bookmark this folder** so you don't forget it exists.
 

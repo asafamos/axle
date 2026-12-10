@@ -11,7 +11,7 @@ Each is a curated list read by the target audience. Approval rates vary; a clean
 **Section**: "Testing Tools" or "Automation"
 **Entry**:
 ```markdown
-- [axle](https://axle-iota.vercel.app) - a11y / WCAG 2.2 AA compliance CI. Scans every PR with axe-core, proposes source-code fixes via Claude. GitHub Action, npm CLI, Netlify / Cloudflare / Vercel / WordPress plugins.
+- [axle](https://axlescan.com) - a11y / WCAG 2.2 AA compliance CI. Scans every PR with axe-core, proposes source-code fixes via Claude. GitHub Action, npm CLI, Netlify / Cloudflare / Vercel / WordPress plugins.
 ```
 
 ### awesome-actions — https://github.com/sdras/awesome-actions
@@ -25,7 +25,7 @@ Each is a curated list read by the target audience. Approval rates vary; a clean
 ### awesome-eu-digital-regulations (create if missing) / awesome-eaa
 If you find / create one:
 ```markdown
-- [axle](https://axle-iota.vercel.app) - EAA 2025 compliance tooling: continuous WCAG 2.2 AA scanning, Hebrew / EU-language accessibility statement generator, per-country transposition guides.
+- [axle](https://axlescan.com) - EAA 2025 compliance tooling: continuous WCAG 2.2 AA scanning, Hebrew accessibility statement generator, per-country transposition guides.
 ```
 
 ### awesome-nextjs — https://github.com/unicodeveloper/awesome-nextjs
@@ -45,7 +45,7 @@ Not obviously applicable — axle is MIT-licensed open source with an optional h
 Show HN: axle – a11y/WCAG CI that proposes real source-code fixes via Claude
 ```
 
-**URL**: `https://axle-iota.vercel.app`
+**URL**: `https://axlescan.com`
 
 **Body** (first comment):
 ```
@@ -65,8 +65,8 @@ Ships as a GitHub Action, an npm CLI (axle-cli), plugins for Netlify /
 Cloudflare Pages / Vercel, a WordPress plugin, and a Raycast extension.
 Same axe-core engine across all delivery surfaces.
 
-Free forever for 1 repo. $49/mo for hosted AI fixes + multi-repo. $299/mo
-for enterprise with the full EU-language statement pack.
+Free forever. $19/mo for hosted AI fixes for one website (web scan,
+WordPress plugin, VS Code).
 
 Why now: EAA 2025 enforcement kicked in 28 June 2025. ADA Title III
 website lawsuits hit ~4,000 filings in 2024. Automated audits catch
@@ -117,11 +117,11 @@ Never injects runtime JavaScript — the opposite of an overlay widget
 
 ## 4. Dev.to cross-posting
 
-The 12 EAA guides + stack guides on axle-iota.vercel.app/guides are ready-made Dev.to articles. Cross-post with `canonical_url` pointing back to the original. Highest-value candidates:
+The 12 EAA guides + stack guides on axlescan.com/guides are ready-made Dev.to articles. Cross-post with `canonical_url` pointing back to the original. Highest-value candidates:
 
-1. **"ADA demand letter — first 48 hours"** (axle-iota.vercel.app/ada-demand-letter) — peak-intent, high engagement.
-2. **"EAA 2025 for engineers"** (axle-iota.vercel.app/guides/eaa-2025) — hits EU developer audience.
-3. **"Why accessibility overlays don't work"** (axle-iota.vercel.app/why-not-overlay) — controversial enough to get comments.
+1. **"ADA demand letter — first 48 hours"** (axlescan.com/ada-demand-letter) — peak-intent, high engagement.
+2. **"EAA 2025 for engineers"** (axlescan.com/guides/eaa-2025) — hits EU developer audience.
+3. **"Why accessibility overlays don't work"** (axlescan.com/why-not-overlay) — controversial enough to get comments.
 4. **"React accessibility"** / **"Next.js accessibility"** — big stack audiences.
 
 Dev.to tags per post: `accessibility`, `a11y`, `webdev`, plus stack-specific (`react`, `nextjs`, `vue`, etc.).
@@ -187,7 +187,7 @@ Reach out cold by email with a 2-paragraph pitch. Mention specific recent episod
 - **Devtools.fm** — devtools/CI focus, axle's CI angle aligns
 - **The Changelog** (Adam Stacoviak) — open-source / business stories, the FTC settlement angle is editorial gold
 
-Pitch hook: \"axle is the indie alternative to overlay widgets that the FTC just fined accessiBe \$1M for. Built by one developer. Free for one repo, $49/mo for teams. Can talk about the EAA 2025 landscape, the FTC settlement, the engineering of CI-grade accessibility scanning, or the dogfood story (axle scans its own marketing site on every PR).\"
+Pitch hook: \"axle is the indie alternative to overlay widgets that the FTC just fined accessiBe \$1M for. Built by one developer. Free, $19/mo for hosted AI fixes for one website. Can talk about the EAA 2025 landscape, the FTC settlement, the engineering of CI-grade accessibility scanning, or the dogfood story (axle scans its own marketing site on every PR).\"
 
 ---
 
@@ -266,13 +266,13 @@ Total time investment: ~12 hours spread over the first 6 weeks. After that, ~1 h
 
 ## Revenue-acceleration ideas (when traffic exists but conversion lags)
 
-1. **Free-trial Team plan** — 14 days, no credit card. Currently free → paid is a hard cliff. A trial smooths the path for users who need to see value before committing.
-2. **Annual discount more visible** — \"$49/mo or $470/year (save $118)\" rather than burying the annual savings in checkout.
-3. **Lifetime deal** — AppSumo / Pirate Ship-style. Can dilute LTV if priced wrong; useful for early traction. Suggest $299 LTD covering up to Team-tier features for current users only.
-4. **Money-back guarantee** — 30-day refund, no questions. Reduces purchase friction; drop-off at checkout often spikes when hesitation peaks.
+1. **Free-trial Site plan** — 14 days, no credit card. Currently free → paid is a hard cliff. A trial smooths the path for users who need to see value before committing.
+2. **Annual discount more visible** — \"$19/mo or $190/year (2 months free)\" rather than burying the annual savings in checkout.
+3. **Lifetime deal** — AppSumo / Pirate Ship-style. Can dilute LTV if priced wrong; useful for early traction. Price it carefully against the $190/year plan; current users only.
+4. **Money-back guarantee** — the site promises 14 days today; a longer window is an option. Reduces purchase friction; drop-off at checkout often spikes when hesitation peaks.
 5. **\"axle Free Audit\" service** — a $0 pre-scan + 1-hour engineer call for prospects mentioning EAA / ADA exposure. Converts hot leads.
-6. **Compliance bundle** — the Verified Statement URL ($299/mo Business feature) bundled with manual help drafting the statement for first-time submitters. Higher AOV.
-7. **Agency tier** — separate plan above Business with white-label dashboard for agencies serving 20+ clients. Higher pricing but very different audience.
+6. **Compliance bundle** — the published statement URL (part of the Site plan) bundled with manual help drafting the statement for first-time submitters. Higher AOV.
+7. **Agency tier** — separate plan above Site with white-label dashboard for agencies serving 20+ clients. Higher pricing but very different audience.
 8. **Slack community** — invite-only, free for paid customers. Reduces churn dramatically; turns customers into peer references.
 
 These are speculative without data — wait for the first 50 paying customers, then run experiments based on observed friction points.

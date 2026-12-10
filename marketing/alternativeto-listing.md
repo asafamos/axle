@@ -5,7 +5,7 @@ create accounts or enter credentials). It waits in AlternativeTo's review queue;
 https://alternativeto.net/software/axle/ is visible only to Asaf until approved (do not share
 it yet). The paid "priority review" ($15) and "human content review" ($29) were declined.
 Differences from the draft below: Source code = "Source available" (public repo, no root
-LICENSE file), Freemium + Subscription $19-$299/month, platforms Online + SaaS + Visual Studio
+LICENSE file), Freemium + Subscription $19/month (Team and Business were listed as $19-$299 until 2026-12-09; check the live submission), platforms Online + SaaS + Visual Studio
 Code + WordPress, release date 2026-04-18, author entity "axle", icon = the VS Code extension
 icon, one screenshot of a real scan result, alternatives chosen: Wave, Userway, axe DevTools,
 Google Lighthouse. Edit later via "My submissions" in the AlternativeTo profile menu.

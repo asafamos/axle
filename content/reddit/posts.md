@@ -22,7 +22,7 @@ The fundamental issue: regulators evaluating WCAG conformance look at the *serve
 
 Real WCAG compliance is unglamorous: semantic HTML, real labels, real focus states, real keyboard navigation. The good news is the work is bounded — most teams hit "passes regulator scrutiny" with one focused remediation sprint plus continuous CI.
 
-I wrote a longer version walking through the FTC complaint, the Princeton study, and what to do if you currently have an overlay running: https://axle-iota.vercel.app/why-not-overlay
+I wrote a longer version walking through the FTC complaint, the Princeton study, and what to do if you currently have an overlay running: https://axlescan.com/why-not-overlay
 
 What's everyone doing for accessibility in their CI pipeline? Curious what's actually working in the wild.
 
@@ -36,7 +36,7 @@ What's everyone doing for accessibility in their CI pipeline? Curious what's act
 
 (I think this community is the right home for this — happy to take it down if it's too promotional.)
 
-I built a small tool that scans a public URL with axe-core 4.11 and produces a shareable result page at `axle-iota.vercel.app/r/<id>`. Useful when you want to send a stakeholder the score without screenshots, or when an auditor asks for a baseline.
+I built a small tool that scans a public URL with axe-core 4.11 and produces a shareable result page at `axlescan.com/r/<id>`. Useful when you want to send a stakeholder the score without screenshots, or when an auditor asks for a baseline.
 
 The result page shows:
 - Hostname + status (passing / N critical / N serious)
@@ -51,7 +51,7 @@ A few choices that I think matter:
 2. 30-day TTL on the stored result. Tool isn't trying to be an archive.
 3. No PII, no required signup, no ad bullshit on the result page.
 
-Try it: https://axle-iota.vercel.app/free-scan
+Try it: https://axlescan.com/free-scan
 
 Curious about edge cases I'm missing. Is there a privacy concern I'm not seeing? Is there a hostname pattern I should also exclude from auto-storage?
 
@@ -75,7 +75,7 @@ Patterns I see most:
 
 Shopify's first-party themes (Dawn, Craft, Sense, Studio) pass `axe-core` cleanly on a fresh install. Most paid third-party themes don't. Test the demo store before buying.
 
-I wrote a Shopify-specific guide covering variant selectors, Checkout Extensibility, app conflicts, and catalog-scale scanning patterns: https://axle-iota.vercel.app/guides/shopify-accessibility
+I wrote a Shopify-specific guide covering variant selectors, Checkout Extensibility, app conflicts, and catalog-scale scanning patterns: https://axlescan.com/guides/shopify-accessibility
 
 What patterns are you seeing in your audits? And — for anyone who's been through a demand letter — what did your remediation look like in practice?
 
@@ -130,7 +130,7 @@ Patterns I see most often when running axe-core against React apps:
 
 The fix-it pattern is unglamorous but bounded — most React apps need a focused 1-week sprint to clear baseline `axe-core` violations, then continuous CI to prevent regressions.
 
-I wrote a fuller version with code examples and a CI yaml: https://axle-iota.vercel.app/guides/react-accessibility
+I wrote a fuller version with code examples and a CI yaml: https://axlescan.com/guides/react-accessibility
 
 What patterns am I missing? Curious what's biting other React teams in the wild.
 

@@ -3,7 +3,7 @@ title: "EAA 2025 for engineers — what the European Accessibility Act actually 
 published: false
 description: "The European Accessibility Act enforced 28 June 2025. This is the engineering team's version: what's in scope, what to implement, what regulators check, what fines look like, and how 12 EU countries diverge in transposition."
 tags: accessibility, a11y, webdev, eu
-canonical_url: https://axle-iota.vercel.app/guides/eaa-2025
+canonical_url: https://axlescan.com/guides/eaa-2025
 cover_image:
 ---
 
@@ -118,9 +118,9 @@ Practical playbook:
 
 ## Resources
 
-- [axle's per-country guides](https://axle-iota.vercel.app/guides) — for each member state, the local law, authority, and engineering specifics
-- [Free axe-core scan via axle](https://axle-iota.vercel.app/free-scan) — full WCAG 2.2 AA report by email, no signup
-- [GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) — CI scanning, free for one repo
+- [axle's per-country guides](https://axlescan.com/guides) — for each member state, the local law, authority, and engineering specifics
+- [Free axe-core scan via axle](https://axlescan.com/free-scan) — full WCAG 2.2 AA report by email, no signup
+- [GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) — CI scanning, free
 
 ---
 

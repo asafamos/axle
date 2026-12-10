@@ -310,7 +310,7 @@ runs:
                 : "") +
               `Docs: ${v.helpUrl || "—"}\n\n` +
               `---\n` +
-              `<sub>Managed by [axle](https://axle-iota.vercel.app). Auto-closed when this violation no longer appears in scans. Edit the title to take over — the marker comment is what axle keys on.</sub>`;
+              `<sub>Managed by [axle](https://axlescan.com). Auto-closed when this violation no longer appears in scans. Edit the title to take over — the marker comment is what axle keys on.</sub>`;
 
             const issueLabels = [
               ...labels,

@@ -9,7 +9,7 @@ Scan any URL for WCAG 2.1 / 2.2 AA violations without leaving Raycast.
 
 ## Under the hood
 
-Commands call the public axle API at `https://axle-iota.vercel.app/api/scan`. No account required. Free tier is rate-limited — bring your own `ANTHROPIC_API_KEY` (via the web UI or the CLI) for unlimited AI fixes.
+Commands call the public axle API at `https://axlescan.com/api/scan`. No account required. Free tier is rate-limited — bring your own `ANTHROPIC_API_KEY` (via the web UI or the CLI) for unlimited AI fixes.
 
 ## Install
 

@@ -77,9 +77,9 @@ function renderResult(axeResult, pageUrl) {
     .join("");
 
   const encoded = encodeURIComponent(pageUrl || "");
-  const openFullUrl = `https://axle-iota.vercel.app/?url=${encoded}`;
+  const openFullUrl = `https://axlescan.com/?url=${encoded}`;
   const upsellHtml = violations.length
-    ? `<div class="loading"><a href="https://axle-iota.vercel.app/pricing?utm_source=axle-chrome" target="_blank">💡 Get AI-generated code fixes + unlimited scans →</a></div>`
+    ? `<div class="loading"><a href="https://axlescan.com/pricing?utm_source=axle-chrome" target="_blank">💡 Get AI-generated code fixes + unlimited scans →</a></div>`
     : "";
 
   result.innerHTML = `

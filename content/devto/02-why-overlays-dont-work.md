@@ -3,7 +3,7 @@ title: "Why accessibility overlay widgets don't actually work (and the FTC just 
 published: false
 description: "The technical and legal case against runtime accessibility overlay widgets. Princeton 2023 study, the accessiBe FTC settlement, what regulators actually evaluate, and what to do instead."
 tags: accessibility, a11y, webdev, opensource
-canonical_url: https://axle-iota.vercel.app/why-not-overlay
+canonical_url: https://axlescan.com/why-not-overlay
 cover_image:
 ---
 
@@ -69,7 +69,7 @@ This is what large companies have been doing for years. It's just not flashy eno
 ## What to do if you're currently running an overlay
 
 1. **Don't panic-uninstall.** The overlay isn't actively harming you (legally) until a regulator notices. Plan the migration.
-2. **Start with an audit of your actual HTML.** Use `npx axe-core/cli` or [axle](https://axle-iota.vercel.app) or any other axe-core wrapper. See what the served HTML looks like.
+2. **Start with an audit of your actual HTML.** Use `npx axe-core/cli` or [axle](https://axlescan.com) or any other axe-core wrapper. See what the served HTML looks like.
 3. **Fix the serious findings.** This is real work — usually 2-6 weeks of an engineer's time for a typical SaaS app.
 4. **Stand up CI.** [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) and similar tools run axe-core on every PR.
 5. **Schedule the human audit** for after the CI baseline is clean.
@@ -83,4 +83,4 @@ Real WCAG compliance is unglamorous: semantic HTML, real labels, real focus stat
 
 ---
 
-I built [axle](https://axle-iota.vercel.app) because I wanted a CI-grade open-source alternative to the audit-firm tier. It's free for one repo. Full version of this post is on the canonical URL above. Drop questions in comments — happy to engage on the technical claims and the regulatory landscape.
+I built [axle](https://axlescan.com) because I wanted a CI-grade open-source alternative to the audit-firm tier. It's free. Full version of this post is on the canonical URL above. Drop questions in comments — happy to engage on the technical claims and the regulatory landscape.

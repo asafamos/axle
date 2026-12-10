@@ -26,7 +26,7 @@ type ScanResult = {
   };
 };
 
-const AXLE_API = "https://axle-iota.vercel.app";
+const AXLE_API = "https://axlescan.com";
 
 const IMPACT_ICON: Record<string, { source: Icon; tintColor?: string }> = {
   critical: { source: Icon.ExclamationMark, tintColor: "#dc2626" },

@@ -3,7 +3,7 @@ title: "React accessibility — what actually moves the needle in 2026"
 published: false
 description: "A practical, engineering-focused guide to making React apps accessible. Component semantics, useId, focus management on route changes, dialogs, live regions, jest-axe + Playwright testing, and a CI pipeline that prevents regressions."
 tags: react, accessibility, a11y, webdev
-canonical_url: https://axle-iota.vercel.app/guides/react-accessibility
+canonical_url: https://axlescan.com/guides/react-accessibility
 cover_image:
 ---
 
@@ -195,7 +195,7 @@ jobs:
           fail-on: serious
 ```
 
-Free for one repo. Posts a sticky comment on the PR with the violations grouped by severity, fails the check if anything serious slips through. There are alternatives — `axe-core/cli` directly, Pa11y, Lighthouse CI — pick one that fits your stack.
+Free. Posts a sticky comment on the PR with the violations grouped by severity, fails the check if anything serious slips through. There are alternatives — `axe-core/cli` directly, Pa11y, Lighthouse CI — pick one that fits your stack.
 
 ## Cost framing
 
@@ -222,12 +222,12 @@ Total cost is *much* lower than the alternatives:
 
 ## Resources
 
-- [Full version of this post](https://axle-iota.vercel.app/guides/react-accessibility) on axle
-- [Free axe-core scan](https://axle-iota.vercel.app/free-scan) — full WCAG 2.2 AA report by email
-- [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) — CI scanning, free for one repo
+- [Full version of this post](https://axlescan.com/guides/react-accessibility) on axle
+- [Free axe-core scan](https://axlescan.com/free-scan) — full WCAG 2.2 AA report by email
+- [axle GitHub Action](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) — CI scanning, free
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) — the reference for custom interactive patterns
 - [Radix UI](https://www.radix-ui.com/) / [Headless UI](https://headlessui.com/) / [React Aria](https://react-spectrum.adobe.com/react-aria/) — accessible primitives so you don't have to hand-roll
 
 ---
 
-Happy to answer questions in the comments — particularly which tools to use for what. If you're at the "we just got a demand letter" stage, my [first-48-hours playbook](https://axle-iota.vercel.app/ada-demand-letter) is more useful than this post.
+Happy to answer questions in the comments — particularly which tools to use for what. If you're at the "we just got a demand letter" stage, my [first-48-hours playbook](https://axlescan.com/ada-demand-letter) is more useful than this post.

@@ -11,7 +11,7 @@ WordPress still powers ~40% of the public web and 60%+ of Israeli SMB sites — 
 A PHP plugin (not a JS project — this doesn't live in npm) with:
 
 1. **Admin page** under *Tools → axle* showing:
-   - Scan button (triggers scan of home URL via `/api/scan` on axle-iota.vercel.app, `source: axle-wordpress`)
+   - Scan button (triggers scan of home URL via `/api/scan` on axlescan.com, `source: axle-wordpress`)
    - Latest violations grouped by severity
    - Trend chart (7-day)
 2. **Daily cron** via `wp_schedule_event('daily', 'axle_scan')` re-running the scan automatically.
@@ -22,7 +22,7 @@ A PHP plugin (not a JS project — this doesn't live in npm) with:
 
 - Language: PHP 7.4+ (WordPress minimum)
 - Structure: standard plugin layout (`axle.php` bootstrap, `includes/`, `admin/`, `assets/`)
-- HTTP: `wp_remote_post` against `https://axle-iota.vercel.app/api/scan` and `/api/fix`
+- HTTP: `wp_remote_post` against `https://axlescan.com/api/scan` and `/api/fix`
 - Settings: `axle_settings` option storing API key + configuration
 - Auth to axle API: send `Authorization: Bearer <axle API key>` header — the existing `/api/fix` route already checks this
 

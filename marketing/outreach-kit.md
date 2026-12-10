@@ -6,9 +6,9 @@
 
 **Core links:**
 - Free plugin: https://wordpress.org/plugins/asafamos-accessibility-scanner/
-- Free scan (no signup): https://axle-iota.vercel.app/free-scan
-- WordPress guide: https://axle-iota.vercel.app/wordpress-accessibility
-- $19/mo Site plan: https://axle-iota.vercel.app/pricing
+- Free scan (no signup): https://axlescan.com/free-scan
+- WordPress guide: https://axlescan.com/wordpress-accessibility
+- $19/mo Site plan: https://axlescan.com/pricing
 
 **Golden rules:** 1) Lead with the free tool, never the paid plan. 2) Never mention the $19 plan in a first community post — let it be discovered. 3) Answer every comment. 4) Read each group's self-promo rules first.
 
