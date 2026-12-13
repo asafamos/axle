@@ -3,7 +3,7 @@
 # packages and CI. Writes nothing, creates no checkout, uses no scan quota.
 # Usage: bash scripts/health.sh
 cd "$(dirname "$0")/.." || exit 2
-SITE="https://axlescan.com"
+SITE="${SITE:-https://axlescan.com}"
 fail=0
 
 ok()   { printf 'OK    %s\n' "$1"; }
@@ -20,8 +20,12 @@ done
 
 # Only the Site plan is on sale
 pricing=$(get "$SITE/pricing")
-case "$pricing" in *'$19'*|*'19<'*|*'>19'*) ok "pricing shows 19" ;; *) bad "pricing page has no \$19" ;; esac
-case "$pricing" in *'$299'*) bad "pricing mentions the hidden \$299 plan" ;; *) ok "no hidden plan on pricing" ;; esac
+if [ -z "$pricing" ]; then
+  bad "pricing page is empty"
+else
+  case "$pricing" in *'$19'*) ok "pricing shows \$19" ;; *) bad "pricing page has no \$19" ;; esac
+  case "$pricing" in *'$299'*) bad "pricing mentions the hidden \$299 plan" ;; *) ok "no hidden plan on pricing" ;; esac
+fi
 code=$(get -o /dev/null -w '%{http_code}' -X POST "$SITE/api/polar/checkout" \
   -H 'Content-Type: application/json' -d '{"plan":"team"}')
 [ "$code" = "410" ] && ok "checkout refuses hidden plans" || bad "checkout for a hidden plan -> $code (want 410)"
@@ -39,7 +43,10 @@ done
 wp_local=$(sed -n 's/^Stable tag: *//p' packages/axle-wordpress/readme.txt | tr -d '\r ')
 wp_json=$(get "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=asafamos-accessibility-scanner")
 wp_live=$(printf '%s' "$wp_json" | json 'd.get("version")')
-[ "$wp_live" = "$wp_local" ] && ok "WordPress plugin $wp_live" || note "WordPress: published ${wp_live:-?}, repo $wp_local"
+wp_error=$(printf '%s' "$wp_json" | json 'd.get("error") or ""')
+if [ -n "$wp_error" ]; then bad "WordPress.org plugin: $wp_error"
+elif [ "$wp_live" = "$wp_local" ]; then ok "WordPress plugin $wp_live"
+else note "WordPress: published ${wp_live:-?}, repo $wp_local"; fi
 note "WordPress tested up to $(printf '%s' "$wp_json" | json 'd.get("tested")'), active installs $(printf '%s' "$wp_json" | json 'd.get("active_installs")') (0 means fewer than 10)"
 
 vs_local=$(json 'd["version"]' < packages/axle-vscode/package.json)
@@ -51,15 +58,15 @@ vs_inst=$(printf '%s' "$vs_json" | json 'next((int(s["value"]) for s in d["resul
 [ "$vs_live" = "$vs_local" ] && ok "VS Code $vs_live" || note "VS Code: published ${vs_live:-?}, repo $vs_local"
 note "VS Code installs ${vs_inst:-?}"
 
-# CI (skipped inside CI itself, where the newest run is this one)
-if [ -z "$GITHUB_ACTIONS" ] && command -v gh >/dev/null; then
-  last=$(gh run list --status completed --limit 1 --json conclusion,workflowName,createdAt 2>/dev/null |
-    json '"%s|%s|%s" % (d[0]["conclusion"], d[0]["workflowName"], d[0]["createdAt"][:10])')
-  case "$last" in
-    success*) ok "CI ${last#success|}" ;;
-    "") note "CI: could not read" ;;
-    *) bad "CI $last" ;;
-  esac
+# The nightly self-scan of the site: it must pass, and it must still be running
+if command -v gh >/dev/null; then
+  nightly=$(gh run list --workflow a11y-scheduled.yml --status completed --limit 1 --json conclusion,createdAt 2>/dev/null |
+    json '"%s %d %s" % (d[0]["conclusion"], (__import__("time").time() - __import__("calendar").timegm(__import__("time").strptime(d[0]["createdAt"], "%Y-%m-%dT%H:%M:%SZ"))) // 86400, d[0]["createdAt"][:10])')
+  read -r result age day <<<"$nightly"
+  if [ -z "$result" ]; then note "nightly self-scan: could not read"
+  elif [ "$result" != "success" ]; then bad "nightly self-scan $result on $day"
+  elif [ "$age" -gt 3 ]; then bad "nightly self-scan has not run since $day"
+  else ok "nightly self-scan passed on $day"; fi
 fi
 
 exit $fail
