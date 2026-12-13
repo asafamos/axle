@@ -22,7 +22,8 @@ Push `main`; Vercel deploys. Verify the changed behaviour on https://axlescan.co
 - Bump the version. axle-cli's `dist` is tracked in git: rebuild it.
 - Publishing needs the owner's `npm login` / OTP. One package per directory, stop at the first failure. "cannot publish over" means it is already out.
 - The "bin ... was invalid and removed" warning is harmless.
-- Verify with `npm view <pkg> --prefer-online`.
+- Verify with `npm view <pkg> --prefer-online`, then run it with an empty cache: `npm_config_cache=$(mktemp -d) npx --yes <pkg> --version`. For some minutes after a publish the version is listed while its file still answers 404, and that 404 gets cached.
+- "E404 on PUT" at publish means the npm login expired: `npm login`.
 
 ## GitHub Action
 The published action is the separate repo `asafamos/axle-action`. `packages/axle-action` here is not what users run and contains unreleased features. Clone to the scratchpad, change, test, commit, tag `vX.Y.Z`, move `v1`.
