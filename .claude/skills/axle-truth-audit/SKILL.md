@@ -1,0 +1,29 @@
+---
+name: axle-truth-audit
+description: Check that everything axle publishes is accurate and lawful. Use for "מדויק", "חוקי", "תבדוק את מה שכתוב", before a campaign, and after changing or removing a feature, plan or price.
+---
+
+# Truth audit
+
+A claim is false until the code or a primary source shows it. Much early content was written from memory, including a study that did not exist.
+
+## Surfaces (the same claim lives in many)
+`app/**` pages incl. `/he/*`; JSON-LD in `app/layout.tsx`; `app/llms.txt`; OpenGraph images; `public/openapi.yaml`; e-mail texts in `lib/billing/email.ts`; `packages/*` READMEs, descriptions and UI strings; WordPress `readme.txt`; the `axle-action` repo; `content/`, `marketing/`, `DISTRIBUTION.md`; third-party listings.
+
+## Product facts (check the code before relying on them)
+- One paid plan: Site, $19/month or $190/year, one website.
+- Statement generator: Hebrew only. A draft, not a certificate.
+- Free web scan: one page, 3 a day on the form.
+- The GitHub Action and CLI use the user's own Anthropic key and do not read an axle key.
+- The badge names a target; it reads no scan data.
+- Not built: SSO, audit log, dashboard, trend history, alerts, create-issues, tamper-evident statements.
+- Paid offers go in report e-mails only to people who ticked consent (Israeli anti-spam law, section 30A).
+
+## Method
+1. List claims: features, numbers, prices, comparisons, law, promises.
+2. For many files use the `axle-claim-checker` agent.
+3. Correct or remove; prefer removing to softening. Figures and law: open the official source now.
+4. Grep every surface for the same wording.
+5. Report: what changed; promises only the owner can keep; questions for a lawyer. This is not legal advice.
+
+Update the facts above when the product changes.
