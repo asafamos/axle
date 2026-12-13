@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 5 * * 0" # Sunday, 07:00-08:00 in Israel
   workflow_dispatch:
+  push: # prove a change to the check itself before Sunday does
+    branches: [main]
+    paths: [".github/workflows/health.yml", "scripts/health.sh"]
 
 permissions:
   contents: read
