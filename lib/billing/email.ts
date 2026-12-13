@@ -372,11 +372,6 @@ export type ScanReportOpts = {
   permalink?: string | null;
   /** "he" sends the report in Hebrew (RTL); anything else is English. */
   locale?: "en" | "he";
-  /**
-   * Mention the paid plan only to someone who ticked the box allowing offers
-   * (see the privacy page). Leave unset otherwise.
-   */
-  offers?: boolean;
 };
 
 export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean> {
@@ -401,7 +396,6 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
 
   const total = opts.violations.length;
   const s = opts.summary;
-  const site = siteUrl();
   const pluginUrl =
     "https://wordpress.org/plugins/asafamos-accessibility-scanner/";
   const top = opts.violations.slice(0, 12);
@@ -434,12 +428,6 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
     "",
     "On WordPress?",
     `- Free plugin (re-scan anytime): ${pluginUrl}`,
-    opts.offers
-      ? `- Site plan ($19/mo) suggests a code fix for each issue: ${site}/pricing`
-      : "",
-    opts.offers
-      ? "We mention the paid plan because you allowed offers. Reply \"stop\" to opt out."
-      : "",
     "",
     "Reply to this email if you'd like help — it reaches a real person.",
     "",
@@ -465,14 +453,7 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
       ? `<p><a href="${esc(opts.permalink)}">View the full shareable report →</a></p>`
       : "",
     `<p><strong>On WordPress?</strong></p>`,
-    `<ul><li><a href="${pluginUrl}">Free plugin</a> — re-scan anytime.</li>${
-      opts.offers
-        ? `<li><a href="${site}/pricing">Site plan ($19/mo)</a> — suggests a code fix for each issue.</li>`
-        : ""
-    }</ul>`,
-    opts.offers
-      ? `<p style="color:#888;font-size:12px;">We mention the paid plan because you allowed offers. Reply &quot;stop&quot; to opt out.</p>`
-      : "",
+    `<ul><li><a href="${pluginUrl}">Free plugin</a> — re-scan anytime.</li></ul>`,
     `<p>Reply to this email if you'd like help — it reaches a real person.</p>`,
     `<p style="color:#888;font-size:12px;">axle provides remediation assistance, not a compliance certificate.</p>`,
   ].join("");
@@ -540,7 +521,6 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
   const pluginUrl =
     "https://wordpress.org/plugins/asafamos-accessibility-scanner/";
   const statementUrl = `${site}/statement?utm_source=scan-email-he`;
-  const pricingUrl = `${site}/pricing?utm_source=scan-email-he`;
   const top = opts.violations.slice(0, 12);
   const elements = (n: number) => (n === 1 ? "אלמנט אחד" : `${n} אלמנטים`);
   const level = (v: { impact: string | null }) =>
@@ -573,12 +553,6 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
     "מה הלאה:",
     `- הצהרת נגישות בעברית (טיוטה לבדיקת יועץ משפטי), חינם: ${statementUrl}`,
     `- התוסף החינמי לוורדפרס: ${pluginUrl}`,
-    opts.offers
-      ? `- הצעות תיקון בקוד (לבדיקה לפני יישום), מסלול Site ($19 לחודש): ${pricingUrl}`
-      : "",
-    opts.offers
-      ? "המסלול בתשלום מוזכר כי אישרתם לקבל הצעות. להסרה השיבו \"הסר\"."
-      : "",
     "",
     "אפשר להשיב למייל הזה, והוא מגיע לאדם אמיתי.",
     "",
@@ -605,14 +579,7 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
       ? `<p><a href="${esc(opts.permalink)}">לדוח המלא לשיתוף ←</a></p>`
       : "",
     `<p><strong>מה הלאה:</strong></p>`,
-    `<ul><li><a href="${statementUrl}">הצהרת נגישות בעברית</a> (טיוטה לבדיקת יועץ משפטי), חינם.</li><li><a href="${pluginUrl}">התוסף החינמי לוורדפרס</a>.</li>${
-      opts.offers
-        ? `<li><a href="${pricingUrl}">מסלול Site ($19 לחודש)</a>: הצעות תיקון בקוד, לבדיקה לפני יישום.</li>`
-        : ""
-    }</ul>`,
-    opts.offers
-      ? `<p style="color:#888;font-size:12px;">המסלול בתשלום מוזכר כי אישרתם לקבל הצעות. להסרה השיבו &quot;הסר&quot;.</p>`
-      : "",
+    `<ul><li><a href="${statementUrl}">הצהרת נגישות בעברית</a> (טיוטה לבדיקת יועץ משפטי), חינם.</li><li><a href="${pluginUrl}">התוסף החינמי לוורדפרס</a>.</li></ul>`,
     `<p>אפשר להשיב למייל הזה, והוא מגיע לאדם אמיתי.</p>`,
     `<p style="color:#888;font-size:12px;">זו בדיקה אוטומטית ואינה ייעוץ משפטי או אישור תאימות.</p>`,
     `</div>`,

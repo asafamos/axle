@@ -18,7 +18,7 @@ A claim is false until the code or a primary source shows it. Much early content
 - The badge names a target; it reads no scan data.
 - Not built: SSO, audit log, dashboard, trend history, alerts, tamper-evident statements.
 - Built but not released: the Action's create-issues (`packages/axle-action`, absent from `asafamos/axle-action@v1`).
-- Paid offers go in report e-mails only to people who ticked consent (Israeli anti-spam law, section 30A).
+- Report e-mails carry no paid offer. Any message that offers the paid plan needs the ticked consent, "פרסומת" in the subject and a way to opt out (Israeli anti-spam law, section 30A).
 
 ## Method
 1. List claims: features, numbers, prices, comparisons, law, promises.

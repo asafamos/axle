@@ -138,11 +138,7 @@ export async function POST(req: Request) {
 
   if (!report) return NextResponse.json({ ok: true, stored: true });
 
-  const emailed = await sendScanReportEmail({
-    ...report,
-    to: email,
-    offers: lead.contact_ok === true,
-  });
+  const emailed = await sendScanReportEmail({ ...report, to: email });
   if (!emailed) {
     return NextResponse.json({ error: sendFailed }, { status: 502 });
   }
