@@ -27,7 +27,7 @@ const SUSPICIOUS_TLD = /\.(local|test|invalid|example)$/i;
  * caller, and the email is a best-effort copy (never blocks the response).
  *
  * Anti-abuse: URL must parse as http/https and not be an internal hostname;
- * per-email rate limit of 5 scans/day.
+ * 5 reports a day per email address and 10 per IP address.
  */
 export async function POST(req: Request) {
   let body: {
@@ -104,25 +104,31 @@ export async function POST(req: Request) {
 
   const redis = kv();
 
-  // Per-email per-day rate limit (best-effort; never blocks on infra failure).
+  // Daily limits per address and per IP (best-effort; never blocks on infra
+  // failure). Without the IP one, a new address per request scans without end.
   if (redis) {
     try {
       const day = new Date().toISOString().slice(0, 10);
-      const rateKey = `axle:free-scan:rate:${email}:${day}`;
-      const used = Number((await redis.get(rateKey)) || 0);
-      if (used >= 5) {
-        return NextResponse.json(
-          {
-            error: t(
-              "Daily free-scan limit reached for this email. Try again tomorrow.",
-              "הגעת למגבלת הבדיקות היומית עבור האימייל הזה. נסו שוב מחר.",
-            ),
-          },
-          { status: 429 },
-        );
+      const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+      const limits: Array<[string, number]> = [
+        [`axle:free-scan:rate:${email}:${day}`, 5],
+        [`axle:free-scan:rate-ip:${ip}:${day}`, 10],
+      ];
+      for (const [key, limit] of limits) {
+        const used = await redis.incr(key);
+        await redis.expire(key, 60 * 60 * 26);
+        if (used > limit) {
+          return NextResponse.json(
+            {
+              error: t(
+                "Daily free-scan limit reached. Try again tomorrow.",
+                "הגעתם למגבלת הבדיקות היומית. נסו שוב מחר.",
+              ),
+            },
+            { status: 429 },
+          );
+        }
       }
-      await redis.incr(rateKey);
-      await redis.expire(rateKey, 60 * 60 * 26);
     } catch {
       /* rate-limit infra down — do not block the user */
     }

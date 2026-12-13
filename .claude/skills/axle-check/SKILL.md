@@ -5,13 +5,14 @@ description: Verify a change or the live state of axle before saying it works. U
 
 # Verify axle
 
-Unit tests and a clean build are necessary, not proof. Past failures that passed both: the WordPress plugin reported "no violations" on every page, and the free-scan e-mail was queued for a job that did not exist. Exercise the real path.
+Unit tests and a clean build are necessary, not proof. Past failures that passed both: the WordPress plugin reported "no violations" on every page, and the free-scan report was queued for a person to e-mail by hand, which never happened. Exercise the real path.
 
 ## Before a commit
 1. `npx tsc --noEmit`
 2. `npm test`
 3. `npx eslint <changed files>` - some files already have errors on main; add none.
 4. `npm run build`
+   Steps 1, 2 and 4 skip `packages/**`. A changed package is built and run by itself (`npx tsc -p packages/<name>/tsconfig.json`; VS Code: `npm test` inside it; WordPress: `php -l` and Playground).
 5. Changed a page: preview (`preview_start` "a11y-fixer"), look at it, then scan it. Zero violations is the bar, on our own pages above all:
    `AXLE_NO_TELEMETRY=1 npx tsx scripts/ci-scan.ts --url http://localhost:3000/<path> --fail-on none --with-ai-fixes false --json-out <scratchpad>/s.json --markdown-out <scratchpad>/s.md`
    Read `.result.summary`.

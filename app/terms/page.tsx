@@ -16,7 +16,7 @@ export default function TermsPage() {
         </p>
         <h1>Terms of service</h1>
         <p className="text-sm text-slate-500">
-          Last updated: 7 December 2026
+          Last updated: 13 December 2026
         </p>
 
         <h2>1. What axle is</h2>
@@ -32,9 +32,10 @@ export default function TermsPage() {
         <h2>2. Free tier</h2>
         <p>
           The free tier permits unlimited local scans via the CLI and the
-          plugins (they run axe-core on your own infrastructure). The web scan
-          form is limited to 3 scans per IP address per UTC day, and hosted AI
-          fixes without a key to 3 per day. We may also limit other use of the
+          plugins (they run axe-core on your own infrastructure). Per UTC day,
+          the on-page web scan is limited to 3 scans per IP address, the form
+          that emails you a report to 5 per email address and 10 per IP
+          address, and hosted AI fixes without a key to 3. We may also limit other use of the
           hosted scanner at <code>/api/scan</code>. We may adjust these
           limits without notice; we will not make them less generous for
           already-paying customers within their billing cycle.

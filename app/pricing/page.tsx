@@ -138,7 +138,7 @@ export default function PricingPage() {
             />
             <Faq
               q="Is there a limit on hosted AI fixes?"
-              a="There is no fixed monthly cap today. If usage is far outside what a plan is meant for, we will contact you before limiting anything. The web scan form allows 3 scans a day; the GitHub Action and CLI run on your own machine with no limit."
+              a="There is no fixed monthly cap today. If usage is far outside what a plan is meant for, we will contact you before limiting anything. The free web scan forms have a small daily limit; the GitHub Action and CLI run on your own machine with no limit."
             />
             <Faq
               q="Money-back guarantee?"

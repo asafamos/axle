@@ -5,13 +5,13 @@ description: Traffic, users, leads and revenue of axle, with one next action. Us
 
 # Growth check
 
-The product works; the known gap is distribution. Start from `project_funnel_diagnosis.md` in memory (baselines and what was already tried).
+The last diagnosis put the gap in distribution, but core paths have broken silently before, so try the path you are measuring. Start from `project_funnel_diagnosis.md` in memory (baselines and what was already tried).
 
 ## Numbers
 - Production counters, leads and Polar orders: the recipe in `reference_axle_prod_access_limits.md`. Filter Polar by the axle product ids. Delete any pulled env file afterwards.
 - Search Console: Claude in Chrome, read only.
 - VS Code installs and WordPress version: `bash scripts/health.sh`.
-- npm downloads are mostly mirrors and CI.
+- npm downloads include mirrors and CI; do not read them as users.
 
 ## Reading them
 - Report people, not bots. Separate the owner's own tests from real users.

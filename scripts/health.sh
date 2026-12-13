@@ -31,7 +31,7 @@ code=$(get -o /dev/null -w '%{http_code}' -X POST "$SITE/api/polar/checkout" \
 [ "$code" = "410" ] && ok "checkout refuses hidden plans" || bad "checkout for a hidden plan -> $code (want 410)"
 
 # Published versions against the ones in this repo
-for d in axle-cli axle-mcp axle-netlify axle-cloudflare axle-vercel; do
+for d in axle-cli axle-mcp axle-netlify axle-cloudflare axle-vercel axle-storybook; do
   name=$(json 'd["name"]' < "packages/$d/package.json")
   local_v=$(json 'd["version"]' < "packages/$d/package.json")
   live_v=$(npm view "$name" version --prefer-online 2>/dev/null | tail -1)
@@ -57,6 +57,14 @@ vs_live=$(printf '%s' "$vs_json" | json 'd["results"][0]["extensions"][0]["versi
 vs_inst=$(printf '%s' "$vs_json" | json 'next((int(s["value"]) for s in d["results"][0]["extensions"][0]["statistics"] if s["statisticName"]=="install"), "?")')
 [ "$vs_live" = "$vs_local" ] && ok "VS Code $vs_live" || note "VS Code: published ${vs_live:-?}, repo $vs_local"
 note "VS Code installs ${vs_inst:-?}"
+
+# The GitHub Action people run: v1 must be the newest v1.x.y release
+tags=$(git ls-remote --tags https://github.com/asafamos/axle-action.git 2>/dev/null)
+commit() { printf '%s\n' "$tags" | awk -v t="refs/tags/$1" '$2==t{s=$1} $2==t"^{}"{p=$1} END{print (p?p:s)}'; }
+newest=$(printf '%s\n' "$tags" | sed -n 's#.*refs/tags/\(v1\.[0-9]*\.[0-9]*\)$#\1#p' | sort -t. -k2,2n -k3,3n | tail -1)
+if [ -z "$newest" ]; then note "GitHub Action: could not read tags"
+elif [ "$(commit v1)" = "$(commit "$newest")" ]; then ok "GitHub Action v1 = $newest"
+else bad "GitHub Action: v1 does not point at $newest"; fi
 
 # The nightly self-scan of the site: it must pass, and it must still be running
 if command -v gh >/dev/null; then

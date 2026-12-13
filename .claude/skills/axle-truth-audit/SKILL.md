@@ -8,15 +8,16 @@ description: Check that everything axle publishes is accurate and lawful. Use fo
 A claim is false until the code or a primary source shows it. Much early content was written from memory, including a study that did not exist.
 
 ## Surfaces (the same claim lives in many)
-`app/**` pages incl. `/he/*`; JSON-LD in `app/layout.tsx`; `app/llms.txt`; OpenGraph images; `public/openapi.yaml`; e-mail texts in `lib/billing/email.ts`; `packages/*` READMEs, descriptions and UI strings; WordPress `readme.txt`; the `axle-action` repo; `content/`, `marketing/`, `DISTRIBUTION.md`; third-party listings.
+`app/**` pages incl. `/he/*`; JSON-LD in `app/layout.tsx`; `app/llms.txt`; OpenGraph images; `app/openapi.yaml/route.ts`; e-mail texts in `lib/billing/email.ts`; `packages/*` READMEs, descriptions and UI strings; WordPress `readme.txt`; the `axle-action` repo; `content/`, `marketing/`, `DISTRIBUTION.md`; third-party listings.
 
 ## Product facts (check the code before relying on them)
-- One paid plan: Site, $19/month or $190/year, one website.
+- One paid plan: Site, $19/month or $190/year, sold for one website (a term of sale; the code does not enforce it).
 - Statement generator: Hebrew only. A draft, not a certificate.
-- Free web scan: one page, 3 a day on the form.
+- Free web scan: one page. On-page scan 3 a day per IP; the e-mailed report 5 a day per address and 10 per IP.
 - The GitHub Action and CLI use the user's own Anthropic key and do not read an axle key.
 - The badge names a target; it reads no scan data.
-- Not built: SSO, audit log, dashboard, trend history, alerts, create-issues, tamper-evident statements.
+- Not built: SSO, audit log, dashboard, trend history, alerts, tamper-evident statements.
+- Built but not released: the Action's create-issues (`packages/axle-action`, absent from `asafamos/axle-action@v1`).
 - Paid offers go in report e-mails only to people who ticked consent (Israeli anti-spam law, section 30A).
 
 ## Method

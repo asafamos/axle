@@ -36,7 +36,7 @@ function parseArgs(argv) {
         help();
     if (argv[0] === "--version" || argv[0] === "-v") {
         // Lazy import to keep cold start fast.
-        console.log("axle-cli 1.0.5");
+        console.log("axle-cli 1.0.6");
         process.exit(0);
     }
     const command = argv[0] === "scan" ? "scan" : null;

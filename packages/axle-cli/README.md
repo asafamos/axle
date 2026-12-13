@@ -18,7 +18,7 @@ npx axle-cli scan https://example.com \
 
 ## Why not just use axe-core directly?
 
-axe-core tells you what's wrong. `axle-cli` also proposes the fix, writes the PR comment, tracks regressions, and ships artifacts your compliance officer needs (accessibility statement, audit trail, badge). Same engine underneath, a workflow around it.
+axe-core tells you what's wrong. `axle-cli` can also suggest a fix for each violation (with your own Anthropic API key) and writes a markdown report you can paste into a pull request. Same engine underneath, a workflow around it.
 
 ## Not a compliance certificate
 
