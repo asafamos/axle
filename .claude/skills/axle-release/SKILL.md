@@ -26,7 +26,9 @@ Push `main`; Vercel deploys. Verify the changed behaviour on https://axlescan.co
 - "E404 on PUT" at publish means the npm login expired: `npm login`.
 
 ## GitHub Action
-The published action is the separate repo `asafamos/axle-action`. `packages/axle-action` here is not what users run and contains unreleased features. Clone to the scratchpad, change, test, commit, tag `vX.Y.Z`, move `v1`.
+The published action is the separate repo `asafamos/axle-action` (users write `asafamos/axle-action@v1`). Clone to the scratchpad, change, test, commit, tag `vX.Y.Z`, move `v1`.
+- It runs its own CLI build (`cli/dist` in that repo), not npm `axle-cli`: a CLI fix reaches Action users only if copied there.
+- `packages/axle-action` here is a stale draft that cannot run (it calls `cli/dist/ci-scan.js`, and has no `cli/`). It holds the unreleased create-issues mode. Never copy it over the published repo.
 
 ## VS Code (`packages/axle-vscode`)
 Bump version and CHANGELOG, `npm test`, `npx vsce package --no-dependencies`. Publishing needs the owner's token, or a manual upload of the .vsix on the Marketplace manage page.

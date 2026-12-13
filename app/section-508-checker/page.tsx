@@ -183,8 +183,8 @@ export default function Section508CheckerPage() {
           </p>
           <p className="mt-3 text-slate-700">
             axle&apos;s GitHub Action runs the same automated checks on every
-            PR and blocks merges on serious-severity regressions. Free for one
-            repository. Keep the scan reports as a record of what was checked
+            PR and blocks merges on serious-severity regressions. Free, with no
+            repository limit. Keep the scan reports as a record of what was checked
             and fixed.
           </p>
         </section>
