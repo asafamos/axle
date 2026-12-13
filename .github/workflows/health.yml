@@ -1,0 +1,19 @@
+name: Health (weekly)
+
+on:
+  schedule:
+    - cron: "0 5 * * 0" # Sunday, 07:00-08:00 in Israel
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: bash scripts/health.sh

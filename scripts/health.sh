@@ -51,9 +51,9 @@ vs_inst=$(printf '%s' "$vs_json" | json 'next((int(s["value"]) for s in d["resul
 [ "$vs_live" = "$vs_local" ] && ok "VS Code $vs_live" || note "VS Code: published ${vs_live:-?}, repo $vs_local"
 note "VS Code installs ${vs_inst:-?}"
 
-# CI
-if command -v gh >/dev/null; then
-  last=$(gh run list --limit 1 --json conclusion,workflowName,createdAt 2>/dev/null |
+# CI (skipped inside CI itself, where the newest run is this one)
+if [ -z "$GITHUB_ACTIONS" ] && command -v gh >/dev/null; then
+  last=$(gh run list --status completed --limit 1 --json conclusion,workflowName,createdAt 2>/dev/null |
     json '"%s|%s|%s" % (d[0]["conclusion"], d[0]["workflowName"], d[0]["createdAt"][:10])')
   case "$last" in
     success*) ok "CI ${last#success|}" ;;
