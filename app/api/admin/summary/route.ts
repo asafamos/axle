@@ -78,8 +78,8 @@ export async function GET(req: Request) {
           );
         });
 
-        // Recent lead emails (keep it to 20 — enough to eyeball, not so much
-        // that the admin response bloats).
+        // Leads are counted per address; only the newest 50 are sent back, so
+        // the admin response does not bloat.
         type LeadRecord = {
           email: string;
           url: string;
@@ -92,15 +92,20 @@ export async function GET(req: Request) {
           is_internal?: boolean;
         };
         const internalCfg = loadInternalConfig();
-        let leads_recent: LeadRecord[] = [];
+        let leads: LeadRecord[] = [];
+        let addresses: number | null = null;
         try {
-          const emails = await redis.lrange<string>("axle:leads:list", 0, 49);
+          // The list can repeat an address (every submission used to be pushed
+          // to it), so count addresses, not rows. Newest first.
+          const rows = await redis.lrange<string>("axle:leads:list", 0, -1);
+          const emails = [...new Set(rows)];
+          addresses = emails.length;
           const records = await Promise.all(
             emails.map((e) =>
               redis.get<string | LeadRecord>(`axle:lead:${e}`).catch(() => null)
             )
           );
-          leads_recent = records
+          leads = records
             .map((r) => {
               if (!r) return null;
               const parsed =
@@ -124,8 +129,8 @@ export async function GET(req: Request) {
 
         // Honest counters: separate the "axle's own founder testing the
         // signup flow" from the "real human gave us their email" signal.
-        const leads_external = leads_recent.filter((l) => !l.is_internal);
-        const leads_internal = leads_recent.filter((l) => l.is_internal);
+        const leads_external = leads.filter((l) => !l.is_internal);
+        const leads_internal = leads.filter((l) => l.is_internal);
 
         // Where traffic actually comes from (external referrer hosts) — the
         // channel-attribution signal to watch once outreach starts.
@@ -233,7 +238,9 @@ export async function GET(req: Request) {
           fixes_all_time: Number(fixesAll ?? 0),
           views_all_time: Number(viewsAll ?? 0),
           views_today: Number(viewsToday ?? 0),
-          leads_all_time: Number(leadsAll ?? 0),
+          // The old counter counted submissions; fall back to it only if the
+          // list could not be read.
+          leads_all_time: addresses ?? Number(leadsAll ?? 0),
           leads_today: Number(leadsToday ?? 0),
           leads_external_count: leads_external.length,
           leads_internal_count: leads_internal.length,
@@ -241,7 +248,7 @@ export async function GET(req: Request) {
           views_by_source,
           top_referrers,
           traffic,
-          leads_recent,
+          leads_recent: leads.slice(0, 50),
         };
       })()
     : { note: "KV not configured" };
