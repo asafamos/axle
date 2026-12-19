@@ -36,16 +36,16 @@ Plus: **manufacturers of consumer ICT products** are in scope regardless of comp
 
 If you're a non-EU company selling to EU consumers, you're in scope. EAA enforcement applies to where the consumer is, not where the company is registered.
 
-## The technical standard: EN 301 549
+## The technical benchmark: EN 301 549
 
-The EAA itself is principles-based. The harmonised technical standard is **EN 301 549 v3.2.1**, which embeds **WCAG 2.1 Level AA** for web content, plus EU-specific clauses (real-time text, two-way voice, ICT generally).
+The EAA sets its own requirements, and no harmonised standard has been cited for it yet (as of December 2026). The practical benchmark is **EN 301 549 v3.2.1**, which embeds **WCAG 2.1 Level AA** for web content, plus EU-specific clauses (real-time text, two-way voice, ICT generally).
 
-For a typical web SaaS: **build to WCAG 2.1 AA**. WCAG 2.2 is forward-compatible (the next standard update is expected to reference 2.2). For mobile apps and hybrid surfaces: WCAG 2.1 AA still applies, plus the platform-specific portions of EN 301 549.
+For a typical web SaaS: **build to WCAG 2.1 AA**. WCAG 2.2 is backward-compatible with 2.1; EN 301 549 v4.1.1, published in September 2026, moves to 2.2 and awaits citation. For mobile apps and hybrid surfaces: WCAG 2.1 AA still applies, plus the platform-specific portions of EN 301 549.
 
 In practice, "build to WCAG 2.1 AA" means:
 
 - **Perceivable**: alt text on every meaningful image, captions on prerecorded video, 4.5:1 body contrast, 3:1 large text, 3:1 UI components
-- **Operable**: every interactive element keyboard-reachable, no flashing >3 Hz, visible focus indicator, target size 24x24 (WCAG 2.2 — recommended even before EAA references 2.2)
+- **Operable**: every interactive element keyboard-reachable, no flashing >3 Hz, visible focus indicator, target size 24x24 (WCAG 2.2 — recommended even before EN 301 549 v4.1.1 is cited)
 - **Understandable**: `<html lang>` declared, predictable navigation, explicit form labels and error messages, error identification with corrective help
 - **Robust**: valid HTML, ARIA used consistently with DOM semantics, no hidden focus traps
 
@@ -66,7 +66,7 @@ Publish at `/accessibility` (or `/declaration-d-accessibilite`, etc.) and link f
 
 ## Country-specific transpositions (where engineering teams trip up)
 
-Each EU member state transposed the EAA into national law. The technical standard (EN 301 549) is the same; the *enforcement authority*, *penalty structure*, and *language requirements* vary.
+Each EU member state transposed the EAA into national law. The practical benchmark (EN 301 549) is the same; the *enforcement authority*, *penalty structure*, and *language requirements* vary.
 
 Quick reference:
 

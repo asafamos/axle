@@ -65,7 +65,7 @@ export default function PortugalPage() {
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
             <li><strong>Decreto-Lei n.º 83/2018</strong> — transposition of Directive 2016/2102 for public-sector bodies. ARTE (formerly AMA) runs oversight via <a className="underline" href="https://acessibilidade.gov.pt" target="_blank" rel="noopener">acessibilidade.gov.pt</a>.</li>
             <li><strong>Decreto-Lei n.º 82/2022</strong> — transposition of the EAA for products and services.</li>
-            <li><strong>EN 301 549 v3.2.1</strong> — technical reference that includes WCAG 2.1 Level AA; not yet cited as a harmonised standard under the EAA (November 2026).</li>
+            <li><strong>EN 301 549 v3.2.1</strong> — technical reference that includes WCAG 2.1 Level AA; not yet cited as a harmonised standard under the EAA (December 2026).</li>
             <li><strong>Decreto-Lei n.º 433/82</strong> (general regime of contraordenações) — sets the maximum for the most serious accessibility offences.</li>
           </ul>
         </section>
@@ -97,7 +97,7 @@ export default function PortugalPage() {
           </h2>
           <p className="mt-3 text-slate-700">
             EN 301 549 v3.2.1 is the usual technical reference (not yet cited as a harmonised
-            standard under the EAA, as of November 2026). It includes WCAG 2.1 Level AA for web
+            standard under the EAA, as of December 2026). It includes WCAG 2.1 Level AA for web
             content. Key expectations:
           </p>
           <ul className="mt-3 list-disc space-y-2 ps-6 text-slate-700">
@@ -183,7 +183,7 @@ export default function PortugalPage() {
             and the maxima in Decreto-Lei 433/82.
           </p>
           <p className="mt-3">
-            Updated: 7 December 2026. Factual corrections:{" "}
+            Updated: 19 December 2026. Factual corrections:{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>

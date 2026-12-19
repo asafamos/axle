@@ -107,15 +107,16 @@ export default function Section508CheckerPage() {
             </li>
             <li>
               <strong>EN 301 549</strong> — the EU equivalent of Section 508,
-              also WCAG-derived but with EU-specific clauses. The EAA references
-              EN 301 549.
+              also WCAG-derived but with EU-specific clauses. It is the
+              practical benchmark for the EAA too, although no harmonised
+              standard has been cited for the EAA yet (as of December 2026).
             </li>
           </ul>
           <p className="mt-3 text-slate-700">
             For a SaaS vendor: if you pass <strong>WCAG 2.2 AA</strong>{" "}
             cleanly, you cover Section 508 (which only requires 2.0 AA),
-            you cover the ADA practical compliance bar, and you cover EN 301 549
-            for EU sales. Build to the highest standard once.
+            you cover the ADA practical compliance bar, and you cover the
+            web-content core of EN 301 549 for EU sales. Build to the highest standard once.
           </p>
         </section>
 
@@ -226,7 +227,7 @@ export default function Section508CheckerPage() {
             counsel for binding guidance.
           </p>
           <p className="mt-3">
-            Updated: 27 April 2026.{" "}
+            Updated: 19 December 2026.{" "}
             <a className="underline" href="mailto:info@axlescan.com">
               info@axlescan.com
             </a>

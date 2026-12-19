@@ -42,7 +42,6 @@ The study's deeper finding: regulators evaluating WCAG conformance look at the *
 
 - AT users frequently disable JavaScript or use AT that ignores client-side modifications
 - Some assistive technologies parse the page before scripts execute
-- The compliance standard (EN 301 549, referenced by EAA 2025) explicitly evaluates the server-rendered output
 
 If your compliance argument requires JavaScript to execute correctly in every visitor's browser, you don't have a compliance argument.
 

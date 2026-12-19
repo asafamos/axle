@@ -23,7 +23,7 @@ They don't work. Here's why.
 ```
 2/ Regulators evaluating WCAG conformance look at the *served HTML* — not the post-script DOM.
 
-AT users frequently disable JS or use ATs that ignore client-side modifications. The compliance standards (EN 301 549, ADA via DOJ) explicitly evaluate server output.
+AT users frequently disable JS or use ATs that ignore client-side modifications.
 ```
 
 ```
@@ -132,7 +132,7 @@ If you ship consumer-facing services into the EU and you employ 10+ people, you'
 ```
 
 ```
-2/ Technical standard: EN 301 549, which embeds WCAG 2.1 AA for web content. So "build to WCAG 2.1 AA" is the practical bar.
+2/ Practical benchmark: EN 301 549 (no harmonised standard cited yet), which embeds WCAG 2.1 AA for web content. So "build to WCAG 2.1 AA" is the practical bar.
 
 In scope: e-commerce, banking, e-books, electronic comms, passenger transport ticketing, consumer hardware.
 
