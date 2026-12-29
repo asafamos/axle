@@ -57,4 +57,4 @@ jobs:
 
 ## Not a compliance certificate
 
-axle provides remediation assistance, not a compliance certificate. Automated checks (axe-core) catch roughly 57% of WCAG issues. Manual human review is still recommended for full conformance.
+axle provides remediation assistance, not a compliance certificate. In Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume. Manual human review is still recommended for full conformance.

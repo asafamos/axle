@@ -173,7 +173,7 @@ async function handleScan(url: string) {
 
   if (data.violations.length === 0) {
     lines.push(
-      "✓ No WCAG 2.2 AA violations detected by automated scanning. Manual review by a human auditor is still recommended for full conformance — automated tools catch ~57% of WCAG issues.",
+      "✓ No WCAG 2.2 AA violations detected by automated scanning. Manual review by a human auditor is still recommended for full conformance — in Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume.",
     );
   } else {
     const sorted = [...data.violations].sort(
@@ -247,12 +247,12 @@ function handleExplain(ruleId: string) {
         text:
           `axe-core rule \`${ruleId}\` — full documentation, WCAG mapping, ` +
           `failure examples, and remediation patterns:\n\n${docsUrl}\n\n` +
-          `For ADA Title III defense and EAA 2025 conformance, the rule's ` +
-          `WCAG 2.2 AA criteria tag (e.g., wcag143 for color contrast) is ` +
-          `what courts and conformance reports cite. Always pair an automated ` +
-          `scan finding with a manual review by a qualified auditor before ` +
-          `claiming full conformance — automated tooling catches ~57% of ` +
-          `WCAG issues.`,
+          `The rule's WCAG criteria tag (for example wcag143 for color ` +
+          `contrast) shows which success criterion it relates to. Always ` +
+          `pair an automated scan finding with a manual review by a ` +
+          `qualified auditor before claiming full conformance: in Deque's ` +
+          `2021 study, automated testing caught about 57% of accessibility ` +
+          `issues by volume.`,
       },
     ],
   };

@@ -19,7 +19,7 @@ export function renderMarkdown(result, fixes, failing, failOn) {
             "",
             scannedLine,
             "",
-            `_axe-core automated checks catch roughly 57% of WCAG issues. Manual review still recommended._`,
+            `_In Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume. Manual review still recommended._`,
             "",
             `<sub>Powered by **[axle](https://axlescan.com?utm_source=axle-cli)** — the overlay-free accessibility CI. [Try it free ↗](https://axlescan.com?utm_source=axle-cli) · [Docs ↗](https://github.com/asafamos/axle-action) · Remediation assistance, not compliance certification.</sub>`,
         ].join("\n");

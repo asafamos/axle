@@ -121,7 +121,7 @@ If you don't want a stored report, scan locally with the [axle CLI](https://www.
 
 ## Honest scope
 
-axe-core (and therefore this server) catches roughly **57% of WCAG issues** automatically. The other 43% require manual review by a qualified human auditor. Treat the output as a high-recall first pass, not a conformance certificate.
+In Deque's 2021 study, automated testing with axe-core (which this server runs) caught about **57% of accessibility issues by volume**. The rest requires manual review by a qualified human auditor. Treat the output as a high-recall first pass, not a conformance certificate.
 
 ## License
 

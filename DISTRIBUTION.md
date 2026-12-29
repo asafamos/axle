@@ -69,8 +69,8 @@ Free forever. $19/mo for hosted AI fixes for one website (web scan,
 WordPress plugin, VS Code).
 
 Why now: EAA 2025 enforcement kicked in 28 June 2025. ADA Title III
-website lawsuits hit ~4,000 filings in 2024. Automated audits catch
-~57% of WCAG issues, which is the exact 57% plaintiff firms also catch.
+website lawsuits hit ~4,000 filings in 2024. In Deque's 2021 study, automated testing caught about
+57% of accessibility issues by volume.
 Continuous CI is the missing piece.
 
 Engineering notes:

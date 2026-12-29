@@ -41,7 +41,7 @@ Set these in Cloudflare Pages → Settings → Environment Variables.
 
 ## Not a compliance certificate
 
-Remediation assistance only. Automated tools catch ~57% of WCAG issues — manual human review is still recommended.
+Remediation assistance only. In Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume — manual human review is still recommended.
 
 ---
 

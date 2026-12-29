@@ -22,7 +22,7 @@ axe-core tells you what's wrong. `axle-cli` can also suggest a fix for each viol
 
 ## Not a compliance certificate
 
-Remediation assistance only. Automated tools catch ~57% of WCAG issues. Human review recommended for full conformance.
+Remediation assistance only. In Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume. Human review recommended for full conformance.
 
 ## Telemetry
 

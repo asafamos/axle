@@ -67,4 +67,4 @@ The Slack command is not billed separately. See <https://axlescan.com/pricing>.
 
 ## Honest scope
 
-axe-core catches ~57% of WCAG issues. Manual review by a human auditor is still recommended for full conformance. The Slack App is a high-recall first-pass scanner, not a certificate.
+In Deque's 2021 study, automated testing with axe caught about 57% of accessibility issues by volume. Manual review by a human auditor is still recommended for full conformance. The Slack App is a high-recall first-pass scanner, not a certificate.
