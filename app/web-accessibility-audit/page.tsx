@@ -123,8 +123,9 @@ export default function WebAccessibilityAuditPage() {
             </li>
             <li>
               <strong>Automated scan coverage</strong>: axe-core 4.x, optionally
-              Lighthouse or Pa11y as a cross-check. Automated catches ~57% of
-              issues; human review covers the rest.
+              Lighthouse or Pa11y as a cross-check. In Deque&apos;s
+              2021 study, automated testing caught about 57% of issues by volume;
+              human review covers the rest.
             </li>
             <li>
               <strong>Colour / contrast analysis</strong>: body text, large text,

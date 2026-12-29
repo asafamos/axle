@@ -152,7 +152,7 @@ export default function PortugalPage() {
             <li><strong>Complementary AccessMonitor check</strong> — ARTE&apos;s validator gives a second reading on published URLs.</li>
             <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs on serious-severity regressions.</li>
-            <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor.</li>
+            <li><strong>Annual human audit</strong> — axe-core catches ~57% of accessibility issues by volume (Deque&apos;s own 2021 study). Commission an IAAP-certified auditor.</li>
             <li><strong>Publish the accessibility information</strong> required by art. 13 of Decreto-Lei n.º 82/2022.</li>
             <li><strong>Retain evidence</strong> — keep per-PR axe-core scan history to track what was found and fixed.</li>
           </ol>

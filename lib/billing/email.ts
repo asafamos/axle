@@ -411,7 +411,7 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
     "",
     headline,
     total === 0
-      ? "Automated tools catch roughly 57% of WCAG issues — a human review is still recommended."
+      ? "Automated tools find only part of the problems (about 57% of issues by volume in Deque's study), so a human review is still recommended."
       : "",
     "",
     ...(top.length
@@ -447,7 +447,7 @@ export async function sendScanReportEmail(opts: ScanReportOpts): Promise<boolean
     `<p>Your accessibility scan for <strong>${esc(host)}</strong>:</p>`,
     `<p>${esc(headline)}</p>`,
     total === 0
-      ? `<p style="color:#555;">Automated tools catch ~57% of WCAG issues — a human review is still recommended.</p>`
+      ? `<p style="color:#555;">Automated tools find only part of the problems (about 57% of issues by volume in Deque's study), so a human review is still recommended.</p>`
       : `<table style="border-collapse:collapse;font-size:14px;">${rows}</table>`,
     opts.permalink
       ? `<p><a href="${esc(opts.permalink)}">View the full shareable report →</a></p>`
@@ -536,7 +536,7 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
     "",
     headline,
     total === 0
-      ? "בדיקה אוטומטית תופסת כ-57% מבעיות WCAG, ולכן מומלצת גם בדיקה אנושית."
+      ? "בדיקה אוטומטית תופסת רק חלק מהבעיות (לפי מחקר של Deque, כ-57% מכמות התקלות), ולכן מומלצת גם בדיקה אנושית."
       : "",
     "",
     ...(top.length
@@ -573,7 +573,7 @@ async function sendScanReportEmailHe(r: Resend, opts: ScanReportOpts): Promise<b
     `<p>בדיקת הנגישות עבור <strong dir="ltr">${esc(host)}</strong>:</p>`,
     `<p>${esc(headline)}</p>`,
     total === 0
-      ? `<p style="color:#555;">בדיקה אוטומטית תופסת כ-57% מבעיות WCAG, ולכן מומלצת גם בדיקה אנושית.</p>`
+      ? `<p style="color:#555;">בדיקה אוטומטית תופסת רק חלק מהבעיות (לפי מחקר של Deque, כ-57% מכמות התקלות), ולכן מומלצת גם בדיקה אנושית.</p>`
       : `<p style="color:#555;font-size:13px;">שם הכלל והתיאור מופיעים באנגלית, כפי שהם ב-axe-core, ומקושרים להסבר המלא.</p><table style="border-collapse:collapse;font-size:14px;">${rows}</table>`,
     opts.permalink
       ? `<p><a href="${esc(opts.permalink)}">לדוח המלא לשיתוף ←</a></p>`

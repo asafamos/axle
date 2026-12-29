@@ -176,7 +176,7 @@ export default function SpainPage() {
             <li><strong>Escaneo de línea base</strong> — axe-core 4.11 sobre home + rutas críticas.</li>
             <li><strong>Correcciones en el código fuente</strong> — plantillas, no widget de overlay.</li>
             <li><strong>Integración CI</strong> — bloquear PR con regresiones &quot;critical&quot; o &quot;serious&quot;.</li>
-            <li><strong>Auditoría humana anual</strong> — axe-core detecta ~57% de los problemas WCAG; lo demás (carga cognitiva, flujo con lector de pantalla) requiere persona.</li>
+            <li><strong>Auditoría humana anual</strong> — axe-core detecta ~57% de los problemas de accesibilidad en volumen (estudio de Deque, 2021); lo demás (carga cognitiva, flujo con lector de pantalla) requiere persona.</li>
             <li><strong>Publicar la información de accesibilidad</strong> — en las condiciones generales o documento equivalente.</li>
             <li><strong>Trazabilidad</strong> — conserva los informes CI para documentar la conformidad ante la autoridad de vigilancia.</li>
           </ol>

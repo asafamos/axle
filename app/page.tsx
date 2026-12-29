@@ -827,7 +827,7 @@ function FAQ() {
     },
     {
       q: "Does it replace a human accessibility audit?",
-      a: "No. Automated scanners (axe-core included) catch ~57% of WCAG issues. axle is the continuous, fast, cheap layer. Book a human auditor for the final 43%.",
+      a: "No. In Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume. axle is the continuous, fast, cheap layer. Book a human auditor for the rest.",
     },
     {
       q: "What's the accuracy of the AI fixes?",
@@ -1114,7 +1114,7 @@ function ScanResultPanel({
         <div className="rounded-xl border border-green-300 bg-green-50 p-6 text-center text-green-900">
           <p className="text-lg font-semibold">No automated violations detected.</p>
           <p className="mt-2 text-sm">
-            Automated tools catch ~57% of WCAG issues. Manual review is still recommended.
+            Automated testing catches about 57% of issues by volume (Deque&apos;s study). Manual review is still recommended.
           </p>
         </div>
       )}

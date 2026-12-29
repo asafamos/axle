@@ -150,7 +150,7 @@ export default function PolandPage() {
             <li><strong>Baseline scan</strong> — axe-core 4.11 against the Polish-locale homepage and 10 critical flows.</li>
             <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs on serious-severity regressions.</li>
-            <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues. Commission an IAAP-certified auditor. Polish auditors (Fundacja Widzialni, Utilitia) are established references.</li>
+            <li><strong>Annual human audit</strong> — axe-core catches ~57% of accessibility issues by volume (Deque&apos;s own 2021 study). Commission an IAAP-certified auditor. Polish auditors (Fundacja Widzialni, Utilitia) are established references.</li>
             <li><strong>Publish the Art. 32 service information</strong> in your terms of service and set up a complaint channel.</li>
             <li><strong>Retain evidence</strong> — keep per-PR axe-core scan history alongside your accessibility assessment.</li>
           </ol>

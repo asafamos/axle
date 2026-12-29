@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: "What is the standard for ADA website compliance?",
-    a: "WCAG 2.1 Level AA is the sensible target. The DOJ adopted it for state and local government websites (Title II); for private businesses under Title III no regulation names a standard. Meeting 2.2 AA as well is better. An automated scan catches roughly 57% of issues; a human audit covers the rest.",
+    a: "WCAG 2.1 Level AA is the sensible target. The DOJ adopted it for state and local government websites (Title II); for private businesses under Title III no regulation names a standard. Meeting 2.2 AA as well is better. In Deque's 2021 study, automated testing caught about 57% of issues by volume; a human audit covers the rest.",
   },
   {
     q: "I received an ADA demand letter for my WordPress site — what do I do?",

@@ -183,7 +183,7 @@ export default function ItalyPage() {
             <li><strong>Scan iniziale</strong> — axe-core 4.11 su home + percorsi critici.</li>
             <li><strong>Correzioni a livello sorgente</strong> — template HTML/CSS, mai overlay runtime.</li>
             <li><strong>Integrazione CI</strong> — bloccare PR con regressioni &quot;critical&quot; o &quot;serious&quot;.</li>
-            <li><strong>Audit umano annuale</strong> — axe-core intercetta circa il 57% dei problemi WCAG; il resto richiede revisione umana (carichi cognitivi, flusso screen-reader).</li>
+            <li><strong>Audit umano annuale</strong> — axe-core intercetta circa il 57% dei problemi di accessibilità in volume (studio di Deque, 2021); il resto richiede revisione umana (carichi cognitivi, flusso screen-reader).</li>
             <li><strong>Pubblicazione delle informazioni sull&apos;accessibilità</strong> — secondo l&apos;allegato IV del D.lgs. 82/2022.</li>
             <li><strong>Tracciabilità</strong> — conservate i report CI come prova di diligenza in caso di controllo AgID.</li>
           </ol>

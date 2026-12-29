@@ -58,7 +58,8 @@ export default function TermsPage() {
           axle is a remediation-assistance tool. It is not a compliance
           certificate, is not legal advice, and is not a substitute for a
           human accessibility audit. Automated tools, including axe-core
-          4.11, catch roughly 57% of WCAG issues — a manual review is
+          4.11, find only part of the problems (about 57% of issues by
+          volume in Deque&apos;s 2021 study) — a manual review is
           still recommended for full conformance.
         </p>
 

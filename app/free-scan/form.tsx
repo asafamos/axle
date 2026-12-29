@@ -65,7 +65,7 @@ const COPY = {
     clean: (host: string) => `No automated issues found on ${host}`,
     cleanBody: (email: string) => ({
       before:
-        "Nice — axe-core found no WCAG 2.1 / 2.2 AA violations it can detect automatically. Automated testing catches ~57% of issues, so a human review is still worth doing. A copy is on its way to ",
+        "Nice — axe-core found no WCAG 2.1 / 2.2 AA violations it can detect automatically. Automated testing catches only part of the problems (about 57% of issues by volume in Deque's study), so a human review is still worth doing. A copy is on its way to ",
       email,
     }),
     found: (n: number, host: string) =>
@@ -81,7 +81,7 @@ const COPY = {
     footnote: (email: string) => ({
       lead: "A copy of this report is on its way to ",
       email,
-      tail: " (check spam). Automated testing catches ~57% of WCAG issues — a human review is still recommended for full conformance.",
+      tail: " (check spam). Automated testing catches only part of the problems (about 57% of issues by volume in Deque's study), so a human review is still recommended for full conformance.",
     }),
     ctaPlugin: "Get the free WordPress plugin →",
     ctaPaid: "Get code-fix suggestions — $19/mo →",
@@ -105,7 +105,7 @@ const COPY = {
     clean: (host: string) => `לא נמצאו בעיות אוטומטיות בדף שנבדק ב-${host}`,
     cleanBody: (email: string) => ({
       before:
-        "מצוין: axe-core לא זיהה הפרות WCAG 2.1 / 2.2 AA שאפשר לזהות אוטומטית. בדיקה אוטומטית תופסת כ-57% מהבעיות, ולכן עדיין כדאי גם סקירה אנושית. עותק נשלח אל ",
+        "מצוין: axe-core לא זיהה הפרות WCAG 2.1 / 2.2 AA שאפשר לזהות אוטומטית. בדיקה אוטומטית תופסת רק חלק מהבעיות (לפי מחקר של Deque, כ-57% מכמות התקלות), ולכן עדיין כדאי גם סקירה אנושית. עותק נשלח אל ",
       email,
     }),
     found: (n: number, host: string) => `נמצאו ${n} סוגי בעיות בדף שנבדק ב-${host}`,
@@ -120,7 +120,7 @@ const COPY = {
     footnote: (email: string) => ({
       lead: "עותק של הדוח בדרך אל ",
       email,
-      tail: " (כדאי לבדוק גם בספאם). שם הכלל והתיאור מופיעים באנגלית, כפי שהם ב-axe-core, ומקושרים להסבר המלא. בדיקה אוטומטית תופסת כ-57% מבעיות WCAG, ולכן מומלצת גם בדיקה אנושית לעמידה מלאה.",
+      tail: " (כדאי לבדוק גם בספאם). שם הכלל והתיאור מופיעים באנגלית, כפי שהם ב-axe-core, ומקושרים להסבר המלא. בדיקה אוטומטית תופסת רק חלק מהבעיות (לפי מחקר של Deque, כ-57% מכמות התקלות), ולכן מומלצת גם בדיקה אנושית לעמידה מלאה.",
     }),
     ctaPlugin: "התוסף החינמי לוורדפרס ←",
     ctaPaid: "הצעות תיקון בקוד, $19 לחודש ←",

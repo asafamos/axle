@@ -77,7 +77,8 @@ const items: { id: string; title: string; body: React.ReactNode }[] = [
           <li>
             <strong>Automated scan</strong> with axe-core 4.11 against your
             homepage, primary conversion path, account pages, and at least one
-            example of each template. Catches ~57% of WCAG issues. Free here:{" "}
+            example of each template. In Deque&apos;s 2021 study, automated testing
+            caught about 57% of accessibility issues by volume. Free here:{" "}
             <Link href="/free-scan" className="underline">
               /free-scan
             </Link>

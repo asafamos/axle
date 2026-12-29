@@ -158,7 +158,7 @@ export default function BelgiumPage() {
             <li><strong>Baseline scan</strong> — axe-core 4.11 against the homepage and 10 critical consumer flows, per language variant. Cross-language issues surface best with per-locale scan passes.</li>
             <li><strong>Fix at source</strong> — an overlay widget does not by itself make a site meet EN 301 549; fix the pages themselves.</li>
             <li><strong>CI gate</strong> — fail PRs that add serious-severity regressions; prevents drift between audits.</li>
-            <li><strong>Annual human audit</strong> — axe-core catches ~57% of WCAG issues; commission an IAAP-certified auditor to cover the rest. AnySurfer (called BlindSurfer until 2006) is a Belgian reference.</li>
+            <li><strong>Annual human audit</strong> — axe-core catches ~57% of accessibility issues by volume (Deque&apos;s own 2021 study); commission an IAAP-certified auditor to cover the rest. AnySurfer (called BlindSurfer until 2006) is a Belgian reference.</li>
             <li><strong>Publish the required service information</strong> and keep it current.</li>
             <li><strong>Retain evidence</strong> — keep per-PR axe-core scan history alongside your accessibility assessment.</li>
           </ol>

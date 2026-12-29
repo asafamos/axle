@@ -225,7 +225,7 @@ function renderResultMessage(scannedUrl: string, data: ScanResp) {
           type: "section",
           text: {
             type: "mrkdwn",
-            text: `:white_check_mark: *${scannedUrl}* passed the axle WCAG 2.2 AA scan.\n\nNo automated violations detected. Manual review by a human auditor is still recommended for full conformance — automated tools catch ~57% of WCAG issues.${
+            text: `:white_check_mark: *${scannedUrl}* passed the axle WCAG 2.2 AA scan.\n\nNo automated violations detected. Manual review by a human auditor is still recommended for full conformance — in Deque's 2021 study, automated testing caught about 57% of accessibility issues by volume.${
               permalink ? `\n\n<${permalink}|View report →>` : ""
             }`,
           },

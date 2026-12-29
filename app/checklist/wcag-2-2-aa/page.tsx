@@ -199,8 +199,8 @@ export default function WcagChecklistPage() {
             >
               full W3C specification
             </a>{" "}
-            nor for a human audit — axe-core automated scanning catches roughly 57% of
-            issues. Published by axle under CC-BY 4.0. Share freely with attribution.
+            nor for a human audit — in Deque&apos;s 2021 study, automated scanning with axe caught about
+            57% of accessibility issues by volume. Published by axle under CC-BY 4.0. Share freely with attribution.
           </p>
           <p className="mt-2">
             Factual corrections welcome:{" "}

@@ -137,8 +137,8 @@ export default function WhyNotOverlayPage() {
               pull-request pipeline so new problems are seen before they ship.
             </li>
             <li>
-              <strong>Have a person test it.</strong> Automated tools (including
-              axe-core) catch roughly 57% of WCAG issues. The rest needs manual
+              <strong>Have a person test it.</strong> In Deque&apos;s 2021 study, automated
+              testing with axe caught about 57% of accessibility issues by volume. The rest needs manual
               testing, ideally by a qualified auditor.
             </li>
             <li>

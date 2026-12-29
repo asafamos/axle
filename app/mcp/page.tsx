@@ -219,9 +219,10 @@ export default function McpPage() {
           Honest scope
         </h2>
         <p className="mt-2 text-slate-700">
-          axe-core (and therefore this MCP server) catches roughly{" "}
-          <strong>57%</strong> of WCAG issues automatically. The other 43%
-          require manual review by a qualified human auditor. Treat the output
+          In Deque&apos;s 2021 study, automated testing with axe-core (which this
+          MCP server runs) caught about <strong>57%</strong> of accessibility
+          issues by volume. The rest requires manual review by a qualified
+          human auditor. Treat the output
           as a high-recall first pass, not a conformance certificate.
         </p>
 
