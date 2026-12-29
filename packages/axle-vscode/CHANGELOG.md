@@ -4,6 +4,7 @@
 
 - Wording only: the CI tip and the README said the GitHub Action is "free for one repository". There is no such limit; it is just free.
 - The changelog now names axlescan.com as the host the extension talks to.
+- README: the current name of the WordPress plugin, and the 57% figure stated as it was measured.
 
 ## 0.2.0 — 29 Oct 2026
 

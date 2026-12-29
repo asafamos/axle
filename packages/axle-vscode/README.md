@@ -45,7 +45,7 @@ The extension does **not** read your workspace files, your filesystem outside it
 - **[Web Accessibility (Maxim Salnikov)](https://marketplace.visualstudio.com/items?itemName=MaximSalnikov.vscode-web-accessibility)** and **[axe-linter (Deque)](https://marketplace.visualstudio.com/items?itemName=deque-systems.vscode-axe-linter)** lint HTML source files statically. axle scans the **rendered page**, so it also catches what JavaScript, runtime ARIA and dynamic content introduce.
 - **[Microsoft Accessibility Insights for Web](https://accessibilityinsights.io)** is a browser extension; this one lives in your editor.
 
-Automated tools find roughly 57% of WCAG issues. This is not a compliance certificate — manual review is still recommended.
+Deque's study found that automated testing catches about 57% of accessibility issues by volume. This is not a compliance certificate — manual review is still needed.
 
 ## Companion tools
 
@@ -54,7 +54,7 @@ Automated tools find roughly 57% of WCAG issues. This is not a compliance certif
 | GitHub Action | [`axle-action@v1`](https://github.com/marketplace/actions/axle-a11y-wcag-accessibility-ci) |
 | npm CLI | `npx axle-cli scan <url>` |
 | Netlify / Cloudflare Pages / Vercel | `axle-netlify-plugin`, `axle-cloudflare-plugin`, `axle-vercel-plugin` |
-| WordPress plugin | "AsafAmos Accessibility Scanner" on WordPress.org |
+| WordPress plugin | "AsafAmos WCAG Accessibility Checker" on WordPress.org |
 | Web (no install) | [axlescan.com](https://axlescan.com) |
 
 ## License
